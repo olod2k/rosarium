@@ -129,71 +129,24 @@ if what=='medal':
     ball(.06,(0,-.78,z-.02),(1,1,.6),M)
     torus(.17,.05,(0,1.43,0),(0,0,0),M); torus(.15,.045,(-1.13,.35,0),(0,0,0),M); torus(.15,.045,(1.13,.35,0),(0,0,0),M)
     shot('medal')
-if what=='cruz':
-    M=silver(); WD=wood(2,.62,(5,1.0,5)); cam(2.9,4.0,464,.05)
+if what=='cruz': # só a cruz; o corpo é a foto de uma peça real, montada em empacotar.py
+    M=silver(); cam(2.9,4.0,870,.05)
     def box(x,y,sx,sy,sz,m,z=0,bw=.03):
         bpy.ops.mesh.primitive_cube_add(size=1,location=(x,y,z)); o=act(); o.scale=(sx,sy,sz); bpy.ops.object.transform_apply(scale=True,location=False,rotation=False)
         bv=o.modifiers.new('b','BEVEL'); bv.width=bw; bv.segments=4; return setm(smooth(o),m)
-    # cruz de madeira com borda de metal
-    box(0,-.05,.36,3.1,.16,M,-.03,.02); box(0,.62,2.04,.36,.16,M,-.03,.02)
-    box(0,-.05,.285,3.04,.18,WD,.01,.02); box(0,.62,1.98,.285,.182,wood(5,.62,(1.0,5,5)),.01,.02)
+    # madeira quase preta, com filete de prata por fora
+    box(0,-.05,.36,3.3,.16,M,-.03,.025); box(0,.62,2.3,.36,.16,M,-.03,.025)
+    box(0,-.05,.29,3.24,.2,wood(2,.5,(5,.5,5)),.01,.03); box(0,.62,2.24,.29,.202,wood(5,.5,(.5,5,5)),.01,.03)
+    # ponteiras: luva lisa, aro e botão
     def end(x,y,dx,dy):
-        px,py=-dy,dx
-        for a,b,r in((.0,0,.15),(-.03,.185,.085),(-.03,-.185,.085),(.15,0,.085)): ball(r,(x+dx*a+px*b,y+dy*a+py*b,.0),(1,1,.55),M)
-        for b in(-1,1): ball(.05,(x-dx*.14+px*b*.1,y-dy*.14+py*b*.1,.08),m=M)
-    end(0,-1.6,0,-1); end(-1.02,.62,-1,0); end(1.02,.62,1,0); end(0,1.5,0,1)
-    torus(.13,.045,(0,1.83,0),(0,0,0),M)
-    # INRI
-    box(0,1.17,.36,.15,.05,M,.13,.015)
-    tx=bpy.data.curves.new('i','FONT'); tx.body='INRI'; tx.size=.135; tx.align_x='CENTER'; tx.align_y='CENTER'; tx.extrude=.008; to=link(bpy.data.objects.new('i',tx)); to.location=(0,1.17,.16)
-    dk,_,db=mat('dk'); db.inputs['Base Color'].default_value=(.02,.016,.012,1); tx.materials.append(dk)
-    # corpo: volumes unidos e suavizados
-    parts=[]
-    def cap(a,b,r0,r1,n=14,fl=1):
-        a,b=Vector(a),Vector(b); r0*=1.14; r1*=1.14; n=max(n,int((b-a).length/.012))
-        for i in range(n+1):
-            t=i/n; p=a.lerp(b,t); r=r0+(r1-r0)*t
-            bpy.ops.mesh.primitive_uv_sphere_add(radius=r,location=p,segments=20,ring_count=12); o=act(); o.scale=(1,1,fl); parts.append(o)
-    def el(p,s,rot=(0,0,0)):
-        bpy.ops.mesh.primitive_uv_sphere_add(radius=1,location=p,segments=28,ring_count=18,rotation=rot); o=act(); o.scale=s; parts.append(o)
-    Z=.24
-    el((-.07,.825,Z+.10),(.088,.105,.095),(.3,0,.3)); el((-.088,.775,Z+.135),(.062,.07,.06),(0,0,.3)); el((-.1,.735,Z+.13),(.042,.045,.045),(0,0,.3))
-    el((-.085,.80,Z+.195),(.013,.032,.016),(0,0,.3))
-    for h in((-.165,.80,Z+.07),(-.175,.73,Z+.07),(-.165,.665,Z+.065),(.012,.80,Z+.06),(.015,.72,Z+.06),(.005,.65,Z+.06)): el(h,(.036,.075,.05),(0,0,.12))
-    cap((-.04,.73,Z+.05),(-.01,.62,Z+.02),.043,.055,5)
-    el((-.07,.5,Z+.03),(.10,.11,.075),(0,0,.15)); el((.075,.5,Z+.03),(.10,.11,.075),(0,0,-.15)); el((0,.42,Z+.02),(.145,.17,.085))
-    for i in range(3):
-        for s in(-1,1): el((s*.075,.375-.045*i,Z+.06-.008*i),(.07,.017,.02),(0,0,s*.35))
-    el((0,.25,Z),(.112,.15,.07)); el((.005,.08,Z),(.128,.11,.08))
-    for s in(-1,1):
-        el((s*.155,.575,Z),(.07,.062,.06)); cap((s*.17,.59,Z),(s*.46,.66,Z-.03),.05,.040); el((s*.31,.625,Z-.005),(.1,.047,.046),(0,0,s*.25))
-        cap((s*.46,.66,Z-.03),(s*.76,.735,Z-.08),.043,.025); el((s*.55,.68,Z-.045),(.085,.044,.04),(0,0,s*.24))
-        el((s*.81,.75,Z-.09),(.05,.032,.02),(0,0,s*.3))
-        for f in range(4): cap((s*.83,.735+.014*f,Z-.085),(s*(.885-.006*abs(f-1)),.728+.022*f,Z-.065),.009,.008,5)
-    K=.02 # joelhos levemente virados
-    cap((-.062,.04,Z),(-.045+K,-.36,Z+.09),.078,.052); cap((.066,.04,Z),(.055+K,-.35,Z+.10),.078,.052)
-    el((-.04+K,-.37,Z+.11),(.046,.055,.045)); el((.06+K,-.36,Z+.12),(.046,.055,.045))
-    cap((-.045+K,-.38,Z+.08),(-.02,-.79,Z),.050,.028); cap((.055+K,-.37,Z+.09),(.018,-.77,Z+.045),.050,.028)
-    el((-.045+K*.6,-.5,Z+.04),(.05,.11,.05)); el((.055+K*.6,-.49,Z+.05),(.05,.11,.05))
-    cap((-.02,-.8,Z),(-.018,-.95,Z+.035),.033,.026); cap((.015,-.78,Z+.045),(.008,-.93,Z+.085),.033,.026)
-    for o in parts: o.select_set(True)
-    bpy.context.view_layer.objects.active=parts[0]; bpy.ops.object.join(); bpy.ops.object.transform_apply(location=True,rotation=True,scale=True); c=act()
-    rm=c.modifiers.new('r','REMESH'); rm.mode='VOXEL'; rm.voxel_size=.0075; rm.use_smooth_shade=True; sm=c.modifiers.new('s','SMOOTH'); sm.factor=.5; sm.iterations=7; setm(c,M)
-    # pano: pregas em tubos unidos
-    bpy.ops.object.select_all(action='DESELECT'); cl=[]
-    random.seed(4)
-    for i in range(11):
-        t=i/10; y0=.15-.03*t; n=40
-        for j in range(n):
-            u=j/(n-1); x=-.135+.27*u; y=y0-.019*i-.035*math.sin(u*math.pi)*(1+t)+.02*(u-.5)*i; z=Z+.095*math.sqrt(max(0,1-(x/.15)**2))+.008
-            bpy.ops.mesh.primitive_uv_sphere_add(radius=.016,location=(x,y,z),segments=12,ring_count=8); cl.append(act())
-    for i in range(5):
-        for j in range(40):
-            u=j/39; bpy.ops.mesh.primitive_uv_sphere_add(radius=.018-.004*u,location=(.135+.022*i+.018*math.sin(u*5+i),.13-.34*u-.02*i,Z+.05-.012*i+.012*math.sin(u*6)),segments=12,ring_count=8); cl.append(act())
-    for o in cl: o.select_set(True)
-    bpy.context.view_layer.objects.active=cl[0]; bpy.ops.object.join(); bpy.ops.object.transform_apply(location=True,rotation=True,scale=True); c=act(); rm=c.modifiers.new('r','REMESH'); rm.mode='VOXEL'; rm.voxel_size=.007; rm.use_smooth_shade=True; sm=c.modifiers.new('s','SMOOTH'); sm.iterations=3; setm(c,M)
-    # coroa de espinhos, cravos, suporte dos pés
-    for k in range(3): torus(.094,.011,(-.068,.862+.008*k,Z+.105),(-1.05+.1*k,.12*k,.34),M)
-    for p in((-.80,.748,Z-.055),(.80,.748,Z-.055),(0,-.88,Z+.10)): ball(.02,p,(1,1,.7),M)
-    box(0,-1.0,.2,.07,.2,M,.17,.02)
+        v=abs(dy)
+        box(x-dx*.07,y-dy*.07,.40 if v else .16,.16 if v else .40,.25,M,.01,.035)
+        box(x-dx*.17,y-dy*.17,.385 if v else .03,.03 if v else .385,.25,M,.01,.012)
+        ball(.10,(x+dx*.06,y+dy*.06,.0),(1,1,.8),M); ball(.045,(x+dx*.165,y+dy*.165,0),m=M)
+    end(0,-1.7,0,-1); end(-1.15,.62,-1,0); end(1.15,.62,1,0); end(0,1.6,0,1)
+    torus(.105,.034,(0,1.86,0),(0,0,0),M)
+    # INRI numa plaquinha com as letras gravadas
+    box(0,1.22,.40,.17,.05,M,.125,.018)
+    tx=bpy.data.curves.new('i','FONT'); tx.body='I N R I'; tx.size=.12; tx.align_x='CENTER'; tx.align_y='CENTER'; tx.extrude=.004; to=link(bpy.data.objects.new('i',tx)); to.location=(0,1.22,.15)
+    dk,_,db=mat('dk'); db.inputs['Base Color'].default_value=(.03,.025,.02,1); tx.materials.append(dk)
     shot('cruz')

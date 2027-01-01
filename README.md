@@ -4,6 +4,7 @@ Rosário interativo em latim, com tradução em português. Uma página só (`in
 
 - Puxe o terço, toque nele, use os botões ou as setas do teclado. Cada gesto passa uma só conta.
 - O terço pende em U em volta da gravura, com a conta atual embaixo, no centro. Cada conjunto de mistérios tem a sua cor e o seu terço: madrepérola (gozosos), madeira (dolorosos), granada (gloriosos).
+- A oração aparece reduzida ao primeiro verso e pode ser estendida; a escolha fica guardada.
 - Mistérios, idioma, tamanho da letra, som e o terço inteiro ficam no botão de menu.
 - Mistérios por dia, como no documento de origem: gozosos (segunda e quinta), dolorosos (terça e sexta), gloriosos (quarta, sábado e domingo).
 - O ponto da oração fica guardado no aparelho por seis horas (`localStorage`, chave `rosarium_v1`).
@@ -14,11 +15,13 @@ No ar em https://orosario.pages.dev (Cloudflare Pages, projeto `orosario`, envio
 
 Orações em latim e descrições dos mistérios: documento "ROSARIO". As traduções e as leituras foram acrescentadas depois e conferidas em 1/jan/2027 com o Compêndio do Catecismo e as páginas do Rosário em vatican.va e, na oração de Fátima, com fatima.pt. Na ladainha, algumas invocações seguem a tradução literal do latim (por exemplo, "Espelho de justiça"), e não a versão mais livre do Vaticano.
 
+As reflexões e os frutos no início de cada mistério (`REFL` em `index.html`) foram escritos para este site. Não são textos oficiais da Igreja; os frutos seguem a tradição devocional, com palavras próprias.
+
 ## Terço
 
-Contas, medalha, crucifixo e elos foram modelados e renderizados no Blender (`bpy` 5.2, Cycles) e são imagens com transparência. Cada conta tem 9 ângulos, para a luz vir sempre do mesmo lado. Para refazer, na pasta `terco/`:
+O Cristo do crucifixo é a foto de uma peça de prata espanhola do século XVI (Cleveland Museum of Art, 1950.366, CC0), recortada em `terco/corpo.webp`. Contas, medalha, cruz e elos foram modelados e renderizados no Blender (`bpy` 5.2, Cycles) e são imagens com transparência. Cada conta tem 9 ângulos, para a luz vir sempre do mesmo lado. Para refazer, na pasta `terco/`:
 
-    pip install bpy==5.2.6 pillow
+    pip install bpy==5.2.6 pillow numpy
     mkdir r; for p in g d l link medal cruz; do python terco3d.py $p r 64; done
     python empacotar.py
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Rosarium interativo</title>
-<meta name="claude:search" content="Rosário católico interativo em latim, com tradução em português. Um terço realista, renderizado em 3D, pende na tela em volta de uma gravura antiga do mistério; a pessoa puxa ou toca e passa uma conta por vez enquanto lê a oração. Fundo azul, vermelho ou dourado conforme os mistérios gozosos, dolorosos ou gloriosos. Traz a ladainha e a Salve Regina. Também chamado de terço virtual, rosary app, contador de Ave Marias.">
+<meta name="claude:search" content="Rosário católico interativo em latim, com tradução em português. Um terço realista, renderizado em 3D, pende na tela em volta de uma gravura antiga do mistério; a pessoa puxa ou toca e passa uma conta por vez enquanto reza; o texto da oração fica recolhido e pode ser estendido. Fundo azul, vermelho ou dourado conforme os mistérios gozosos, dolorosos ou gloriosos. Traz uma breve reflexão em cada mistério, a ladainha e a Salve Regina. Também chamado de terço virtual, rosary app, contador de Ave Marias.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#d8543f">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Inknut+Antiqua:wght@600;700&display=swap">
@@ -22,8 +22,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
-#scene{position:relative;flex:0 0 52%;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:radial-gradient(ellipse 60% 62% at 50% 42%,var(--hi),var(--c));isolation:isolate}
-body.first #scene{flex-basis:45%}
+#scene{position:relative;flex:0 0 46%;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:radial-gradient(ellipse 60% 62% at 50% 42%,var(--hi),var(--c));isolation:isolate}
+body.short #scene{flex:1 1 0}body.short #panel{flex:none;max-height:64%}body.short #read{-webkit-mask-image:none;mask-image:none;padding-bottom:12px}
 #scene:active{cursor:grabbing}#scene:focus-visible{outline-offset:-5px}
 #art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 50% 56% at 50% 42%,#000 58%,#0003 84%,#0000);mask-image:radial-gradient(ellipse 50% 56% at 50% 42%,#000 58%,#0003 84%,#0000)}
 #cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -36,6 +36,11 @@ body.first #scene{flex-basis:45%}
 .pray{font-size:calc(20px*var(--fs));line-height:1.34;max-width:36em}
 .pray p{white-space:pre-line;margin-bottom:.4em}
 .pray .pt{font-style:italic;font-size:.88em}
+#more{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;border-top:2px solid var(--ink);margin-top:2px;padding-top:4px}
+#more span{flex:1}#more i,#more b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+#more b{font-style:normal}#more svg{flex:none;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#more small{flex:none;font-size:16px;font-style:italic;line-height:1.1}
+.pray .fruit{font-size:17px}
 .lit{list-style:none;margin:0 0 1em;padding:0}.lit li{padding:4px 0}
 .lit small{display:block;font-size:.86em;font-style:italic;line-height:1.25}
 .solid{background:var(--press);color:var(--c);padding:8px 20px}
@@ -69,11 +74,11 @@ dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-hei
 #view div{display:flex;gap:16px;align-items:center}
 @media(min-width:760px) and (min-aspect-ratio:1/1){
  body{flex-direction:row}
- #scene,body.first #scene{flex:0 0 54%}
+ #scene,body.short #scene{flex:0 0 54%}
+ body.short #panel{flex:1;max-height:none}
  #panel{padding:clamp(16px,5vh,56px) clamp(24px,4vw,64px) 24px;max-width:780px}
  #ttl{font-size:clamp(30px,3.2vw,44px);margin:6px 0 14px}.pray{font-size:calc(clamp(20px,1.9vw,27px)*var(--fs))}
 }
-@media(max-height:620px) and (max-aspect-ratio:1/1){#scene{flex-basis:46%}}
 </style>
 </head>
 <body data-set="g">
@@ -95,7 +100,7 @@ dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-hei
   <div class="pick two"><button id="small">Letra menor</button><button id="large">Letra maior</button><button id="snd">Som das contas</button><button id="see">Ver a gravura</button></div>
   <button id="again" class="solid">Recomeçar do início</button>
   <p class="note">Puxe o terço, toque nele ou use as setas do teclado. Cada gesto passa uma só conta. O ponto em que parou fica guardado neste aparelho por seis horas.</p>
-  <p class="note">Gravuras de Albrecht Dürer, 1498 a 1518 (A Vida da Virgem, a Grande Paixão, a Paixão gravada e a Pequena Paixão). O Pentecostes é de Georg Pencz, c. 1534. Imagens em domínio público do Art Institute of Chicago e do Cleveland Museum of Art.</p>
+  <p class="note">Gravuras de Albrecht Dürer, 1498 a 1518 (A Vida da Virgem, a Grande Paixão, a Paixão gravada e a Pequena Paixão). O Pentecostes é de Georg Pencz, c. 1534. O Cristo do crucifixo é a foto de uma peça de prata espanhola do século XVI, do Cleveland Museum of Art. Imagens em domínio público do Art Institute of Chicago e do Cleveland Museum of Art.</p>
 </div></dialog>
 <dialog id="view" aria-label="Gravura"><img id="vI" alt=""><div><p id="vT"></p><button id="dX">Fechar</button></div></dialog>
 <script>
@@ -189,6 +194,23 @@ const ORD=['Primeiro','Segundo','Terceiro','Quarto','Quinto'],KEYS=['g','d','l']
 const ART={g0:['A Anunciação','Dürer, c. 1503','50% 74%'],g1:['A Visitação','Dürer, c. 1504','50% 60%'],g2:['A Adoração dos Pastores','Dürer, c. 1503','50% 82%'],g3:['A Apresentação no Templo','Dürer, c. 1505','50% 82%'],g4:['Jesus entre os doutores','Dürer, c. 1503','50% 62%'],
 d0:['A Agonia no Horto','Dürer, c. 1497','50% 42%'],d1:['A Flagelação','Dürer, c. 1497','50% 44%'],d2:['A Coroação de Espinhos','Dürer, 1512','50% 46%'],d3:['Jesus carrega a cruz','Dürer, c. 1498','50% 62%'],d4:['A Crucifixão','Dürer, 1498','50% 8%'],
 l0:['A Ressurreição','Dürer, 1510','50% 14%'],l1:['A Ascensão','Dürer, c. 1510','50% 30%'],l2:['Pentecostes','Georg Pencz, c. 1534','50% 30%'],l3:['Assunção e Coroação da Virgem','Dürer, 1510','50% 6%'],l4:['Nossa Senhora coroada por dois anjos','Dürer, 1518','50% 14%'],ini:['Nossa Senhora com a coroa de estrelas','Dürer, 1508','50% 14%']};
+// Reflexões escritas para este site (não são textos oficiais da Igreja): [reflexão, fruto do mistério]
+const REFL={
+g:[['Maria não entende tudo, mas confia e diz sim. Que eu também acolha a vontade de Deus, mesmo quando ela muda os meus planos.','humildade'],
+['Maria mal recebe a notícia e já sai para servir. A fé que guardo só para mim ainda não virou amor: a quem posso ajudar hoje?','amor ao próximo'],
+['Não havia lugar para eles, e Deus nasceu entre os pobres. Ele não pede uma casa perfeita, só uma porta aberta.','desapego'],
+['Maria e José entregam a Deus o que têm de mais precioso. Simeão esperou a vida toda por esse encontro, e não esperou em vão.','obediência'],
+['Três dias de angústia, até encontrar Jesus na casa do Pai. Quando eu o perder de vista, que eu saiba onde voltar a procurar.','alegria de encontrar Jesus']],
+d:[['Jesus sente medo e tristeza, e mesmo assim reza. Na minha hora mais difícil, ele já esteve ali antes de mim.','arrependimento'],
+['Inocente, Jesus aceita os golpes por amor. Penso em quem sofre sem ter culpa e peço força para não ferir ninguém.','domínio de si'],
+['Zombam do Rei do mundo, e ele não responde com ódio. Que eu não viva da aprovação dos outros nem ria da dor de ninguém.','coragem'],
+['Simão de Cirene ajuda a levar o peso. Ninguém precisa carregar a cruz sozinho: posso aceitar ajuda e posso oferecer a minha.','paciência'],
+['Do alto da cruz, Jesus perdoa quem o crucifica e acolhe o ladrão arrependido. Até o último instante, há lugar para voltar.','perseverança']],
+l:[['As mulheres foram ver um túmulo e voltaram com a notícia da vida. Nenhuma pedra é pesada demais para Deus.','fé'],
+['Os discípulos ficam olhando para o céu, e são chamados de volta ao caminho. Jesus não nos deixou: foi na frente.','esperança'],
+['Estavam juntos quando o Espírito veio, como vento e como fogo. A coragem que não tenho sozinho, posso pedir a ele.','amor de Deus'],
+['Maria, que guardou Jesus no seio, é guardada por ele inteira, corpo e alma. O céu não é uma ideia: é um encontro que me espera.','graça de uma boa morte'],
+['A serva do Senhor é coroada rainha, porque no Reino de Deus reinar é servir. Ponho nas mãos dela o que não consigo carregar.','confiança em Maria']]};
 
 // Passos da oração. b = conta do terço, c = ponto da corrente (em contas) que fica no centro
 const ST=[],IT=[];
@@ -215,11 +237,11 @@ const first={};ST.forEach((s,i)=>{if(!(s.b in first))first[s.b]=i});
 
 const KEY='rosarium_v1',LANG={la:'Latim',both:'Com tradução',pt:'Português'};
 const todaySet=()=>KEYS.find(k=>SETS[k].days.includes(new Date().getDay()));
-let S={set:todaySet(),at:{g:0,d:0,l:0},lang:'la',fs:1,snd:false,t:0};
+let S={set:todaySet(),at:{g:0,d:0,l:0},lang:'la',fs:1,snd:false,open:false,t:0};
 const load=o=>{if(!o||typeof o!=='object')return;
   if(LANG[o.lang])S.lang=o.lang;
   if(o.fs>=.8&&o.fs<=1.6)S.fs=o.fs;
-  S.snd=o.snd===true;
+  S.snd=o.snd===true;S.open=o.open===true;
   if(SETS[o.set]&&o.at&&Date.now()-o.t<216e5){S.set=o.set;S.t=o.t;for(const k of KEYS){const n=o.at[k];if(Number.isInteger(n)&&n>=0&&n<=N)S.at[k]=n}}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
@@ -236,10 +258,10 @@ const sprite=(x,im,cell,row,px,py,size,a)=>{let d=-a*180/Math.PI;d=((d+90)%180+1
 const shade=document.createElement('canvas');shade.width=shade.height=64;
 {const x=shade.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(20,6,2,.72)');g.addColorStop(.5,'rgba(20,6,2,.5)');g.addColorStop(1,'rgba(20,6,2,0)');x.fillStyle=g;x.fillRect(0,0,64,64)}
 // Desenha uma peça (ou só a sombra dela). R = raio de uma conta de Ave-Maria
-const CW=464/640,MW=420/510;
+const CF=11.2,CW=.725,MW=420/510;
 const piece=(x,it,k,px,py,a,R,shadow,lift=0)=>{
   if(it.t==='x'||it.t==='m'){const cr=it.t==='x',n=cr?'cruz':'medalha',im=ready(shadow?n+'-sombra':n);if(!im)return;
-    const h=R*(cr?9.1:4.7),w=h*(cr?CW:MW),oy=cr?-h*.04:-h*.395;
+    const h=R*(cr?CF:4.7),w=h*(cr?CW:MW),oy=cr?-h*.02:-h*.395;
     x.save();x.translate(px+(shadow?R*.34:0),py+(shadow?R*.46:0));x.rotate(a);
     if(shadow){const q=w/(im.naturalWidth-24)*12;x.globalAlpha*=.55;x.drawImage(im,-w/2-q,oy-q,w+2*q,h+2*q)}else x.drawImage(im,-w/2,oy,w,h);
     x.restore();return}
@@ -255,14 +277,14 @@ const links=(x,R,at,from,to)=>{const im=ready('elo'),d=R*.66,n=Math.round((to-fr
 const cv=$('cv'),cx=cv.getContext('2d');let W=0,H=0,D=1,pos=0,vel=0,swing=0,sv=0,raf=0,last=0,goal=0,held=false;
 const coord=p=>{p=Math.max(0,Math.min(N,p));const i=Math.floor(p),f=p-i;return ST[i].c+(f?(ST[i+1].c-ST[i].c)*f:0)};
 // quanto o U sobe (em raios) conforme a distância até o crucifixo, para ele caber inteiro
-const LIFT=[[0,7.1],[1,6.9],[2,5.9],[3.3,3.6],[4.5,1],[5.3,0]];
+const LIFT=[[0,9.3],[1,9.1],[2,8],[3.3,5.6],[4.5,2.8],[5.6,0]];
 const lift=d=>{for(let i=1;i<LIFT.length;i++){const[a,u]=LIFT[i-1],[b,v]=LIFT[i];if(d<b)return u+(v-u)*(d-a)/(b-a)}return 0};
 const paint=()=>{
   if(!W)return;
   const m=Math.max(.72,Math.min(1.5,W/390,H/400)),R=21*m,sp=59*m,o=coord(pos);
   // perto do crucifixo o U sobe, para ele caber inteiro
   const dx=Math.min(Math.abs(o),Math.abs(o-END)),med=Math.max(0,1-Math.abs(o-8.7)/1.2);
-  const yb=H-R*2.5-R*Math.max(lift(dx),med*.9),A=Math.min(W/2-R*1.35,300*m,H*.95),B=Math.max(R*3,yb+R);
+  const yb=H-R*2.85-R*Math.max(lift(dx),med*.9),A=Math.min(W/2-R*1.35,300*m,H*.95),B=Math.max(R*3,yb+R);
   // comprimento de arco da meia elipse
   const Q=60,L=[0];let px=0,py=B;
   for(let i=1;i<=Q;i++){const t=i/Q*Math.PI/2,x=A*Math.sin(t),y=B*Math.cos(t);L.push(L[i-1]+Math.hypot(x-px,y-py));px=x;py=y}
@@ -320,7 +342,7 @@ const drawFull=()=>{
   const y0=CY+RY,tail=[['p1','p',y0+46],['i3','a',y0+80],['i2','a',y0+110],['i1','a',y0+140],['p0','p',y0+174],['cruz','x',y0+205]];
   const draw=sh=>{const alpha=b=>x.globalAlpha=b==='cruz'||i>=first[b]?1:.42;
     out.forEach(([b,t,s],k)=>{const[q,r,a]=RING(s);alpha(b);piece(x,{t},k,q,r,a,R*1.25,sh)});
-    tail.forEach(([b,t,y],k)=>{alpha(b);piece(x,{t},k,300,y,t==='x'?0:Math.PI/2,t==='x'?R*1.35:R*1.25,sh)});
+    tail.forEach(([b,t,y],k)=>{alpha(b);piece(x,{t},k,300,y,t==='x'?0:Math.PI/2,t==='x'?R*1.2:R*1.25,sh)});
     alpha('med');piece(x,{t:'m'},0,300,y0,0,R*1.25,sh);x.globalAlpha=1};
   draw(true);
   out.forEach(([b,t,s])=>{links(x,R*.9,RING,prev,s-half(t,R));prev=s+half(t,R)});links(x,R*.9,RING,prev,LEN-R*2);
@@ -341,19 +363,23 @@ const UI={
   sets:()=>`<div class="pick" role="group" aria-label="Escolher os mistérios">${KEYS.map(k=>`<button data-pick="set:${k}" aria-pressed="${k===S.set}">${cap1(SETS[k].pt.split(' ')[1])}<small>${k===todaySet()?'hoje':SETS[k].d}</small></button>`).join('')}</div>`,
   langs:()=>`<div class="pick" role="group" aria-label="Idioma">${Object.keys(LANG).map(k=>`<button data-pick="lang:${k}" aria-pressed="${k===S.lang}">${LANG[k]}</button>`).join('')}</div>`};
 
+// A oração começa reduzida ao primeiro verso; a escolha de estender vale para as próximas contas
+const foldBar=([a,b])=>`<button id="more" aria-expanded="${S.open}">${S.open?'<span></span><small>Reduzir oração</small>':`<span>${S.lang==='pt'?'':`<b lang="la">${a}</b>`}${S.lang==='la'?'':`<${S.lang==='pt'?'b':'i'}>${b}</${S.lang==='pt'?'b':'i'}>`}</span><small>Estender</small>`}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${S.open?'M5 15l7-7 7 7':'M5 9l7 7 7-7'}"/></svg></button>`;
 const draw=()=>{
   const q=SETS[S.set],i=S.at[S.set],s=ST[i],m=s.d!=null&&q.m[s.d];
-  document.body.dataset.set=S.set;document.body.classList.toggle('first',!i);
+  document.body.dataset.set=S.set;
   document.documentElement.style.setProperty('--fs',S.fs);
   document.querySelector('[name=theme-color]').content=getComputedStyle(document.body).backgroundColor;
   $('ctx').textContent=m?`${ORD[s.d]} mistério ${q.pt.split(' ')[1].slice(0,-1)}${s.k==='mist'?'':`: ${m[0]}`}`:s.k==='end'?q.pt:i<8?'Orações iniciais':'Orações finais';
   $('ttl').innerHTML=`<span>${name(s)}</span>${s.n?` <small>${s.n} de ${s.of}</small>`:''}`;
   $('ttl').lang=S.lang==='pt'?'pt-BR':'la';
   const nx=KEYS[(KEYS.indexOf(S.set)+1)%3];
-  $('text').innerHTML=s.k==='mist'?`<p>${m[1]}</p><p class="pt">Leitura para meditar: ${m[2]}.</p>`
+  const r=m&&REFL[S.set][s.d],ps=P[s.k]?.[2]||[],fold=ps.length&&s.k!=='oremus';
+  $('text').innerHTML=s.k==='mist'?`<p>${m[1]}</p><p class="pt">${r[0]}</p><p class="fruit">Fruto do mistério: ${r[1]}. Leitura: ${m[2]}.</p>`
    :s.k==='lit'?litany()
    :s.k==='end'?`<p>Você rezou os cinco ${q.pt.toLowerCase()}.</p><button class="solid" data-cont="${nx}">Seguir com os ${SETS[nx].pt.toLowerCase()}</button>`
-   :P[s.k][2].map(p=>pair(...p)).join('')+(i?'':UI.sets()+UI.langs());
+   :(fold?foldBar(ps[0]):'')+(fold&&!S.open?'':ps.map(p=>pair(...p)).join(''))+(i?'':UI.sets()+UI.langs());
+  document.body.classList.toggle('short',s.k==='mist'||s.k==='end'||!!fold&&!S.open);
   const n=ST[i+1];
   $('next').innerHTML=n?`${n.b===s.b||i===0?'Avançar':'Próxima conta'}<small>${name(n)}${n.n?`, ${n.n} de ${n.of}`:''}</small>`:'Rezar de novo';
   $('back').disabled=!i;
@@ -394,6 +420,7 @@ const start=d=>{
   st.onpointercancel=()=>{if(g){const i=g.i;g=null;drop();glide(i)}};
   st.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();if(!e.repeat)fwd()}};
   $('next').onclick=fwd;$('back').onclick=rew;
+  $('text').addEventListener('click',e=>{if(e.target.closest('#more')){S.open=!S.open;save();draw();$('read').scrollTop=0;$('more').focus({preventScroll:true})}});
   $('menu').onclick=()=>{sheet.showModal();drawSheet();sheet.scrollTop=0};
   $('sX').onclick=()=>sheet.close();
   document.addEventListener('click',e=>{const b=e.target.closest('[data-pick],[data-go],[data-cont]');if(!b)return;
