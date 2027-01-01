@@ -39,6 +39,6 @@ O Cristo do crucifixo e a plaquinha INRI são fotos de uma peça florentina de b
 - Metropolitan Museum of Art, 437216 (1987.290.3a–p): *The Fifteen Mysteries and the Virgin of the Rosary*, pintor de Bruxelas, c. 1515–20. Catorze mistérios e a imagem de abertura.
 - Art Institute of Chicago, 102088: *Assumption of the Virgin*, Marcellus Coffermans, século XVI. Usada no quarto glorioso, porque o painel do retábulo mostra a morte de Maria, e não a Assunção.
 
-- Segundas e terceiras pinturas da dezena (arquivos com `b` e `c`): Art Institute of Chicago 16327, 184371, 80537, 234781, 183006, 80084, 111622, 19336, 16313, 41217, 87479; Cleveland Museum of Art 2001.78, 1927.161, 1945.115, 1959.189; Metropolitan 435853. A Visitação e "Jesus entre os doutores" têm uma só pintura.
+- Segundas e terceiras pinturas da dezena (arquivos com `b` e `c`): Art Institute of Chicago 16327, 184371, 80537, 234781, 183006, 80084, 19336, 16313, 41217, 87479, 16499 (Manet); Metropolitan 435853 e 437371 (Rafael); Cleveland Museum of Art 1959.189; via Wikimedia Commons, em domínio público: Flagelação de Caravaggio (Capodimonte) e Visitação de Ghirlandaio (Louvre). Evitar miniaturas e painéis medievais de desenho duro. A Apresentação no Templo e "Jesus entre os doutores" têm uma só pintura.
 
 Os painéis do retábulo foram recortados da foto do museu e ampliados cerca de duas vezes com o modelo Real-ESRGAN (`realesr-general-x4v3`), misturado à imagem original. As gravuras de Dürer usadas antes estão no histórico do git.
