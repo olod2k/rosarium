@@ -1,4 +1,4 @@
-import bpy,math,sys,random
+import bpy,math,sys,random,os
 from mathutils import Vector
 what=sys.argv[1]; OUT=sys.argv[2]; S=int(sys.argv[3]) if len(sys.argv)>3 else 96
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -38,6 +38,7 @@ def silver(hi=(.8,.77,.71,1),lo=(.045,.036,.028,1)):
     n.links.new(ao.outputs['AO'],r.inputs[0]); n.links.new(r.outputs[0],b.inputs['Base Color'])
     ns=node(n,'ShaderNodeTexNoise'); ns.inputs['Scale'].default_value=38; bp=node(n,'ShaderNodeBump'); bp.inputs['Strength'].default_value=.06
     n.links.new(ns.outputs[0],bp.inputs['Height']); n.links.new(bp.outputs[0],b.inputs['Normal']); return m
+OURO=((.86,.58,.24,1),(.075,.036,.012,1))
 def wood(seed=0,dark=1,stretch=(.55,2.6,2.6)):
     m,n,b=mat('wood'); t=node(n,'ShaderNodeTexCoord'); mp=node(n,'ShaderNodeMapping')
     mp.inputs['Scale'].default_value=stretch; mp.inputs['Location'].default_value=(seed*3.7,seed*1.9,seed*2.3); mp.inputs['Rotation'].default_value=(.12*(seed-2),.1,.22*(seed-2))
@@ -79,42 +80,29 @@ def cam(w,h,pxw,cy=0):
 def shot(p): sc.render.filepath=f'{OUT}/{p}.png'; bpy.ops.render.render(write_still=True)
 AG=[-90+22.5*i for i in range(9)]
 if what in('g','d','l'):
-    M=silver(); root=link(bpy.data.objects.new('root',None)); mk={'g':pearl,'d':wood,'l':garnet}[what]
-    objs=[]; PM=silver() if what=='d' else silver((.95,.60,.20,1),(.10,.035,.008,1))
-    def bead(seed,cap):
-        os=[]
+    M=silver(*OURO); root=link(bpy.data.objects.new('root',None)); mk={'g':pearl,'d':wood,'l':garnet}[what]
+    objs=[]
+    def bead(seed):
+        ps=[]
         if what=='l':
             bpy.ops.mesh.primitive_uv_sphere_add(radius=1,segments=12,ring_count=8,rotation=(0,math.pi/2,0)); b=act()
             bv=b.modifiers.new('b','BEVEL'); bv.width=.018; bv.segments=2
         else: b=ball(1,s=(.97,1,1))
-        if cap: # Pai-Nosso: metal em gomos, diferente das Ave-Marias
-            bpy.data.objects.remove(b)
-            bpy.ops.mesh.primitive_uv_sphere_add(radius=1,segments=192,ring_count=96,rotation=(0,math.pi/2,0)); bpy.ops.object.transform_apply(rotation=True); b=smooth(act())
-            for v in b.data.vertices:
-                x,y,z=v.co; q=math.hypot(y,z); g=abs(math.cos(6*math.atan2(z,y)))**.55; k=1-.15*(1-g)*min(1,q*1.5); v.co=(x*.93,y*k,z*k)
-            for xx in(-.3,.3): os.append(torus(math.sqrt(1-(xx/.93)**2)*.985,.035,(xx,0,0),(0,math.pi/2,0),PM))
-            setm(b,PM)
-        else: setm(b,mk(seed))
-        os.append(b)
+        setm(b,mk(seed))
+        ps.append(b)
         for s in(-1,1):
-            os.append(torus(.17,.05,(s*1.2,0,0),(0,0,0) ,M))
-            bpy.ops.mesh.primitive_cylinder_add(radius=.055,depth=.3,location=(s*1.0,0,0),rotation=(0,math.pi/2,0)); os.append(setm(smooth(act()),M))
-            os.append(torus(.1,.05,(s*.99,0,0),(0,math.pi/2,0),M))
-            if cap: # calota de prata com pétalas e bolinhas
-                for k in range(8):
-                    a=k*math.pi/4
-                    os.append(ball(.235,(s*.84,.44*math.cos(a),.44*math.sin(a)),(.34,1,1),M,(0,0,0)))
-                    os.append(ball(.07,(s*.70,.72*math.cos(a+.39),.72*math.sin(a+.39)),(1,1,1),M))
-                os.append(torus(.3,.06,(s*.955,0,0),(0,math.pi/2,0),M)); os.append(torus(.66,.045,(s*.755,0,0),(0,math.pi/2,0),M))
-        for o in os: o.parent=root
-        return os
-    cam(3,3,216); rows=[('a0',1,0),('a1',2,0),('a2',4,0),('p',3,1)]
-    for nm,seed,cap in rows:
-        os=bead(seed,cap); sc.render.resolution_x=sc.render.resolution_y=280 if cap else 216
+            ps.append(torus(.17,.05,(s*1.2,0,0),(0,0,0) ,M))
+            bpy.ops.mesh.primitive_cylinder_add(radius=.055,depth=.3,location=(s*1.0,0,0),rotation=(0,math.pi/2,0)); ps.append(setm(smooth(act()),M))
+            ps.append(torus(.1,.05,(s*.99,0,0),(0,math.pi/2,0),M))
+        for o in ps: o.parent=root
+        return ps
+    cam(3,3,216); rows=[('a0',1),('a1',2),('a2',4)]
+    for nm,seed in rows:
+        bs=bead(seed)
         for i,a in enumerate(AG): root.rotation_euler=(0,0,math.radians(a)); shot(f'{what}_{nm}_{i}')
-        for o in os: bpy.data.objects.remove(o)
+        for o in bs: bpy.data.objects.remove(o)
 if what=='link':
-    M=silver(); root=link(bpy.data.objects.new('root',None))
+    M=silver(*OURO); root=link(bpy.data.objects.new('root',None))
     for o in(torus(.3,.085,(-.24,0,0),(0,0,0),M,(1.15,.8,1)),torus(.3,.085,(.27,0,0),(math.pi/2.5,0,0),M,(1.15,.8,1))): o.parent=root
     cam(1.5,1.5,72)
     for i,a in enumerate(AG): root.rotation_euler=(0,0,math.radians(a)); shot(f'link_{i}')
@@ -122,39 +110,51 @@ def tube(pts,r,m,cyc=False):
     c=bpy.data.curves.new('t','CURVE'); c.dimensions='3D'; c.bevel_depth=r; c.bevel_resolution=6; s=c.splines.new('POLY'); s.points.add(len(pts)-1); s.use_cyclic_u=cyc
     for p,q in zip(s.points,pts): p.co=(*q,1)
     o=link(bpy.data.objects.new('t',c)); c.materials.append(m); return o
-if what=='medal':
-    M=silver(); cam(2.8,3.4,420)
-    bpy.ops.mesh.primitive_cylinder_add(radius=1,depth=.16,vertices=128); o=act(); o.scale=(1,1.28,1); bv=o.modifiers.new('b','BEVEL'); bv.width=.05; bv.segments=4; setm(smooth(o),M)
-    torus(.97,.06,(0,0,.08),(0,0,0),M,(1,1.28,1)); 
-    for k in range(46):
-        a=k*2*math.pi/46; ball(.03,(.84*math.cos(a),1.1*math.sin(a),.085),m=M)
-    z=.1
-    tube([(-.46,-.5,z),(-.40,.08,z),(0,-.34,z),(.40,.08,z),(.46,-.5,z)],.055,M)
-    tube([(-.56,-.08+.0,z+.02),(.56,-.08,z+.02)],.035,M)
-    tube([(0,-.08,z),(0,.78,z)],.055,M); tube([(-.27,.5,z),(.27,.5,z)],.055,M)
-    for s in(-1,1):
-        for k in range(3): ball(.045,(s*(.14+.2*k),-.78+.05*k*k,z-.02),(1,1,.6),M)
-    ball(.06,(0,-.78,z-.02),(1,1,.6),M)
-    torus(.17,.05,(0,1.43,0),(0,0,0),M); torus(.15,.045,(-1.13,.35,0),(0,0,0),M); torus(.15,.045,(1.13,.35,0),(0,0,0),M)
+def esmalte(path): # imagem esmaltada: cor da pintura, quase sem reflexo
+    m,n,b=mat('img'); t=node(n,'ShaderNodeTexImage'); t.image=bpy.data.images.load(os.path.abspath(path)); t.extension='EXTEND'
+    n.links.new(t.outputs['Color'],b.inputs['Base Color']); n.links.new(t.outputs['Color'],b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value=.42; b.inputs['Roughness'].default_value=.45; b.inputs['Specular IOR Level'].default_value=.12; return m
+def medalhao(ry,img): # moldura de ouro velho com corda e a imagem de Maria no fundo
+    G=silver(*OURO)
+    bpy.ops.mesh.primitive_cylinder_add(radius=1,depth=.22,vertices=128); o=act(); o.scale=(1,ry,1); bv=o.modifiers.new('b','BEVEL'); bv.width=.07; bv.segments=5; setm(smooth(o),G)
+    torus(.93,.085,(0,0,.11),(0,0,0),G,(1,ry,1)); torus(.80,.032,(0,0,.13),(0,0,0),G,(1,ry,1))
+    q=round(44*(1+ry)/2)
+    for k in range(q):
+        a=k*2*math.pi/q; ball(.036,(.865*math.cos(a),.865*ry*math.sin(a),.165),m=G)
+    bpy.ops.mesh.primitive_circle_add(radius=.80,vertices=128,fill_type='NGON',location=(0,0,.125)); d=act(); d.scale=(1,ry,1); setm(d,esmalte(img)); return G
+if what=='pai': # argolas da conta do Pai-Nosso, giram com a corrente (o medalhão fica sempre em pé)
+    G=silver(*OURO); root=link(bpy.data.objects.new('root',None))
+    for s_ in(-1,1):
+        bpy.ops.mesh.primitive_cylinder_add(radius=.075,depth=.3,location=(s_*1.02,0,0),rotation=(0,math.pi/2,0)); a=setm(smooth(act()),G); a.parent=root; torus(.17,.05,(s_*1.24,0,0),(0,0,0),G).parent=root
+    cam(3,3,280)
+    for i,a in enumerate(AG): root.rotation_euler=(0,0,math.radians(a)); shot(f'pai_{i}')
+if what=='maria': cam(2.2,2.2,420); medalhao(1,sys.argv[4]); shot('maria')
+if what=='medal': # medalha central, oval; as argolas de cima prendem as duas pontas da volta
+    cam(2.8,3.4,560); G=medalhao(1.28,sys.argv[4])
+    for x,y in((-.86,1.0),(.86,1.0),(0,-1.43)): torus(.16,.055,(x,y,0),(0,0,0),G)
     shot('medal')
+def madeira(seed,st): # ébano, quase sem verniz
+    m=wood(seed,.30,st); b=next(x for x in m.node_tree.nodes if x.type=='BSDF_PRINCIPLED'); b.inputs['Coat Weight'].default_value=.08; b.inputs['Specular IOR Level'].default_value=.18; return m
 if what=='cruz': # só a cruz; o corpo é a foto de uma peça real, montada em empacotar.py
-    M=silver(); cam(2.9,4.0,870,.05)
+    G=silver(*OURO); cam(2.9,4.0,870,.05)
     def box(x,y,sx,sy,sz,m,z=0,bw=.03):
         bpy.ops.mesh.primitive_cube_add(size=1,location=(x,y,z)); o=act(); o.scale=(sx,sy,sz); bpy.ops.object.transform_apply(scale=True,location=False,rotation=False)
-        bv=o.modifiers.new('b','BEVEL'); bv.width=bw; bv.segments=4; return setm(smooth(o),m)
-    # madeira quase preta, com filete de prata por fora
-    box(0,-.05,.36,3.3,.16,M,-.03,.025); box(0,.62,2.3,.36,.16,M,-.03,.025)
-    box(0,-.05,.29,3.24,.2,wood(2,.5,(5,.5,5)),.01,.03); box(0,.62,2.24,.29,.202,wood(5,.5,(.5,5,5)),.01,.03)
-    # ponteiras: luva lisa, aro e botão
-    def end(x,y,dx,dy):
-        v=abs(dy)
-        box(x-dx*.07,y-dy*.07,.40 if v else .16,.16 if v else .40,.25,M,.01,.035)
-        box(x-dx*.17,y-dy*.17,.385 if v else .03,.03 if v else .385,.25,M,.01,.012)
-        ball(.10,(x+dx*.06,y+dy*.06,.0),(1,1,.8),M); ball(.045,(x+dx*.165,y+dy*.165,0),m=M)
-    end(0,-1.7,0,-1); end(-1.15,.62,-1,0); end(1.15,.62,1,0); end(0,1.6,0,1)
-    torus(.105,.034,(0,1.86,0),(0,0,0),M)
-    # INRI numa plaquinha com as letras gravadas
-    box(0,1.22,.40,.17,.05,M,.125,.018)
-    tx=bpy.data.curves.new('i','FONT'); tx.body='I N R I'; tx.size=.12; tx.align_x='CENTER'; tx.align_y='CENTER'; tx.extrude=.004; to=link(bpy.data.objects.new('i',tx)); to.location=(0,1.22,.15)
-    dk,_,db=mat('dk'); db.inputs['Base Color'].default_value=(.03,.025,.02,1); tx.materials.append(dk)
+        bv=o.modifiers.new('b','BEVEL'); bv.width=bw; bv.segments=5; return setm(smooth(o),m)
+    def disco(x,y,r,d,z=0):
+        bpy.ops.mesh.primitive_cylinder_add(radius=r,depth=d,vertices=72,location=(x,y,z)); o=act(); bv=o.modifiers.new('b','BEVEL'); bv.width=.04; bv.segments=5; return setm(smooth(o),G)
+    # raios finos atrás do cruzamento
+    for q in range(4):
+        for k in range(7):
+            a=math.radians(45+90*q+(k-3)*9.5); L=.60-.055*abs(k-3)
+            bpy.ops.mesh.primitive_cone_add(radius1=.024,radius2=.006,depth=L,vertices=12,location=(math.cos(a)*(L/2+.1),.62+math.sin(a)*(L/2+.1),-.07),rotation=(0,math.pi/2,a)); setm(smooth(act()),G)
+    # moldura de ouro velho, friso interno e madeira escura embutida
+    box(0,-.03,.34,3.1,.17,G,-.03,.03); box(0,.62,2.16,.34,.17,G,-.03,.03)
+    box(0,-.03,.255,3.02,.19,madeira(2,(5,.5,5)),.0,.02); box(0,.62,2.08,.255,.192,madeira(5,(.5,5,5)),.0,.02)
+    # pontas em trevo
+    for x,y,dx,dy in((0,-1.57,0,-1),(-1.08,.62,-1,0),(1.08,.62,1,0),(0,1.49,0,1)):
+        px,py=-dy,dx; disco(x,y,.17,.24,.0)
+        for a,b in((.195,0),(0,.185),(0,-.185)):
+            X,Y=x+dx*a+px*b,y+dy*a+py*b; disco(X,Y,.128,.21); torus(.083,.016,(X,Y,.108),(0,0,0),G); ball(.042,(X,Y,.10),(1,1,.8),G)
+        torus(.115,.02,(x,y,.12),(0,0,0),G); ball(.065,(x,y,.115),(1,1,.7),G)
+        b_=box(x-dx*.2,y-dy*.2,.37 if dy else .035,.035 if dy else .37,.23,G,.0,.012)
+    torus(.088,.03,(0,1.90,0),(0,0,0),G)
     shot('cruz')

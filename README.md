@@ -3,9 +3,9 @@
 Rosário interativo em latim, com tradução em português. Uma página só (`index.html`, sem build), as pinturas em `arte/` e as peças do terço em `terco/`.
 
 - Toque à direita para avançar e à esquerda para voltar (no terço ou no texto), deslize para os lados ou use as setas do teclado. Cada gesto passa uma só conta.
-- O terço pende em U em volta da pintura, com a conta atual embaixo, no centro. Glória, Ó meu Jesus, mistério e Pai-Nosso são rezados na mesma conta grande, e a corrente só anda quando a conta muda. Madrepérola (gozosos), madeira (dolorosos), granada (gloriosos); contas do Pai-Nosso em metal.
+- O terço pende em U em volta da pintura, com a conta atual embaixo, no centro. Glória, Ó meu Jesus, mistério e Pai-Nosso são rezados na mesma conta grande, e a corrente só anda quando a conta muda. Madrepérola (gozosos), madeira (dolorosos), granada (gloriosos); contas do Pai-Nosso em medalhinhas de ouro velho com a imagem de Maria.
 - A oração aparece reduzida; deslize o texto para cima ou toque em "Ler completa". A escolha fica guardada.
-- Mistérios, idioma, tamanho da letra, som e o ponto em que você está ficam nos três pontinhos.
+- Mistérios, idioma, tamanho da letra, e som ficam nos três pontinhos. O terço inteiro aparece pequeno no canto esquerdo; toque para ver grande, com o ponto em que você está.
 - Mistérios por dia, como no documento de origem: gozosos (segunda e quinta), dolorosos (terça e sexta), gloriosos (quarta, sábado e domingo).
 - O ponto da oração fica guardado no aparelho por seis horas (`localStorage`, chave `rosarium_v1`).
 
@@ -25,10 +25,11 @@ Os trechos bíblicos (`GOSP`) são tradução própria do latim, conferida com a
 
 ## Terço
 
-O Cristo do crucifixo é a foto de uma peça de prata espanhola do século XVI (Cleveland Museum of Art, 1950.366, CC0), recortada em `terco/corpo.webp`. Contas, medalha, cruz e elos foram modelados e renderizados no Blender (`bpy` 5.2, Cycles) e são imagens com transparência. Cada conta tem 9 ângulos, para a luz vir sempre do mesmo lado. Para refazer, na pasta `terco/`:
+O Cristo do crucifixo e a plaquinha INRI são fotos de uma peça florentina de bronze dourado, c. 1550 (Art Institute of Chicago, 22472, CC0), recortadas em `terco/corpo.webp` e `terco/inri.webp`. Nas contas do Pai-Nosso e na medalha está a *Imaculada Conceição* de Murillo, c. 1680 (Cleveland Museum of Art, 1959.189, CC0), em `terco/fonte-maria-*.jpg`. Contas, medalha, cruz e elos foram modelados e renderizados no Blender (`bpy` 5.2, Cycles) e são imagens com transparência. Cada conta tem 9 ângulos, para a luz vir sempre do mesmo lado. Para refazer, na pasta `terco/`:
 
     pip install bpy==5.2.6 pillow numpy
-    mkdir r; for p in g d l link medal cruz; do python terco3d.py $p r 64; done
+    mkdir r; for p in g d l link pai cruz; do python terco3d.py $p r 64; done
+    python terco3d.py maria r 96 fonte-maria-conta.jpg; python terco3d.py medal r 96 fonte-maria-medalha.jpg
     python empacotar.py
 
 ## Pinturas (domínio público, CC0)
