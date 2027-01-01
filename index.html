@@ -269,7 +269,7 @@ const piece=(x,it,k,px,py,a,R,shadow,lift=0)=>{
   if(shadow){const s=r*(2.7+lift*.2);x.drawImage(shade,px+r*(.38+lift*.1)-s/2,py+r*(.48+lift*.06)-s/2,s,s);return}
   const b=beadSet();if(!b)return;
   it.t==='p'?sprite(x,IMG[b+'-p'],280,0,px,py,r*3,a):sprite(x,IMG[b+'-a'],216,k%3,px,py,r*3,a)};
-const half=(t,R)=>t==='x'?R*.1:t==='m'?R*1.9:t==='p'?R*1.68:R*1.34;
+const half=(t,R)=>t==='x'?R*.1:t==='m'?R*1.68:t==='p'?R*1.68:R*1.34;
 const links=(x,R,at,from,to)=>{const im=ready('elo'),d=R*.66,n=Math.round((to-from)/d);if(!im||n<1)return;
   for(let i=0;i<n;i++){const q=at(from+(to-from)*(i+.5)/n);if(q)sprite(x,im,72,0,q[0],q[1],d*1.62,q[2])}};
 
@@ -296,7 +296,7 @@ const paint=()=>{
   const S0=s=>at((s-o)*sp),lim=(L[Q]+R*9)/sp;
   cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,H);
   const vis=IT.map((it,k)=>({it,k,d:it.c-o})).filter(v=>Math.abs(v.d)<lim+3);
-  const place=v=>{const q=S0(v.it.c),l=Math.exp(-((v.d/.55)**2));return[v.it,v.k,q[0],q[1],v.it.t==='x'?swing:v.it.t==='m'?q[2]*.55+swing*.4:q[2],R]};
+  const place=v=>{const q=S0(v.it.c),l=Math.exp(-((v.d/.55)**2));return[v.it,v.k,q[0],q[1],v.it.t==='x'?swing:v.it.t==='m'?q[2]*.95+swing*.4:q[2],R]};
   const P=vis.map(v=>[place(v),v.it.t==='a'||v.it.t==='p'?Math.exp(-((v.d/.55)**2)):0]);
   P.forEach(([p,l])=>piece(cx,...p,true,l));
   for(let i=1;i<vis.length;i++){const a=vis[i-1].it,b=vis[i].it;links(cx,R,s=>S0(s/sp),a.c*sp+half(a.t,R),b.c*sp-half(b.t,R))}
