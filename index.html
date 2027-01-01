@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Rosarium interativo</title>
-<meta name="claude:search" content="Rosário católico interativo em latim, com tradução em português. Um terço realista, renderizado em 3D, pende na tela em volta de uma pintura flamenga antiga do mistério; a pessoa toca à direita ou à esquerda, ou desliza, e passa uma conta por vez enquanto reza; o texto da oração fica recolhido e pode ser estendido. Fundo azul, vermelho ou dourado conforme os mistérios gozosos, dolorosos ou gloriosos. Traz o evangelho e uma breve reflexão em cada mistério, a ladainha e a Salve Regina. Também chamado de terço virtual, rosary app, contador de Ave Marias.">
+<meta name="claude:search" content="Rosário católico interativo em latim, com tradução em português. Um terço realista, renderizado em 3D, pende na tela em volta de uma pintura clássica do mistério; a pessoa toca à direita ou à esquerda, ou desliza, e passa uma conta por vez enquanto reza; o texto da oração fica recolhido e pode ser estendido. Fundo azul, vermelho ou dourado conforme os mistérios gozosos, dolorosos ou gloriosos. Traz o evangelho e uma breve reflexão em cada mistério, a ladainha e a Salve Regina. Também chamado de terço virtual, rosary app, contador de Ave Marias.">
 <meta name="description" content="Reze o terço conta por conta, em latim e português, com evangelho e reflexão em cada mistério.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -48,7 +48,7 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #scene{position:absolute;inset:0 auto 0 0;width:var(--sw,100%);background:radial-gradient(ellipse 60% 46% at var(--cx,50%) var(--cy,32%),var(--hi),var(--c))}
 #sheet{--st:env(safe-area-inset-top,0px)}
 #pic{transform-origin:0 0;position:absolute;overflow:hidden;pointer-events:none;-webkit-mask:var(--mask) 0 0/100% 100% no-repeat;mask:var(--mask) 0 0/100% 100% no-repeat}
-#pic img{position:absolute}#pic #soft{inset:-6%;width:112%;height:112%;object-fit:cover;filter:blur(16px) brightness(.8)}
+#pic .lay{position:absolute;inset:0;overflow:hidden}#pic img{position:absolute}#pic .soft{inset:-6%;width:112%;height:112%;object-fit:cover;filter:blur(16px) brightness(.8)}
 #pic .side{-webkit-mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000);mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000)}#pic .flat{-webkit-mask:linear-gradient(#0000,#000 9%,#000 91%,#0000);mask:linear-gradient(#0000,#000 9%,#000 91%,#0000)}
 #cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .live #pic{transition:opacity .45s}.in #pic{opacity:.13}
@@ -118,7 +118,7 @@ dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-hei
 <body data-set="g">
 <h1>Rosarium</h1>
 <main id="app">
-<section id="scene" aria-hidden="true"><div id="pic"><img id="soft" alt=""><img id="art" alt=""></div><canvas id="cv"></canvas></section>
+<section id="scene" aria-hidden="true"><div id="pic"></div><canvas id="cv"></canvas></section>
 <section id="inner" class="pray" aria-label="Texto"></section>
 <section id="panel" aria-label="Oração">
   <div id="top">
@@ -141,7 +141,7 @@ dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-hei
   <p class="note">Toque à direita avança, à esquerda volta. Para aumentar a letra, abra dois dedos sobre o texto ou toque em “AA”. O terço é um objeto solto: puxe qualquer conta com o dedo. Dois dedos aproximam e giram; a lupa leva à conta atual. O ponto em que parou fica guardado neste aparelho por seis horas.</p>
   <p class="note">Trechos bíblicos traduzidos do latim para este site; reflexões escritas para este site.</p>
   <p class="note" id="cred"></p>
-  <p class="note">Nas contas do Pai-Nosso e na medalha, a Imaculada Conceição de Murillo. O Cristo do crucifixo e a plaquinha INRI são fotos de uma peça florentina de bronze dourado, c. 1550. Obras em domínio público do Metropolitan Museum of Art (Nova York), do Art Institute of Chicago, do Cleveland Museum of Art, do Museu do Louvre e do Museu de Capodimonte (Nápoles). Os painéis do retábulo foram ampliados digitalmente.</p>
+  <p class="note">Nas contas do Pai-Nosso e na medalha, a Imaculada Conceição de Murillo. O Cristo do crucifixo e a plaquinha INRI são fotos de uma peça florentina de bronze dourado, c. 1550. Obras em domínio público; fotos dos museus (Metropolitan, Art Institute of Chicago, Cleveland Museum of Art) e do Wikimedia Commons.</p>
 </div></dialog>
 <dialog id="view" aria-label="Pintura"><img id="vI" alt=""><div><p id="vT"></p><button id="dX">Fechar</button></div></dialog>
 <script>
@@ -231,25 +231,25 @@ g:{n:'Gaudii',pt:'Mistérios gozosos',d:'seg e qui',days:[1,4],m:[['Annuntiatio'
 d:{n:'Doloris',pt:'Mistérios dolorosos',d:'ter e sex',days:[2,5],m:[['Agonia in Horto','Jesus ora no Getsêmani antes de sua Paixão.','Mt 26,36-46'],['Flagellatio','Jesus é açoitado por ordem de Pilatos.','Jo 19,1'],['Coronatio Spinis','Jesus é coroado com espinhos.','Mt 27,27-31'],['Baiulatio Crucis','Jesus carrega a cruz até o Calvário.','Lc 23,26-32'],['Crucifixio','Jesus morre na cruz pela salvação da humanidade.','Lc 23,33-46']]},
 l:{n:'Gloriae',pt:'Mistérios gloriosos',d:'qua, sáb, dom',days:[3,6,0],m:[['Resurrectio','Jesus ressuscita dos mortos no terceiro dia.','Mt 28,1-10'],['Ascensio','Jesus sobe aos céus.','At 1,6-11'],['Descensus Spiritus Sancti','O Espírito Santo desce sobre os apóstolos no Pentecostes.','At 2,1-13'],['Assumptio Mariae','Maria é elevada ao céu em corpo e alma.','Lc 1,48-49'],['Coronatio Mariae','Maria é coroada Rainha do Céu e da Terra.','Ap 12,1']]}};
 const ORD=['Primeiro','Segundo','Terceiro','Quarto','Quinto'],KEYS=['g','d','l'];
-// Pinturas de cada mistério, na ordem em que aparecem: [arquivo, o que mostra, autor e data, parte à vista na lista]
-const MET='Retábulo dos Quinze Mistérios, Bruxelas, c. 1515–20',T='50% 20%';
+// Pinturas de cada mistério, na ordem em que aparecem: [arquivo, o que mostra, autor e data, parte à vista na lista, quanto do corte sai de cima (0 a 1)]
+const T='50% 20%';
 const ART={
-g0:[['g0','A Anunciação',MET,T],['g0b','A Anunciação','Jean Hey, 1490–95','60% 60%']],
-g1:[['g1','A Visitação',MET,T],['g1b','A Visitação','Domenico Ghirlandaio, 1491','50% 30%']],
-g2:[['g2','O Nascimento de Jesus',MET,T],['g2b','O Nascimento de Jesus','Fra Bartolommeo, 1504–7','50% 60%'],['g2c','A Adoração do Menino Jesus','Vincenzo Frediani, c. 1490','50% 40%']],
-g3:[['g3','A Apresentação no Templo',MET,T]],
-g4:[['g4','Jesus entre os doutores',MET,T]],
-d0:[['d0','A Agonia no Horto',MET,T],['d0b','A Agonia no Horto','Rafael, c. 1504','50% 30%']],
-d1:[['d1','A Flagelação',MET,T],['d1b','A Flagelação','Caravaggio, 1607','50% 30%']],
-d2:[['d2','A Coroação de Espinhos',MET,T],['d2b','Jesus escarnecido pelos soldados','Édouard Manet, 1865','50% 30%']],
-d3:[['d3','Jesus carrega a cruz',MET,T],['d3b','Jesus carrega a cruz','Sebastiano del Piombo, c. 1515–17','40% 40%'],['d3c','Maria no caminho do Calvário','Jean Hey, c. 1500','50% 20%']],
-d4:[['d4','A Crucifixão',MET,T],['d4b','A Crucifixão','Francisco de Zurbarán, 1627','50% 20%']],
-l0:[['l0','A Ressurreição',MET,T],['l0b','A Ressurreição','Cecco del Caravaggio, c. 1619–20','50% 10%']],
-l1:[['l1','A Ascensão',MET,T],['l1b','A Ascensão','Cartuxa de Saint-Honoré, c. 1495','50% 0%']],
-l2:[['l2','Pentecostes',MET,T],['l2b','Pentecostes','Oficina de Bernard van Orley, c. 1520','50% 20%']],
-l3:[['l3','A Assunção de Maria','Marcellus Coffermans, século XVI','50% 0%'],['l3b','A Assunção de Maria','El Greco, 1577–79','50% 0%']],
-l4:[['l4','A Coroação de Maria',MET,T],['l4b','A Coroação de Maria','Annibale Carracci, c. 1595','50% 0%']],
-ini:[['ini','Nossa Senhora na coroa de rosas',MET,'50% 0%'],['inib','A Imaculada Conceição','Bartolomé Esteban Murillo, c. 1680','50% 10%']]};
+g0:[['g0','A Anunciação','Murillo, c. 1660',T],['g0b','A Anunciação','Philippe de Champaigne, c. 1644',T]],
+g1:[['g1','A Visitação','Philippe de Champaigne, século XVII',T],['g1b','A Visitação','Domenico Ghirlandaio, 1491',T]],
+g2:[['g2','A Adoração dos Pastores','Murillo, c. 1657',T],['g2b','A Adoração dos Pastores','Gerard van Honthorst, 1622',T],['g2c','O Nascimento de Jesus','Fra Bartolommeo, 1504–7',T]],
+g3:[['g3','A Apresentação no Templo','Philippe de Champaigne, 1648',T],['g3b','A Apresentação no Templo','Luca Giordano, c. 1670',T]],
+g4:[['g4','Jesus entre os doutores','Paolo Veronese, c. 1560',T],['g4b','Jesus entre os doutores','Jusepe de Ribera, século XVII',T]],
+d0:[['d0','Jesus no Getsêmani','Heinrich Hofmann, c. 1890',T],['d0b','Jesus no Getsêmani','Gerard van Honthorst, c. 1617',T]],
+d1:[['d1','A Flagelação','Caravaggio, 1607',T],['d1b','A Flagelação','Peter Paul Rubens, c. 1617',T]],
+d2:[['d2','A Coroação de Espinhos','Caravaggio, c. 1603',T],['d2b','A Coroação de Espinhos','Anthony van Dyck, c. 1619',T],['d2c','Jesus escarnecido pelos soldados','Édouard Manet, 1865',T]],
+d3:[['d3','Jesus carrega a cruz','Ticiano, c. 1560',T],['d3b','Jesus carrega a cruz','Sebastiano del Piombo, c. 1515–17',T],['d3c','Jesus carrega a cruz','Anthony van Dyck, c. 1618',T]],
+d4:[['d4','A Crucifixão','Anthony van Dyck, c. 1618',T,.04],['d4b','Cristo crucificado','Diego Velázquez, c. 1632',T,.04],['d4c','A Crucifixão','Francisco de Zurbarán, 1627',T,.04]],
+l0:[['l0','A Ressurreição','Peter Paul Rubens, c. 1616',T],['l0b','A Ressurreição','Cecco del Caravaggio, c. 1619–20',T,.04]],
+l1:[['l1','A Ascensão','Gustave Doré, 1879',T,.04],['l1b','A Ascensão','Rembrandt, 1636',T]],
+l2:[['l2','Pentecostes','Juan Bautista Maíno, c. 1615–20',T],['l2b','Pentecostes','Anthony van Dyck, c. 1618–20',T]],
+l3:[['l3','A Assunção de Maria','Guido Reni, c. 1642',T,.04],['l3b','A Assunção de Maria','El Greco, 1577–79',T]],
+l4:[['l4','A Coroação de Maria','Diego Velázquez, c. 1635',T],['l4b','A Coroação de Maria','Annibale Carracci, c. 1595',T]],
+ini:[['ini','Nossa Senhora do Rosário','Murillo, c. 1675–80',T,.04],['inib','A Imaculada Conceição','Murillo, c. 1680',T]]};
 // Reflexões escritas para este site (não são textos oficiais da Igreja): uma para cada mistério
 const REFL={
 g:['Maria não entende tudo, mas confia e diz sim. Que eu também acolha a vontade de Deus, mesmo quando ela muda os meus planos.',
@@ -490,14 +490,16 @@ const layout=()=>{if(!G)return;const{text,extra,inside,mid}=parts,T=$('text'),I=
 // Pintura do momento: as de cada mistério se revezam ao longo da dezena
 const frame=s=>{const k=artKey(s),a=ART[k],n=a.length;return a[k==='ini'?+(s.of===3||s.k==='salve'||s.k==='lit'||s.k==='oremus'):!s.n?(s.k==='gloria'||s.k==='iesu'?n-1:0):Math.min(n-1,Math.floor((s.n-1)*n/10))]};
 // A pintura preenche a volta; corta no máximo 14% de um lado (18% na tela larga), para a cena continuar inteira.
-// Se ainda sobrar beirada, aparece a mesma pintura desfocada atrás (#soft)
-const seat=im=>{if(!G||!im.naturalWidth)return;const[, ,w,h]=G.pic,n=im.naturalWidth,m=im.naturalHeight,k=Math.min(Math.max(w/n,h/m),Math.min(w/n,h/m)*(wide.matches?1.22:1.16)),a=n*k,b=m*k;Object.assign(im.style,{width:a+'px',height:b+'px',left:(w-a)/2+'px',top:(h-b)*(b>h?.3:.5)+'px'});im.classList.toggle('side',a<w-2);im.classList.toggle('flat',b<h-2)};
+// Se ainda sobrar beirada, aparece a mesma pintura desfocada atrás (.soft)
+const seat=im=>{if(!G||!im.naturalWidth)return;const[, ,w,h]=G.pic,n=im.naturalWidth,m=im.naturalHeight,k=Math.min(Math.max(w/n,h/m),Math.min(w/n,h/m)*(wide.matches?1.22:1.16)),a=n*k,b=m*k;Object.assign(im.style,{width:a+'px',height:b+'px',left:(w-a)/2+'px',top:(h-b)*(b>h?+im.dataset.y:.5)+'px'});im.classList.toggle('side',a<w-2);im.classList.toggle('flat',b<h-2)};
+// Cada pintura é uma camada completa (fundo desfocado + cena com as beiradas desfeitas). A nova surge por cima da
+// anterior, que só sai depois: assim nada aparece recortado no meio da troca.
 let shown='';
-const show=s=>{const a=frame(s),k=a[0],im=$('art');if(k===shown)return;const was=shown;shown=k;
-  const n=new Image();n.onload=()=>{if(shown!==k)return;const o=im.cloneNode();o.removeAttribute('id');o.className='old';document.querySelectorAll('#pic .old').forEach(e=>e.remove());
-    im.onload=()=>seat(im);im.src=n.src;$('soft').src=n.src;im.alt=a[1];seat(im);
-    if(was&&!calm.matches){im.after(o);im.animate([{opacity:0},{opacity:1}],{duration:600,easing:'ease-in-out'});o.animate([{opacity:1},{opacity:0}],{duration:600,easing:'ease-in-out'}).onfinish=()=>o.remove()}};
-  n.src=`arte/${k}.webp`};
+const show=s=>{const a=frame(s),k=a[0];if(k===shown)return;const was=shown;shown=k;
+  const lay=document.createElement('div'),soft=new Image(),im=new Image();lay.className='lay';soft.className='soft';im.className='cut';im.dataset.y=a[4]??.3;im.alt=a[1];soft.alt='';lay.append(soft,im);
+  const src=`arte/${k}.webp`;im.src=soft.src=src;
+  Promise.all([im.decode(),soft.decode()]).catch(()=>{}).then(()=>{if(shown!==k||!im.naturalWidth)return;const old=[...$('pic').children];old.forEach(e=>e.querySelector('#art')?.removeAttribute('id'));im.id='art';$('pic').append(lay);seat(im);
+    const done=()=>old.forEach(e=>e.remove());if(!was||calm.matches)done();else lay.animate([{opacity:0},{opacity:1}],{duration:800,easing:'ease-in-out'}).onfinish=done})};
 let lastK='',lastI=0;
 const draw=()=>{
   const q=SETS[S.set],i=S.at[S.set],s=ST[i],m=s.d!=null&&q.m[s.d],adj=q.pt.split(' ')[1].slice(0,-1);
@@ -545,7 +547,7 @@ const fwd=()=>{const i=S.at[S.set];if(i<N){go(i+1);nod($('next'))}},rew=()=>{con
 const start=d=>{
   try{load(JSON.parse(localStorage.getItem(KEY)))}catch{}
   load(d);geometry();['elo','cruz','cruz-sombra','medalha','medalha-sombra','pai','maria'].forEach(pic);draw();
-  const relayout=()=>{geometry();document.querySelectorAll('#pic img:not(#soft)').forEach(seat);layout();paint()};new ResizeObserver(relayout).observe(app);document.fonts?.ready.then(relayout);wide.addEventListener('change',relayout);
+  const relayout=()=>{geometry();document.querySelectorAll('#pic .cut').forEach(seat);layout();paint()};new ResizeObserver(relayout).observe(app);document.fonts?.ready.then(relayout);wide.addEventListener('change',relayout);
   requestAnimationFrame(()=>requestAnimationFrame(()=>app.classList.add('live')));
   const sheet=$('sheet'),view=$('view');let g=null,tap=-1e9;
   // Toque: direita avança, esquerda volta; deslizar faz o mesmo. Arrastar uma peça puxa o terço, como um objeto.

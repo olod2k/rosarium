@@ -34,11 +34,43 @@ O Cristo do crucifixo e a plaquinha INRI são fotos de uma peça florentina de b
     python terco3d.py maria r 96 fonte-maria-conta.jpg; python terco3d.py medal r 96 fonte-maria-medalha.jpg
     python empacotar.py
 
-## Pinturas (domínio público, CC0)
+## Pinturas (domínio público)
 
-- Metropolitan Museum of Art, 437216 (1987.290.3a–p): *The Fifteen Mysteries and the Virgin of the Rosary*, pintor de Bruxelas, c. 1515–20. Catorze mistérios e a imagem de abertura.
-- Art Institute of Chicago, 102088: *Assumption of the Virgin*, Marcellus Coffermans, século XVI. Usada no quarto glorioso, porque o painel do retábulo mostra a morte de Maria, e não a Assunção.
+Fotos do Art Institute of Chicago, Cleveland Museum of Art e Wikimedia Commons, recortadas na cena principal (proporção perto de 0,9) para preencher a volta. Preferir desenho natural (Renascença tardia em diante); evitar painéis e miniaturas medievais ou flamengos de desenho duro. O retábulo de Bruxelas e as gravuras de Dürer usados antes estão no histórico do git.
 
-- Segundas e terceiras pinturas da dezena (arquivos com `b` e `c`): Art Institute of Chicago 16327, 184371, 80537, 234781, 183006, 80084, 19336, 16313, 41217, 87479, 16499 (Manet); Metropolitan 435853 e 437371 (Rafael); Cleveland Museum of Art 1959.189; via Wikimedia Commons, em domínio público: Flagelação de Caravaggio (Capodimonte) e Visitação de Ghirlandaio (Louvre). Evitar miniaturas e painéis medievais de desenho duro. A Apresentação no Templo e "Jesus entre os doutores" têm uma só pintura.
-
-Os painéis do retábulo foram recortados da foto do museu e ampliados cerca de duas vezes com o modelo Real-ESRGAN (`realesr-general-x4v3`), misturado à imagem original. As gravuras de Dürer usadas antes estão no histórico do git.
+- `g0` A Anunciação, Murillo, c. 1660
+- `g0b` A Anunciação, Philippe de Champaigne, c. 1644
+- `g1` A Visitação, Philippe de Champaigne, século XVII
+- `g1b` A Visitação, Domenico Ghirlandaio, 1491
+- `g2` A Adoração dos Pastores, Murillo, c. 1657
+- `g2b` A Adoração dos Pastores, Gerard van Honthorst, 1622
+- `g2c` O Nascimento de Jesus, Fra Bartolommeo, 1504–7
+- `g3` A Apresentação no Templo, Philippe de Champaigne, 1648
+- `g3b` A Apresentação no Templo, Luca Giordano, c. 1670
+- `g4` Jesus entre os doutores, Paolo Veronese, c. 1560
+- `g4b` Jesus entre os doutores, Jusepe de Ribera, século XVII
+- `d0` Jesus no Getsêmani, Heinrich Hofmann, c. 1890
+- `d0b` Jesus no Getsêmani, Gerard van Honthorst, c. 1617
+- `d1` A Flagelação, Caravaggio, 1607
+- `d1b` A Flagelação, Peter Paul Rubens, c. 1617
+- `d2` A Coroação de Espinhos, Caravaggio, c. 1603
+- `d2b` A Coroação de Espinhos, Anthony van Dyck, c. 1619
+- `d2c` Jesus escarnecido pelos soldados, Édouard Manet, 1865
+- `d3` Jesus carrega a cruz, Ticiano, c. 1560
+- `d3b` Jesus carrega a cruz, Sebastiano del Piombo, c. 1515–17
+- `d3c` Jesus carrega a cruz, Anthony van Dyck, c. 1618
+- `d4` A Crucifixão, Anthony van Dyck, c. 1618
+- `d4b` Cristo crucificado, Diego Velázquez, c. 1632
+- `d4c` A Crucifixão, Francisco de Zurbarán, 1627
+- `l0` A Ressurreição, Peter Paul Rubens, c. 1616
+- `l0b` A Ressurreição, Cecco del Caravaggio, c. 1619–20
+- `l1` A Ascensão, Gustave Doré, 1879
+- `l1b` A Ascensão, Rembrandt, 1636
+- `l2` Pentecostes, Juan Bautista Maíno, c. 1615–20
+- `l2b` Pentecostes, Anthony van Dyck, c. 1618–20
+- `l3` A Assunção de Maria, Guido Reni, c. 1642
+- `l3b` A Assunção de Maria, El Greco, 1577–79
+- `l4` A Coroação de Maria, Diego Velázquez, c. 1635
+- `l4b` A Coroação de Maria, Annibale Carracci, c. 1595
+- `ini` Nossa Senhora do Rosário, Murillo, c. 1675–80
+- `inib` A Imaculada Conceição, Murillo, c. 1680
