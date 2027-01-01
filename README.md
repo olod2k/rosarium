@@ -6,7 +6,7 @@ Rosário interativo em latim, com tradução em português. Uma página só (`in
 - Mistérios por dia, como no documento de origem: gozosos (segunda e quinta), dolorosos (terça e sexta), gloriosos (quarta, sábado e domingo).
 - O ponto da oração fica guardado no aparelho por seis horas (`localStorage`, chave `rosarium_v1`).
 
-Para ver: abra o `index.html` no navegador.
+No ar em https://orosario.pages.dev (Cloudflare Pages, projeto `orosario`, envio direto: um push aqui não atualiza o site).
 
 ## Textos
 
