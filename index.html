@@ -397,7 +397,7 @@ const drawSheet=()=>{const q=SETS[S.set],s=ST[S.at[S.set]];
   drawFull()};
 const go=(i,set=S.set)=>{const was=S.at[S.set],same=set===S.set;
   S.set=set;S.at[set]=Math.max(0,Math.min(N,i));S.t=Date.now();save();draw();glide(S.at[set]);awake();
-  if(!same||S.at[set]!==was){const k=ST[S.at[set]].k;sound(k);try{navigator.vibrate?.(k==='ave'?12:k==='gloria'?[30,60,30]:22)}catch{}}
+  if(!same||S.at[set]!==was)sound(ST[S.at[set]].k);
   $('read').scrollTop=0};
 const fwd=()=>{const i=S.at[S.set];go(i===N?0:i+1)},rew=()=>go(S.at[S.set]-1);
 
