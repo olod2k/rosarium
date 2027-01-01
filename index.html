@@ -32,10 +32,11 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* A cena tem tamanho fixo. Quando o texto cresce, ele sobe como uma folha e a cena sobe junto, sem encolher. */
 #app{position:relative;height:100%;overflow:hidden;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 #scene{position:absolute;inset:0 0 auto;height:var(--sh,68%);overflow:hidden;transform:translateY(calc(var(--up,0px)*-1));background:radial-gradient(ellipse 62% 60% at 50% 44%,var(--hi),var(--c));isolation:isolate}
-#art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transform:translateY(calc(var(--up,0px)*.82));-webkit-mask-image:radial-gradient(ellipse 56% 60% at 50% 42%,#000 66%,#0006 84%,#0000);mask-image:radial-gradient(ellipse 56% 60% at 50% 42%,#000 66%,#0006 84%,#0000)}
+#frame{position:absolute;inset:0;overflow:hidden;pointer-events:none;transform:translateY(calc(var(--up,0px)*.82));-webkit-mask-image:radial-gradient(ellipse 56% 60% at 50% 42%,#000 66%,#0006 84%,#0000);mask-image:radial-gradient(ellipse 56% 60% at 50% 42%,#000 66%,#0006 84%,#0000)}
+#frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #panel{position:absolute;inset:auto 0 0;height:var(--ph,32%);display:flex;flex-direction:column;background:var(--c);padding:0 16px max(6px,env(safe-area-inset-bottom))}
-.live #scene{transition:transform var(--ease)}.live #panel{transition:height var(--ease)}.live #art{transition:opacity .25s,transform var(--ease)}
+.live #scene{transition:transform var(--ease)}.live #panel{transition:height var(--ease)}.live #frame{transition:transform var(--ease)}
 #panel::before{content:"";position:absolute;inset:-34px 0 auto;height:35px;background:linear-gradient(#0000,var(--c));pointer-events:none}
 #read{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none}
 #read::-webkit-scrollbar{display:none}
@@ -51,18 +52,13 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .pray{font-size:calc(18px*var(--fs));line-height:1.45;padding:6px 0 2px;max-width:34em;margin:auto}
 .pray p{white-space:pre-line;margin-bottom:.55em}
 .pray .pt{font-style:italic;font-size:.92em}
-.pray.mid{text-align:center;text-wrap:pretty}#probe{position:absolute;left:16px;right:16px;visibility:hidden;pointer-events:none}
-.peek{text-align:center;height:2.9em;overflow:hidden}
-.peek p{margin:0;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:1em}
-.peek.two p{display:block;white-space:nowrap;text-overflow:ellipsis}
+.pray.mid{text-align:center;text-wrap:pretty}#probe{position:absolute;left:0;max-width:none;visibility:hidden;pointer-events:none}
 .pray h3{font-size:1.16em;margin:.5em 0 .15em}.pray h3 small{font:italic 400 .82em Literata,Georgia,serif;margin-left:.3em}
 .pray .lead{text-align:center;font-style:italic}
-.pray .fruit{font-size:.9em}
-.hint{text-align:center;font-size:15px;line-height:1.35;margin-top:6px}
+.line{display:flex;justify-content:center;gap:0 4px;font-size:16px}.line+.line{margin-top:-4px}.line button{padding:0 9px;white-space:nowrap;opacity:.72}.line [aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 #foot{flex:none;display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center;height:58px;margin:0 -8px}
-#more{grid-column:2;justify-self:center;display:flex;align-items:center;gap:8px;padding:0 14px;font-size:15px;font-style:italic}
-#more svg{width:18px;height:18px}#more[hidden]{display:none}
 #map{height:56px;justify-self:start}#map svg{width:44px;height:56px;display:block;stroke:none;fill:currentColor}#map circle{opacity:.45}#map .on{opacity:1}#map .now{opacity:1;fill:var(--gold)}#map path{fill:none;stroke:currentColor;stroke-width:1.7}
+#zoom{grid-column:2;justify-self:center;padding:0 18px;opacity:.7;font-family:Marcellus,Georgia,serif}#zoom span{font-size:15px}#zoom span+span{font-size:23px;margin-left:1px}
 #menu{grid-column:3;justify-self:end;width:44px;opacity:.6}#menu svg{width:20px;height:20px;display:block;margin:auto;fill:currentColor;stroke:none}
 .lit{list-style:none;margin:0 0 1em;padding:0;text-align:center}.lit li{padding:4px 0}
 .lit small{display:block;font-size:.88em;font-style:italic;line-height:1.3}
@@ -94,11 +90,11 @@ dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-hei
 #view img{max-width:100%;max-height:calc(100% - 90px)}
 #view div{display:flex;gap:16px;align-items:center}
 @media(min-width:760px) and (min-aspect-ratio:1/1){
- #art{transform:none}
+ #frame{transform:none}
  #scene{inset:0 auto 0 0;width:54%;height:100%;transform:none}
  #panel{inset:0 0 0 54%;height:auto;justify-content:center;padding:clamp(16px,5vh,56px) clamp(24px,4vw,64px) 16px}
- #panel::before{content:none}
- #read{flex:0 1 auto}#ttl{font-size:clamp(34px,3.4vw,48px);line-height:1.15}.pray{font-size:calc(clamp(18px,1.6vw,23px)*var(--fs))}
+ #panel::before{content:"";inset:0 auto 0 -89px;width:90px;height:auto;background:linear-gradient(90deg,#0000,var(--c))}
+ #read{flex:0 1 auto}#ttl{font-size:clamp(34px,3.2vw,64px);line-height:1.15}.pray{font-size:calc(clamp(19px,1.75vw,34px)*var(--fs));max-width:30em}.line{font-size:clamp(16px,1.1vw,20px)}#ctx{font-size:clamp(15px,1vw,19px);height:auto}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -106,7 +102,7 @@ dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-hei
 <body data-set="g">
 <h1>Rosarium</h1>
 <main id="app">
-<section id="scene" aria-hidden="true"><img id="art" alt=""><canvas id="cv"></canvas></section>
+<section id="scene" aria-hidden="true"><div id="frame"><img id="art" alt=""></div><canvas id="cv"></canvas></section>
 <section id="panel" aria-label="Oração">
   <div id="top">
     <p id="ctx"></p>
@@ -114,7 +110,7 @@ dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-hei
     <div id="seg"></div>
   </div>
   <div id="read"><div id="text" class="pray"></div></div>
-  <div id="foot"><button id="map" aria-label="Ver o terço inteiro"></button><button id="more"></button><button id="menu" aria-label="Mistérios e configurações"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button></div>
+  <div id="foot"><button id="map" aria-label="Ver o terço inteiro"></button><button id="zoom" aria-label="Tamanho do texto"><span>A</span><span>A</span></button><button id="menu" aria-label="Mistérios e configurações"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button></div>
 </section>
 </main>
 <dialog id="sheet" aria-label="Mistérios e opções"><div>
@@ -124,9 +120,10 @@ dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-hei
   <div class="pick two"><button id="small">Letra menor</button><button id="large">Letra maior</button><button id="snd">Som das contas</button><button id="see">Ver a pintura</button></div>
   <div id="inst" hidden><h2>Aplicativo</h2><p class="note" id="instT"></p><button id="instB" class="solid" hidden>Instalar no celular</button></div>
   <h2>Recomeçar</h2><button id="again" class="solid" style="margin-top:12px">Recomeçar do início</button>
-  <p class="note">Toque no lado direito da tela para avançar e no esquerdo para voltar, ou deslize para os lados. Deslize o texto para cima para ler a oração completa. O ponto em que parou fica guardado neste aparelho por seis horas.</p>
+  <p class="note">Toque à direita avança, à esquerda volta. Para aumentar a letra, abra dois dedos sobre a tela ou toque em “AA”. O ponto em que parou fica guardado neste aparelho por seis horas.</p>
   <p class="note">Trechos bíblicos traduzidos do latim para este site; reflexões escritas para este site.</p>
-  <p class="note">Pinturas: Os Quinze Mistérios e a Virgem do Rosário, retábulo de Bruxelas, c. 1515–20 (Metropolitan Museum of Art, Nova York); a Assunção é de Marcellus Coffermans, século XVI (Art Institute of Chicago). Nas contas do Pai-Nosso e na medalha, a Imaculada Conceição de Murillo, c. 1680 (Cleveland Museum of Art). O Cristo do crucifixo e a plaquinha INRI são fotos de uma peça florentina de bronze dourado, c. 1550 (Art Institute of Chicago). Imagens em domínio público, ampliadas digitalmente.</p>
+  <p class="note" id="cred"></p>
+  <p class="note">Nas contas do Pai-Nosso e na medalha, a Imaculada Conceição de Murillo. O Cristo do crucifixo e a plaquinha INRI são fotos de uma peça florentina de bronze dourado, c. 1550. Obras em domínio público do Metropolitan Museum of Art (Nova York), do Art Institute of Chicago e do Cleveland Museum of Art. Os painéis do retábulo foram ampliados digitalmente.</p>
 </div></dialog>
 <dialog id="whole" aria-label="Terço inteiro"><div><canvas id="full" width="1200" height="1920" aria-hidden="true"></canvas><p id="wT"></p></div><button id="wX">Fechar</button></dialog>
 <dialog id="view" aria-label="Pintura"><img id="vI" alt=""><div><p id="vT"></p><button id="dX">Fechar</button></div></dialog>
@@ -217,27 +214,42 @@ g:{n:'Gaudii',pt:'Mistérios gozosos',d:'seg e qui',days:[1,4],m:[['Annuntiatio'
 d:{n:'Doloris',pt:'Mistérios dolorosos',d:'ter e sex',days:[2,5],m:[['Agonia in Horto','Jesus ora no Getsêmani antes de sua Paixão.','Mt 26,36-46'],['Flagellatio','Jesus é açoitado por ordem de Pilatos.','Jo 19,1'],['Coronatio Spinis','Jesus é coroado com espinhos.','Mt 27,27-31'],['Baiulatio Crucis','Jesus carrega a cruz até o Calvário.','Lc 23,26-32'],['Crucifixio','Jesus morre na cruz pela salvação da humanidade.','Lc 23,33-46']]},
 l:{n:'Gloriae',pt:'Mistérios gloriosos',d:'qua, sáb, dom',days:[3,6,0],m:[['Resurrectio','Jesus ressuscita dos mortos no terceiro dia.','Mt 28,1-10'],['Ascensio','Jesus sobe aos céus.','At 1,6-11'],['Descensus Spiritus Sancti','O Espírito Santo desce sobre os apóstolos no Pentecostes.','At 2,1-13'],['Assumptio Mariae','Maria é elevada ao céu em corpo e alma.','Lc 1,48-49'],['Coronatio Mariae','Maria é coroada Rainha do Céu e da Terra.','Ap 12,1']]}};
 const ORD=['Primeiro','Segundo','Terceiro','Quarto','Quinto'],KEYS=['g','d','l'];
-// Pinturas: [o que mostra, autor e data, parte que fica à vista quando a tela corta]
-const MET='Retábulo dos Quinze Mistérios, Bruxelas, c. 1515–20';
-const ART={...Object.fromEntries(Object.entries({g:['A Anunciação','A Visitação','O Nascimento de Jesus','A Apresentação no Templo','Jesus entre os doutores'],d:['A Agonia no Horto','A Flagelação','A Coroação de Espinhos','Jesus carrega a cruz','A Crucifixão'],l:['A Ressurreição','A Ascensão','Pentecostes','','A Coroação de Maria']}).flatMap(([s,a])=>a.map((n,i)=>[s+i,[n,MET,'50% 20%']]))),
-l3:['A Assunção de Maria','Marcellus Coffermans, século XVI','50% 0%'],ini:['Nossa Senhora na coroa de rosas',MET,'50% 0%']};
-// Reflexões escritas para este site (não são textos oficiais da Igreja): [reflexão, fruto do mistério]
+// Pinturas de cada mistério, na ordem em que aparecem: [arquivo, o que mostra, autor e data, parte à vista, aproximação, centro da aproximação]
+const MET='Retábulo dos Quinze Mistérios, Bruxelas, c. 1515–20',T='50% 20%';
+const ART={
+g0:[['g0','A Anunciação',MET,T],['g0b','A Anunciação','Jean Hey, 1490–95','60% 60%'],['g0','A Anunciação (detalhe)',MET,T,1.6,'78% 34%']],
+g1:[['g1','A Visitação',MET,T],['g1','A Visitação (detalhe)',MET,T,1.65,'66% 42%'],['g1','A Visitação (detalhe)',MET,T,1.75,'24% 12%']],
+g2:[['g2','O Nascimento de Jesus',MET,T],['g2b','O Nascimento de Jesus','Fra Bartolommeo, 1504–7','50% 60%'],['g2c','A Adoração do Menino Jesus','Vincenzo Frediani, c. 1490','50% 40%']],
+g3:[['g3','A Apresentação no Templo',MET,T],['g3b','A Apresentação no Templo','Livro de Horas francês, c. 1460–70','50% 50%'],['g3','A Apresentação no Templo (detalhe)',MET,T,1.6,'54% 44%']],
+g4:[['g4','Jesus entre os doutores',MET,T],['g4','Jesus entre os doutores (detalhe)',MET,T,1.65,'50% 20%'],['g4','Jesus entre os doutores (detalhe)',MET,T,1.55,'12% 48%']],
+d0:[['d0','A Agonia no Horto',MET,T],['d0b','A Agonia no Horto','Timoteo Viti, c. 1490–1500','60% 30%'],['d0','A Agonia no Horto (detalhe)',MET,T,1.6,'44% 30%']],
+d1:[['d1','A Flagelação',MET,T],['d1b','A Flagelação','Áustria, c. 1400','52% 50%'],['d1','A Flagelação (detalhe)',MET,T,1.6,'56% 18%']],
+d2:[['d2','A Coroação de Espinhos',MET,T],['d2b','A Coroação de Espinhos','Áustria, c. 1400','50% 50%'],['d2','A Coroação de Espinhos (detalhe)',MET,T,1.6,'42% 32%']],
+d3:[['d3','Jesus carrega a cruz',MET,T],['d3b','Jesus carrega a cruz','Sebastiano del Piombo, c. 1515–17','40% 40%'],['d3c','Maria no caminho do Calvário','Jean Hey, c. 1500','50% 20%']],
+d4:[['d4','A Crucifixão',MET,T],['d4b','A Crucifixão','Francisco de Zurbarán, 1627','50% 20%'],['d4c','A Crucifixão','Carlo Crivelli, c. 1487','50% 30%']],
+l0:[['l0','A Ressurreição',MET,T],['l0b','A Ressurreição','Cecco del Caravaggio, c. 1619–20','50% 10%'],['l0','A Ressurreição (detalhe)',MET,T,1.6,'50% 10%']],
+l1:[['l1','A Ascensão',MET,T],['l1b','A Ascensão','Cartuxa de Saint-Honoré, c. 1495','50% 0%'],['l1','A Ascensão (detalhe)',MET,T,1.55,'12% 36%']],
+l2:[['l2','Pentecostes',MET,T],['l2b','Pentecostes','Oficina de Bernard van Orley, c. 1520','50% 20%'],['l2','Pentecostes (detalhe)',MET,T,1.55,'50% 30%']],
+l3:[['l3','A Assunção de Maria','Marcellus Coffermans, século XVI','50% 0%'],['l3b','A Assunção de Maria','El Greco, 1577–79','50% 0%'],['l3','A Assunção de Maria (detalhe)','Marcellus Coffermans, século XVI','50% 0%',1.5,'50% 12%']],
+l4:[['l4','A Coroação de Maria',MET,T],['l4b','A Coroação de Maria','Annibale Carracci, c. 1595','50% 0%'],['l4','A Coroação de Maria (detalhe)',MET,T,1.6,'53% 50%']],
+ini:[['ini','Nossa Senhora na coroa de rosas',MET,'50% 0%'],['inib','A Imaculada Conceição','Bartolomé Esteban Murillo, c. 1680','50% 10%']]};
+// Reflexões escritas para este site (não são textos oficiais da Igreja): uma para cada mistério
 const REFL={
-g:[['Maria não entende tudo, mas confia e diz sim. Que eu também acolha a vontade de Deus, mesmo quando ela muda os meus planos.','humildade'],
-['Maria mal recebe a notícia e já sai para servir. A fé que guardo só para mim ainda não virou amor: a quem posso ajudar hoje?','amor ao próximo'],
-['Não havia lugar para eles, e Deus nasceu entre os pobres. Ele não pede uma casa perfeita, só uma porta aberta.','desapego'],
-['Maria e José entregam a Deus o que têm de mais precioso. Simeão esperou a vida toda por esse encontro, e não esperou em vão.','obediência'],
-['Três dias de angústia, até encontrar Jesus na casa do Pai. Quando eu o perder de vista, que eu saiba onde voltar a procurar.','alegria de encontrar Jesus']],
-d:[['Jesus sente medo e tristeza, e mesmo assim reza. Na minha hora mais difícil, ele já esteve ali antes de mim.','arrependimento'],
-['Inocente, Jesus aceita os golpes por amor. Penso em quem sofre sem ter culpa e peço força para não ferir ninguém.','domínio de si'],
-['Zombam do Rei do mundo, e ele não responde com ódio. Que eu não viva da aprovação dos outros nem ria da dor de ninguém.','coragem'],
-['Simão de Cirene ajuda a levar o peso. Ninguém precisa carregar a cruz sozinho: posso aceitar ajuda e posso oferecer a minha.','paciência'],
-['Do alto da cruz, Jesus perdoa quem o crucifica e acolhe o ladrão arrependido. Até o último instante, há lugar para voltar.','perseverança']],
-l:[['As mulheres foram ver um túmulo e voltaram com a notícia da vida. Nenhuma pedra é pesada demais para Deus.','fé'],
-['Os discípulos ficam olhando para o céu, e são chamados de volta ao caminho. Jesus não nos deixou: foi na frente.','esperança'],
-['Estavam juntos quando o Espírito veio, como vento e como fogo. A coragem que não tenho sozinho, posso pedir a ele.','amor de Deus'],
-['Maria, que guardou Jesus no seio, é guardada por ele inteira, corpo e alma. O céu não é uma ideia: é um encontro que me espera.','graça de uma boa morte'],
-['A serva do Senhor é coroada rainha, porque no Reino de Deus reinar é servir. Ponho nas mãos dela o que não consigo carregar.','confiança em Maria']]};
+g:['Maria não entende tudo, mas confia e diz sim. Que eu também acolha a vontade de Deus, mesmo quando ela muda os meus planos.',
+'Maria mal recebe a notícia e já sai para servir. A fé que guardo só para mim ainda não virou amor: a quem posso ajudar hoje?',
+'Não havia lugar para eles, e Deus nasceu entre os pobres. Ele não pede uma casa perfeita, só uma porta aberta.',
+'Maria e José entregam a Deus o que têm de mais precioso. Simeão esperou a vida toda por esse encontro, e não esperou em vão.',
+'Três dias de angústia, até encontrar Jesus na casa do Pai. Quando eu o perder de vista, que eu saiba onde voltar a procurar.'],
+d:['Jesus sente medo e tristeza, e mesmo assim reza. Na minha hora mais difícil, ele já esteve ali antes de mim.',
+'Inocente, Jesus aceita os golpes por amor. Penso em quem sofre sem ter culpa e peço força para não ferir ninguém.',
+'Zombam do Rei do mundo, e ele não responde com ódio. Que eu não viva da aprovação dos outros nem ria da dor de ninguém.',
+'Simão de Cirene ajuda a levar o peso. Ninguém precisa carregar a cruz sozinho: posso aceitar ajuda e posso oferecer a minha.',
+'Do alto da cruz, Jesus perdoa quem o crucifica e acolhe o ladrão arrependido. Até o último instante, há lugar para voltar.'],
+l:['As mulheres foram ver um túmulo e voltaram com a notícia da vida. Nenhuma pedra é pesada demais para Deus.',
+'Os discípulos ficam olhando para o céu, e são chamados de volta ao caminho. Jesus não nos deixou: foi na frente.',
+'Estavam juntos quando o Espírito veio, como vento e como fogo. A coragem que não tenho sozinho, posso pedir a ele.',
+'Maria, que guardou Jesus no seio, é guardada por ele inteira, corpo e alma. O céu não é uma ideia: é um encontro que me espera.',
+'A serva do Senhor é coroada rainha, porque no Reino de Deus reinar é servir. Ponho nas mãos dela o que não consigo carregar.']};
 // Trechos bíblicos: [livro, versículos, texto]. Tradução própria do latim (Vulgata Clementina e Nova Vulgata, vatican.va)
 const GOSP={
 g:[['Evangelho de Lucas','1,30-31.38','O anjo lhe disse: “Não temas, Maria, pois encontraste graça diante de Deus. Conceberás e darás à luz um filho, e lhe darás o nome de Jesus.” […] Maria disse: “Eis a serva do Senhor; faça-se em mim segundo a tua palavra.” E o anjo a deixou.'],
@@ -278,11 +290,11 @@ const first={};ST.forEach((s,i)=>{if(!(s.b in first))first[s.b]=i});first.med=fi
 
 const KEY='rosarium_v1',LANG={la:'Latim',both:'Com tradução',pt:'Português'};
 const todaySet=()=>KEYS.find(k=>SETS[k].days.includes(new Date().getDay()));
-let S={set:todaySet(),at:{g:0,d:0,l:0},lang:'la',fs:1,snd:false,open:false,t:0};
+let S={set:todaySet(),at:{g:0,d:0,l:0},lang:'la',fs:1,snd:false,t:0};
 const load=o=>{if(!o||typeof o!=='object')return;
   if(LANG[o.lang])S.lang=o.lang;
-  if(o.fs>=.8&&o.fs<=1.6)S.fs=o.fs;
-  S.snd=o.snd===true;S.open=o.open===true;
+  if(o.fs>=.8&&o.fs<=2.2)S.fs=o.fs;
+  S.snd=o.snd===true;
   if(SETS[o.set]&&o.at&&Date.now()-o.t<216e5){S.set=o.set;S.t=o.t;for(const k of KEYS){const n=o.at[k];if(Number.isInteger(n)&&n>=0&&n<=N)S.at[k]=n}}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
@@ -318,7 +330,7 @@ const links=(x,R,at,from,to)=>{const im=ready('elo'),d=R*.66,n=Math.round((to-fr
   for(let i=0;i<n;i++){const q=at(from+(to-from)*(i+.5)/n);if(q)sprite(x,im,72,0,q[0],q[1],d*1.62,q[2])}};
 
 // O terço pende em U na cena, em volta da pintura; a conta atual fica embaixo, no centro
-const cv=$('cv'),cx=cv.getContext('2d');let W=0,H=0,D=1,pos=0,vel=0,swing=0,sv=0,raf=0,last=0,goal=0,held=false,spx=59,glow=0;
+const cv=$('cv'),cx=cv.getContext('2d');let W=0,H=0,D=1,pos=0,vel=0,raf=0,last=0,goal=0,held=false,spx=59;
 // quanto o U sobe (em raios) conforme a distância até o crucifixo, para ele caber inteiro
 const LIFT=[[0,9.3],[1,7],[2.1,3.9],[3.5,1.8],[4.5,.5],[5.5,0]];
 const lift=d=>{for(let i=1;i<LIFT.length;i++){const[a,u]=LIFT[i-1],[b,v]=LIFT[i];if(d<b)return u+(v-u)*(d-a)/(b-a)}return 0};
@@ -340,10 +352,10 @@ const paint=()=>{
   const S0=s=>at((s-o)*sp+R*.34*Math.tanh((s-o)*2.4)),lim=(L[Q]+R*9)/sp;
   cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,H);
   const vis=IT.map((it,k)=>({it,k,d:it.c-o})).filter(v=>Math.abs(v.d)<lim+3);
-  const place=v=>{const q=S0(v.it.c),l=Math.exp(-((v.d/.55)**2));return[v.it,v.k,q[0],q[1],v.it.t==='x'?swing:v.it.t==='m'?q[2]*.4+swing*.4:q[2],R]};
+  const place=v=>{const q=S0(v.it.c),l=Math.exp(-((v.d/.55)**2));return[v.it,v.k,q[0],q[1],v.it.t==='x'?0:v.it.t==='m'?q[2]*.4:q[2],R]};
   const P=vis.map(v=>[place(v),v.it.t==='a'||v.it.t==='p'?Math.exp(-((v.d/.55)**2)):0,v.it.t==='x'?.6+.4*Math.exp(-((v.d/1.3)**2)):1]);
   // luz suave atrás da conta em que se está
-  P.forEach(([p,l])=>{if(l<.05)return;const s=R*(p[0].t==='p'?4.75:3.7)*(1+glow*.16);cx.globalAlpha=l*(.75+glow*.25);cx.drawImage(halo,p[2]-s/2,p[3]-s/2,s,s);cx.globalAlpha=1});
+  P.forEach(([p,l])=>{if(l<.05)return;const s=R*(p[0].t==='p'?4.75:3.7);cx.globalAlpha=l*.85;cx.drawImage(halo,p[2]-s/2,p[3]-s/2,s,s);cx.globalAlpha=1});
   P.forEach(([p,l,z])=>piece(cx,...p,true,l,z));
   // os elos saem exatamente das argolas de cada peça
   const ring=(v,g)=>{const[it,,x,y,a]=place(v),l=Math.exp(-((v.d/.55)**2)),e=half(it.t,R)*(it.t==='a'?1+l*.24:it.t==='p'?1+l*.12:1);return it.t==='x'?[x,y]:[x+g*e*Math.cos(a),y+g*e*Math.sin(a)]};
@@ -354,13 +366,13 @@ const paint=()=>{
 // Mola: a corrente chega na conta com um leve balanço, e o crucifixo oscila
 const tick=t=>{raf=0;let dt=Math.min(.034,(t-last)/1000||.016);last=t;
   for(let n=0;n<2;n++){const h=dt/2,was=pos;
-    if(!held){vel+=((goal-pos)*150-vel*23)*h;pos+=vel*h;if(pos<0||pos>END){pos=Math.max(0,Math.min(END,pos));vel=0}}
-    sv+=(-swing*46-sv*4.6+(held?0:vel)*3)*h;swing+=sv*h;glow*=1-h*3.6}
+    if(!held){vel+=((goal-pos)*150-vel*24.5)*h;pos+=vel*h;if(pos<0||pos>END){pos=Math.max(0,Math.min(END,pos));vel=0}}
+  }
   paint();
-  if(held||Math.abs(goal-pos)>.002||Math.abs(vel)>.01||Math.abs(swing)>.002||Math.abs(sv)>.01||glow>.01)run();else{pos=goal;swing=sv=vel=glow=0;paint()}};
+  if(held||Math.abs(goal-pos)>.002||Math.abs(vel)>.01)run();else{pos=goal;vel=0;paint()}};
 const run=()=>{if(!raf){raf=requestAnimationFrame(tick)}};
 const glide=i=>{const to=goal=ST[i].c;
-  if(calm.matches){pos=to;vel=swing=sv=glow=0;paint();return}
+  if(calm.matches){pos=to;vel=0;paint();return}
   if(Math.abs(to-pos)>4)pos=to-Math.sign(to-pos)*1.6;
   last=performance.now();run()};
 const sceneRo=new ResizeObserver(()=>{W=cv.clientWidth;H=cv.clientHeight;if(!W)return;D=Math.min(3,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;paint()});
@@ -405,45 +417,58 @@ const artKey=s=>s.d!=null?S.set+s.d:'ini';
 const cap1=t=>t[0].toUpperCase()+t.slice(1);
 const UI={
   sets:()=>`<div class="pick" role="group" aria-label="Escolher os mistérios">${KEYS.map(k=>`<button data-pick="set:${k}" aria-pressed="${k===S.set}">${cap1(SETS[k].pt.split(' ')[1])}<small>${k===todaySet()?'hoje':SETS[k].d}</small></button>`).join('')}</div>`,
+  line:()=>`<div class="line" role="group" aria-label="Mistérios">${KEYS.map(k=>`<button data-pick="set:${k}" aria-pressed="${k===S.set}">${cap1(SETS[k].pt.split(' ')[1])}</button>`).join('')}</div><div class="line" role="group" aria-label="Idioma">${Object.keys(LANG).map(k=>`<button data-pick="lang:${k}" aria-pressed="${k===S.lang}">${LANG[k]}</button>`).join('')}</div>`,
   langs:()=>`<div class="pick" role="group" aria-label="Idioma">${Object.keys(LANG).map(k=>`<button data-pick="lang:${k}" aria-pressed="${k===S.lang}">${LANG[k]}</button>`).join('')}</div>`};
 
-// A oração começa reduzida às primeiras linhas; a escolha de ler completa vale para as próximas contas
+// O texto aparece sempre inteiro: diminui sozinho até caber, e a pessoa pode aumentar (S.fs)
 const app=$('app'),panel=$('panel'),wide=matchMedia('(min-width:760px) and (min-aspect-ratio:1/1)');
-let aveK='',aveH=0;
-const aveHeight=()=>{const k=[S.lang,S.fs,app.clientWidth,document.fonts?.status].join();if(k!==aveK){const e=document.createElement('div');e.id='probe';e.className='pray mid';e.innerHTML=P.ave[2].map(p=>pair(...p)).join('');panel.append(e);aveH=e.offsetHeight;e.remove();aveK=k}return aveH};
-const layout=()=>{const st=app.style,B=app.clientHeight,rd=$('read');
-  if(wide.matches){for(const k of['--sh','--ph','--up'])st.removeProperty(k);panel.classList.toggle('more',rd.scrollHeight>rd.clientHeight+4);return}
-  const pad=parseFloat(getComputedStyle(panel).paddingBottom)+58,base=Math.round(22+44+20+8+18*S.fs*2.9+pad);
-  let txt=$('text').offsetHeight;if(S.open&&!$('more').hidden)txt=Math.max(txt,aveHeight());
-  const want=Math.ceil($('top').offsetHeight+txt+pad),ph=Math.min(Math.max(want,base),Math.max(base,Math.round(B*.68)));
+const SIZES=[1,.96,.92,.88,.84,.8];
+const measure=(html,mid,z)=>{const e=document.createElement('div');e.id='probe';e.className='pray'+(mid?' mid':'');e.style.setProperty('--fs',z);e.style.width=$('text').clientWidth+'px';e.innerHTML=html;panel.append(e);const n=e.offsetHeight;e.remove();return n};
+// maior letra com que o texto cabe na altura dada
+const fit=(html,mid,max,from=1)=>{let z=from,n=0;for(const q of SIZES){if(q>from+.001)continue;z=q;n=measure(html,mid,q);if(n<=max)return[z,n]}z=Math.min(from,.92);return[z,measure(html,mid,z)]};// não coube: letra confortável, e o texto rola
+let aveK='',ave=[1,0];
+const layout=()=>{const st=app.style,B=app.clientHeight,rd=$('read'),top=$('top').offsetHeight,pad=parseFloat(getComputedStyle(panel).paddingBottom)+58,txt=$('text'),mid=txt.classList.contains('mid'),html=txt.innerHTML,big=S.fs>1.001;
+  if(wide.matches){for(const k of['--sh','--ph','--up'])st.removeProperty(k);
+    const room=B-top-pad-parseFloat(getComputedStyle(panel).paddingTop)-8,z=big?S.fs:fit(html,mid,room)[0]*Math.min(1,S.fs);txt.style.setProperty('--fs',z);panel.classList.toggle('more',rd.scrollHeight>rd.clientHeight+4);return}
+  // a altura da Ave-Maria define a cena, que assim não muda de tamanho durante a dezena
+  const k=[S.lang,S.fs,app.clientWidth,B,document.fonts?.status].join();
+  if(k!==aveK){const a=P.ave[2].map(p=>pair(...p)).join('');ave=fit(a,true,B*(S.lang==='both'?.62:.53)-90-pad);ave=[ave[0],ave[0]*S.fs];ave.push(measure(a,true,ave[1]));aveK=k}
+  const base=Math.round(Math.min(88+ave[2]+pad,B*.66)),cap=Math.round(B*.74);
+  let z=ave[1],n=measure(html,mid,z);if(!big&&top+n+pad>cap){const q=fit(html,mid,cap-top-pad,ave[0]);z=q[0]*Math.min(1,S.fs);n=measure(html,mid,z)}
+  txt.style.setProperty('--fs',z);
+  const want=Math.ceil(top+n+pad),ph=Math.min(Math.max(want,base),Math.max(cap,base));
   st.setProperty('--sh',B-base+'px');st.setProperty('--ph',ph+'px');st.setProperty('--up',ph-base+'px');panel.classList.toggle('more',want>ph+2)};
+// Pintura do momento: muda na 4ª e na 8ª Ave-Maria
+const frame=s=>{const k=artKey(s),a=ART[k];return a[k==='ini'?+(s.of===3||s.k==='salve'||s.k==='lit'||s.k==='oremus'):!s.n?(s.k==='gloria'||s.k==='iesu'?2:0):s.n<4?0:s.n<8?1:2]};
+let shown='';
+const show=s=>{const a=frame(s),k=a.join(),im=$('art');if(k===shown)return;const first=!shown;shown=k;
+  const n=new Image();n.onload=()=>{if(shown!==k)return;const o=im.cloneNode();o.removeAttribute('id');
+    im.src=n.src;im.style.objectPosition=a[3];im.style.transformOrigin=a[5]||'50% 50%';im.style.transform=a[4]?`scale(${a[4]})`:'none';
+    // a pintura anterior se desfaz por cima da nova
+    if(!first&&!calm.matches){im.after(o);o.animate([{opacity:1},{opacity:0}],{duration:700,easing:'ease-in-out'}).onfinish=()=>o.remove()}};
+  n.src=`arte/${a[0]}.webp`};
 let lastK='',lastI=0;
 const draw=()=>{
   const q=SETS[S.set],i=S.at[S.set],s=ST[i],m=s.d!=null&&q.m[s.d],adj=q.pt.split(' ')[1].slice(0,-1);
   document.body.dataset.set=S.set;
-  document.documentElement.style.setProperty('--fs',S.fs);
   document.querySelector('[name=theme-color]').content=getComputedStyle(document.body).backgroundColor;
   $('ctx').textContent=s.k==='mist'?`${ORD[s.d]} mistério ${adj}`:m?`${s.d+1}º mistério ${adj}: ${m[0]}`:s.k==='end'?q.pt:s.of===3?`Pelo aumento da ${['fé','esperança','caridade'][s.n-1]}`:i<8?'Orações iniciais':'Orações finais';
   $('ttl').textContent=name(s);$('ttl').lang=S.lang==='pt'?'pt-BR':'la';
   // tracinhos: as Ave-Marias da dezena, ou as orações rezadas na mesma conta
   const grp=ST.map((x,j)=>j).filter(j=>ST[j].b===s.b&&ST[j].k!=='end'),k=s.n||grp.indexOf(i)+1,of=s.of||grp.length;
   $('seg').innerHTML=of>1&&s.k!=='end'?Array.from({length:of},(_,j)=>`<i class="${j<k?'on':''}"></i>`).join('')+(s.n?`<span>${s.n} de ${s.of}</span>`:''):'';
-  const nx=KEYS[(KEYS.indexOf(S.set)+1)%3],ps=P[s.k]?.[2]||[],fold=ps.length&&s.k!=='oremus',r=m&&REFL[S.set][s.d],g=m&&GOSP[S.set][s.d];
-  $('text').innerHTML=s.k==='mist'?`<p class="lead">${m[1]}</p><h3>${g[0]}<small>${g[1]}</small></h3><p>${g[2]}</p><h3>Reflexão</h3><p>${r[0]}</p><p class="fruit"><i>Fruto do mistério: ${r[1]}.</i></p>`
+  const nx=KEYS[(KEYS.indexOf(S.set)+1)%3],ps=P[s.k]?.[2]||[],r=m&&REFL[S.set][s.d],g=m&&GOSP[S.set][s.d];
+  $('text').innerHTML=s.k==='mist'?`<p class="lead">${m[1]}</p><h3>${g[0]}<small>${g[1]}</small></h3><p>${g[2]}</p><h3>Reflexão</h3><p>${r}</p>`
    :s.k==='lit'?litany()
    :s.k==='end'?`<div class="ends"><p>Você rezou os cinco ${q.pt.toLowerCase()}.</p><button class="solid" data-cont="${nx}">Seguir com os ${SETS[nx].pt.toLowerCase()}</button><button data-go="0"><u>Rezar de novo</u></button></div>`
-   :(fold&&!S.open?`<div class="peek${S.lang==='both'?' two':''}">${pair(...ps[0])}</div>`:ps.map(p=>pair(...p)).join(''))+(i?'':`<p class="hint">Toque à direita para avançar e à esquerda para voltar, ou deslize.</p>`+UI.sets()+UI.langs());
-  $('text').classList.toggle('mid',s.k!=='mist');$('more').hidden=!fold;$('more').setAttribute('aria-expanded',S.open);
-  $('more').innerHTML=`${S.open?'Mostrar menos':'Ler completa'}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${S.open?'M5 9l7 7 7-7':'M5 15l7-7 7 7'}"/></svg>`;
+   :ps.map(p=>pair(...p)).join('')+(i?'':UI.line());
+  $('text').classList.toggle('mid',s.k!=='mist');
   $('back').disabled=!i;$('next').disabled=i===N;drawMap(s,i);
   // o texto entra do lado para onde se foi; entre Ave-Marias iguais ele fica parado
   const key=S.set+s.k+(s.k==='mist'?s.d:'')+S.lang;
   if(key!==lastK&&lastK&&!calm.matches){const dx=i===lastI?0:i>lastI?26:-26;for(const e of[$('ttl'),$('text')])e.animate([{opacity:0,transform:`translateX(${dx}px)`},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'})}
   lastK=key;lastI=i;
-  const a=artKey(s),src=`arte/${a}.webp`,im=$('art');
-  if(im.dataset.k!==a){const go=()=>{im.onload=()=>{im.style.opacity=1};im.src=src;im.style.objectPosition=ART[a][2]},had=im.dataset.k;im.dataset.k=a;
-    if(had&&!calm.matches){im.style.opacity=0;setTimeout(()=>im.dataset.k===a&&go(),220)}else go();
-    new Image().src=`arte/${artKey(ST[Math.min(N,i+14)])}.webp`}
+  show(s);for(const k of[1,4])if(ST[i+k])new Image().src=`arte/${frame(ST[i+k])[0]}.webp`;
   layout();paint();
   if($('sheet').open)drawSheet();
 };
@@ -460,15 +485,15 @@ const drawSheet=()=>{const q=SETS[S.set],s=ST[S.at[S.set]];
   const i=S.at[S.set],now=s.d!=null?`${s.d+1}º mistério ${q.pt.split(' ')[1].slice(0,-1)}: ${q.m[s.d][0]}`:i<8?'Orações iniciais':'Orações finais';
   $('where').innerHTML=`Você está em<b>${now}</b>${place(s)}`;
   $('snd').setAttribute('aria-pressed',S.snd);$('snd').textContent=S.snd?'Som ligado':'Som desligado';
-  $('small').disabled=S.fs<=.8;$('large').disabled=S.fs>=1.6;
-  $('list').innerHTML=q.m.map((a,d)=>`<button data-go="${8+d*14}" aria-current="${s.d===d}"><span class="th"><img src="arte/${S.set+d}.webp" alt="" style="object-position:${ART[S.set+d][2]}"></span><span><h3 lang="la">${a[0]}</h3><span>${a[1]}</span><span class="st">${s.d===d?`agora: ${place(s)}`:i>=22+d*14?'rezado':''}</span></span></button>`).join('');
+  $('small').disabled=S.fs<=.8;$('large').disabled=S.fs>=2.2;
+  $('cred').textContent='Pinturas: '+[...new Set(Object.values(ART).flat().map(a=>a[2]))].join('; ')+'.';
+  $('list').innerHTML=q.m.map((a,d)=>`<button data-go="${8+d*14}" aria-current="${s.d===d}"><span class="th"><img src="arte/${S.set+d}.webp" alt="" style="object-position:${T}"></span><span><h3 lang="la">${a[0]}</h3><span>${a[1]}</span><span class="st">${s.d===d?`agora: ${place(s)}`:i>=22+d*14?'rezado':''}</span></span></button>`).join('');
   };
 const go=(i,set=S.set)=>{const was=S.at[S.set],same=set===S.set;
-  S.set=set;S.at[set]=Math.max(0,Math.min(N,i));S.t=Date.now();save();$('read').scrollTop=0;if(!same){lastI=S.at[set]}glow=1;draw();glide(S.at[set]);awake();
-  if(!same||S.at[set]!==was){const k=ST[S.at[set]].k;sound(k);try{navigator.vibrate?.(k==='ave'?12:k==='gloria'?[30,60,30]:22)}catch{}}};
-const nod=b=>{if(!calm.matches)b.animate([{transform:'scale(1.5)',opacity:1},{transform:'none'}],{duration:300,easing:'ease-out'})};
+  S.set=set;S.at[set]=Math.max(0,Math.min(N,i));S.t=Date.now();save();$('read').scrollTop=0;if(!same){lastI=S.at[set]}draw();glide(S.at[set]);awake();
+  if(!same||S.at[set]!==was)sound(ST[S.at[set]].k);};
+const nod=b=>{if(!calm.matches)b.animate([{opacity:1},{}],{duration:420,easing:'ease-out'})};
 const fwd=()=>{const i=S.at[S.set];if(i<N){go(i+1);nod($('next'))}},rew=()=>{const i=S.at[S.set];if(i){go(i-1);nod($('back'))}};
-const fold=o=>{if($('more').hidden||S.open===o)return;S.open=o;save();$('read').scrollTop=0;draw()};
 
 const start=d=>{
   try{load(JSON.parse(localStorage.getItem(KEY)))}catch{}
@@ -477,7 +502,7 @@ const start=d=>{
   requestAnimationFrame(()=>requestAnimationFrame(()=>app.classList.add('live')));
   const sheet=$('sheet'),view=$('view');let g=null,tap=-1e9;
   // Toque: direita avança, esquerda volta. Arrastar: o terço acompanha o dedo e passa no máximo uma conta.
-  app.onpointerdown=e=>{if(e.button||g||e.target.closest('button'))return;g={id:e.pointerId,x:e.clientX,y:e.clientY,i:S.at[S.set],m:0,dx:0}};
+  app.onpointerdown=e=>{if(e.button||g||pin||e.target.closest('button'))return;g={id:e.pointerId,x:e.clientX,y:e.clientY,i:S.at[S.set],m:0,dx:0}};
   app.onpointermove=e=>{if(!g||e.pointerId!==g.id)return;const dx=g.dx=g.x-e.clientX;g.m=Math.max(g.m,Math.abs(dx),Math.abs(e.clientY-g.y));
     if(Math.abs(dx)<8&&!held)return;
     if(!held){held=true;vel=0;last=performance.now();try{app.setPointerCapture(e.pointerId)}catch{}}
@@ -487,15 +512,18 @@ const start=d=>{
     if(calm.matches)paint();else run()};
   const drop=()=>{held=false;vel=0};
   app.onpointerup=e=>{if(!g||e.pointerId!==g.id)return;const{m,dx,i}=g;g=null;const was=held;drop();
-    if(m<9){if(e.timeStamp-tap<220)return;tap=e.timeStamp;// dois toques muito juntos contam como um
+    if(m<9){if(pin||e.timeStamp-tap<220)return;tap=e.timeStamp;// dois toques muito juntos contam como um
       e.clientX<app.clientWidth*.36?rew():fwd()}
     else if(was&&dx>34&&i<N)fwd();else if(was&&dx<-34&&i)rew();else if(was)glide(i)};
   app.onpointercancel=()=>{if(g){const i=g.i;g=null;if(held){drop();glide(i)}}};
-  // Deslizar o texto para cima abre a oração completa; para baixo, reduz
-  let ty=null,tx=0,top=0;
-  app.addEventListener('touchstart',e=>{ty=e.touches.length===1?e.touches[0].clientY:null;tx=e.touches[0].clientX;top=$('read').scrollTop},{passive:true});
-  app.addEventListener('touchend',e=>{if(ty===null)return;const q=e.changedTouches[0],dy=q.clientY-ty;ty=null;if(Math.abs(dy)<40||Math.abs(dy)<1.4*Math.abs(q.clientX-tx))return;if(dy<0)fold(true);else if(top<2)fold(false)},{passive:true});
-  $('next').onclick=fwd;$('back').onclick=rew;$('more').onclick=()=>fold(!S.open);
+  // Zoom do texto: pinça com dois dedos, Ctrl + roda do mouse ou o botão AA
+  const scale=z=>{S.fs=Math.min(2.2,Math.max(.8,z));layout();paint()};
+  let pin=null;const gap=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+  app.addEventListener('touchstart',e=>{if(e.touches.length===2){pin={d:gap(e),z:S.fs};if(g){const i=g.i;g=null;drop();glide(i)}}},{passive:true});
+  app.addEventListener('touchmove',e=>{if(!pin||e.touches.length<2)return;if(e.cancelable)e.preventDefault();scale(pin.z*gap(e)/pin.d)},{passive:false});
+  app.addEventListener('touchend',e=>{if(pin&&e.touches.length<2){pin=null;tap=e.timeStamp+250;S.fs=Math.round(S.fs*20)/20;if(Math.abs(S.fs-1)<.08)S.fs=1;save();scale(S.fs)}},{passive:true});
+  app.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();scale(S.fs*(1-e.deltaY*.004));save()},{passive:false});
+  $('next').onclick=fwd;$('back').onclick=rew;$('zoom').onclick=()=>{scale(S.fs<1.2?1.3:S.fs<1.5?1.6:1);save()};
   $('menu').onclick=()=>{sheet.showModal();drawSheet();sheet.scrollTop=0};
   const whole=$('whole');$('map').onclick=()=>{whole.showModal();drawWhole()};$('wX').onclick=()=>whole.close();whole.onclick=e=>{if(!e.target.closest('div'))whole.close()};
   $('sX').onclick=()=>sheet.close();
@@ -506,9 +534,9 @@ const start=d=>{
       if(w==='set')go(S.at[v],v);else{S.lang=v;save();draw()}
       box.querySelector(`[data-pick="${w}:${v}"]`)?.focus({preventScroll:true})}});
   $('snd').onclick=()=>{S.snd=!S.snd;save();draw();sound('ave')};
-  const size=x=>{S.fs=Math.min(1.6,Math.max(.8,Math.round((S.fs+x)*10)/10));save();draw()};
+  const size=x=>{S.fs=Math.min(2.2,Math.max(.8,Math.round((S.fs+x)*10)/10));save();draw()};
   $('small').onclick=()=>size(-.1);$('large').onclick=()=>size(.1);
-  $('see').onclick=()=>{const k=artKey(ST[S.at[S.set]]);$('vI').src=`arte/${k}.webp`;$('vI').alt=ART[k][0];$('vT').textContent=`${ART[k][0]}. ${ART[k][1]}.`;view.showModal()};
+  $('see').onclick=()=>{const a=frame(ST[S.at[S.set]]);$('vI').src=`arte/${a[0]}.webp`;$('vI').alt=a[1];$('vT').textContent=`${a[1].replace(' (detalhe)','')}. ${a[2]}.`;view.showModal()};
   $('dX').onclick=()=>view.close();
   let arm=0;const again=$('again');
   again.onclick=()=>{clearTimeout(arm);if(arm){arm=0;again.textContent='Recomeçar do início';sheet.close();go(0)}

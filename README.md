@@ -4,7 +4,8 @@ Rosário interativo em latim, com tradução em português. Uma página só (`in
 
 - Toque à direita para avançar e à esquerda para voltar (no terço ou no texto), deslize para os lados ou use as setas do teclado. Cada gesto passa uma só conta.
 - O terço pende em U em volta da pintura, com a conta atual embaixo, no centro. Glória, Ó meu Jesus, mistério e Pai-Nosso são rezados na mesma conta grande, e a corrente só anda quando a conta muda. Madrepérola (gozosos), madeira (dolorosos), granada (gloriosos); contas do Pai-Nosso em medalhinhas de ouro velho com a imagem de Maria.
-- A oração aparece reduzida; deslize o texto para cima ou toque em "Ler completa". A escolha fica guardada.
+- O texto aparece sempre inteiro e diminui sozinho até caber. Para aumentar: pinça com dois dedos, Ctrl + roda do mouse ou o botão AA.
+- A pintura muda na 4ª e na 8ª Ave-Maria (`ART` em `index.html`).
 - Mistérios, idioma, tamanho da letra, e som ficam nos três pontinhos. O terço inteiro aparece pequeno no canto esquerdo; toque para ver grande, com o ponto em que você está.
 - Mistérios por dia, como no documento de origem: gozosos (segunda e quinta), dolorosos (terça e sexta), gloriosos (quarta, sábado e domingo).
 - O ponto da oração fica guardado no aparelho por seis horas (`localStorage`, chave `rosarium_v1`).
@@ -15,7 +16,7 @@ No ar em https://orosario.pages.dev (Cloudflare Pages, projeto `orosario`, envio
 
 Orações em latim e descrições dos mistérios: documento "ROSARIO". As traduções e as leituras foram acrescentadas depois e conferidas em 1/jan/2027 com o Compêndio do Catecismo e as páginas do Rosário em vatican.va e, na oração de Fátima, com fatima.pt. Na ladainha, algumas invocações seguem a tradução literal do latim (por exemplo, "Espelho de justiça"), e não a versão mais livre do Vaticano.
 
-As reflexões e os frutos no início de cada mistério (`REFL` em `index.html`) foram escritos para este site. Não são textos oficiais da Igreja; os frutos seguem a tradição devocional, com palavras próprias.
+As reflexões no início de cada mistério (`REFL` em `index.html`) foram escritas para este site. Não são textos oficiais da Igreja.
 
 Os trechos bíblicos (`GOSP`) são tradução própria do latim, conferida com a Vulgata Clementina e a Nova Vulgata (vatican.va). Não são o texto litúrgico da CNBB, que tem direitos reservados.
 
@@ -37,4 +38,6 @@ O Cristo do crucifixo e a plaquinha INRI são fotos de uma peça florentina de b
 - Metropolitan Museum of Art, 437216 (1987.290.3a–p): *The Fifteen Mysteries and the Virgin of the Rosary*, pintor de Bruxelas, c. 1515–20. Catorze mistérios e a imagem de abertura.
 - Art Institute of Chicago, 102088: *Assumption of the Virgin*, Marcellus Coffermans, século XVI. Usada no quarto glorioso, porque o painel do retábulo mostra a morte de Maria, e não a Assunção.
 
-Os painéis foram recortados da foto do museu e ampliados cerca de duas vezes com o modelo Real-ESRGAN (`realesr-general-x4v3`), misturado à imagem original. As gravuras de Dürer usadas antes estão no histórico do git.
+- Segundas e terceiras pinturas da dezena (arquivos com `b` e `c`): Art Institute of Chicago 16327, 184371, 80537, 234781, 183006, 80084, 111622, 19336, 16313, 41217, 87479; Cleveland Museum of Art 2001.78, 1927.161, 1945.115, 1959.189; Metropolitan 435853. Onde não há outra pintura, a mesma aparece aproximada.
+
+Os painéis do retábulo foram recortados da foto do museu e ampliados cerca de duas vezes com o modelo Real-ESRGAN (`realesr-general-x4v3`), misturado à imagem original. As gravuras de Dürer usadas antes estão no histórico do git.
