@@ -3,11 +3,11 @@ import os,numpy as np
 from PIL import Image,ImageFilter,ImageDraw
 O=os.path.dirname(os.path.abspath(__file__))+'/'; I='r/'
 for s in 'gdl':
-    for n,rows,c in((s+'-a',['a0','a1','a2'],216),):
+    for n,rows,c in((s+'-a',['a0','a1','a2'],324),):
         W=Image.new('RGBA',(9*c,c*len(rows)))
         for j,r in enumerate(rows):
             for i in range(9): W.paste(Image.open(f'{I}{s}_{r}_{i}.png'),(i*c,j*c))
-        W.save(O+n+'.webp',quality=86,method=6)
+        W.save(O+n+'.webp',quality=82,method=6)
 W=Image.new('RGBA',(9*210,210))
 for i in range(9): W.paste(Image.open(f'{I}pai_{i}.png').resize((210,210),Image.LANCZOS),(i*210,0))
 W.save(O+'pai.webp',quality=86,method=6); Image.open(I+'maria.png').save(O+'maria.webp',quality=90,method=6)

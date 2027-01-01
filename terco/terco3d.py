@@ -96,7 +96,7 @@ if what in('g','d','l'):
             ps.append(torus(.1,.05,(s*.99,0,0),(0,math.pi/2,0),M))
         for o in ps: o.parent=root
         return ps
-    cam(3,3,216); rows=[('a0',1),('a1',2),('a2',4)]
+    cam(3,3,324); rows=[('a0',1),('a1',2),('a2',4)]
     for nm,seed in rows:
         bs=bead(seed)
         for i,a in enumerate(AG): root.rotation_euler=(0,0,math.radians(a)); shot(f'{what}_{nm}_{i}')
