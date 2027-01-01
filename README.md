@@ -10,7 +10,7 @@ No ar em https://orosario.pages.dev (Cloudflare Pages, projeto `orosario`, envio
 
 ## Textos
 
-Orações em latim e descrições dos mistérios: documento "ROSARIO". As traduções e as leituras bíblicas foram acrescentadas depois e precisam de revisão.
+Orações em latim e descrições dos mistérios: documento "ROSARIO". As traduções e as leituras foram acrescentadas depois e conferidas em 1/jan/2027 com o Compêndio do Catecismo e as páginas do Rosário em vatican.va e, na oração de Fátima, com fatima.pt. Na ladainha, algumas invocações seguem a tradução literal do latim (por exemplo, "Espelho de justiça"), e não a versão mais livre do Vaticano.
 
 ## Gravuras (domínio público, CC0)
 
