@@ -3,9 +3,10 @@
 Rosário interativo em latim, com tradução em português. Uma página só (`index.html`, sem build), as pinturas em `arte/` e as peças do terço em `terco/`.
 
 - Toque à direita para avançar e à esquerda para voltar (no terço ou no texto), deslize para os lados ou use as setas do teclado. Cada gesto passa uma só conta.
-- O terço aparece inteiro e parado: a volta é uma curva solta em torno da pintura (`DRAPE`), e a luz passa de conta em conta. No celular o pendente desce ao lado do texto; em tela larga, entre a pintura e o texto (`geometry()` em `index.html`). Glória, Ó meu Jesus, mistério e Pai-Nosso são rezados na mesma conta grande. Madrepérola (gozosos), madeira (dolorosos), granada (gloriosos); contas do Pai-Nosso em medalhinhas de ouro velho com a imagem de Maria.
-- Ave-Marias e Pai-Nossos repetidos mostram só o começo, com "Ver completa". Os textos longos vão para dentro da volta. Zoom no texto: pinça sobre ele, Ctrl + roda do mouse ou o botão AA. Zoom no terço: pinça sobre ele, roda do mouse ou a lupa.
-- As pinturas de cada mistério se revezam ao longo da dezena (`ART`) e preenchem a volta, cortando no máximo 14% de um lado.
+- O terço aparece inteiro e parado: a volta é uma curva solta em torno da pintura (`DRAPE`), e a luz passa de conta em conta, da medalha para a esquerda. No celular o pendente desce ao lado do texto; em tela larga, entre a pintura e o texto (`geometry()` em `index.html`). Glória, Ó meu Jesus, mistério e Pai-Nosso são rezados na mesma conta grande. Madrepérola (gozosos), madeira (dolorosos), granada (gloriosos); contas do Pai-Nosso em medalhinhas de ouro velho com a imagem de Maria.
+- Ave-Marias e Pai-Nossos repetidos mostram só o começo, com "Ver completa"; no lugar fica o mistério para meditar. Os textos longos vão para dentro da volta. Zoom no texto: pinça sobre ele, Ctrl + roda do mouse ou o botão AA. 
+- O terço é um objeto: puxe uma conta e a corrente vem atrás (`step()`); dois dedos, a roda do mouse ou a lupa aproximam e giram só ele, com a pintura parada. "Voltar ao lugar" arruma.
+- As pinturas de cada mistério se revezam ao longo da dezena (`ART`) e preenchem a volta, cortando no máximo 18% de um lado.
 - Mistérios, idioma, tamanho da letra, e som ficam nos três pontinhos.
 - Mistérios por dia, como no documento de origem: gozosos (segunda e quinta), dolorosos (terça e sexta), gloriosos (quarta, sábado e domingo).
 - O ponto da oração fica guardado no aparelho por seis horas (`localStorage`, chave `rosarium_v1`).

@@ -35,7 +35,8 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #scene{position:absolute;inset:0 auto 0 0;width:var(--sw,100%);background:radial-gradient(ellipse 60% 46% at var(--cx,50%) var(--cy,32%),var(--hi),var(--c))}
 #sheet{--st:env(safe-area-inset-top,0px)}
 #pic{transform-origin:0 0;position:absolute;overflow:hidden;pointer-events:none;-webkit-mask:var(--mask) 0 0/100% 100% no-repeat;mask:var(--mask) 0 0/100% 100% no-repeat}
-#pic img{position:absolute}
+#pic img{position:absolute}#pic #soft{inset:-6%;width:112%;height:112%;object-fit:cover;filter:blur(16px) brightness(.8)}
+#pic .side{-webkit-mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000);mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000)}#pic .flat{-webkit-mask:linear-gradient(#0000,#000 9%,#000 91%,#0000);mask:linear-gradient(#0000,#000 9%,#000 91%,#0000)}
 #cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .live #pic{transition:opacity .45s}.in #pic{opacity:.13}
 #inner{position:absolute;left:var(--il);top:var(--it);width:var(--iw);height:var(--ih);overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;display:flex;flex-direction:column}
@@ -64,7 +65,7 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #zoom{padding:0 10px;font-family:Marcellus,Georgia,serif}#zoom span{font-size:13px}#zoom span+span{font-size:20px;margin-left:1px}
 #lens{width:40px}#lens svg{width:21px;height:21px;display:block;margin:auto;stroke-width:1.8}
 /* zoom no terço: o texto sai da frente e um dedo passeia pelo objeto */
-#panel,#inner{transition:opacity .25s}.near #panel,.near #inner{opacity:0;pointer-events:none}.near{touch-action:none!important;cursor:grab}.near #pic{opacity:1!important}
+#panel,#inner{transition:opacity .25s}.near #panel,.near #inner{opacity:0;pointer-events:none}.near{touch-action:none!important;cursor:default}.near #pic{opacity:.16!important}
 #out{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);padding:0 20px;background:var(--press);color:var(--c);border-radius:24px;box-shadow:0 4px 16px #0008}#out[hidden]{display:none}
 #foot #more{margin:0 auto;display:flex;align-items:center;gap:6px;padding:0 10px;font-size:14px;font-style:italic;white-space:nowrap;opacity:.9}#more svg{width:16px;height:16px}#foot #more[hidden]{display:none}
 .lit{list-style:none;margin:0 0 1em;padding:0;text-align:center}.lit li{padding:3px 0}
@@ -93,9 +94,10 @@ dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-hei
 #view img{max-width:100%;max-height:calc(100% - 90px)}
 #view div{display:flex;gap:16px;align-items:center}
 @media(min-width:760px) and (min-aspect-ratio:1/1){
- #panel{--fb:clamp(16px,1.25vw,25px);padding-top:clamp(20px,15vh,170px)}
- #ttl{font-size:clamp(28px,2.5vw,50px);line-height:1.15}#ctx{font-size:clamp(14px,.95vw,18px);line-height:1.6}#seg{max-width:300px;height:22px}
- .line{font-size:clamp(15px,1vw,19px)}#foot{bottom:18px}#read{margin-bottom:70px}
+ #panel{--fb:clamp(14px,1.05vw,21px);padding-top:clamp(18px,15vh,170px)}
+ #ttl{font-size:clamp(25px,2.1vw,44px);line-height:1.12}#ctx{font-size:clamp(13px,.9vw,18px);line-height:1.5}#seg{max-width:min(320px,76%);height:22px}#seg span{font-size:clamp(13px,.85vw,17px)}
+ .line{font-size:clamp(14px,.95vw,19px)}
+ #read{margin-bottom:76px;margin-top:6px}#foot{bottom:18px;height:46px}#foot #more{margin:0 0 0 auto;font-size:clamp(14px,.9vw,18px)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -103,7 +105,7 @@ dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-hei
 <body data-set="g">
 <h1>Rosarium</h1>
 <main id="app">
-<section id="scene" aria-hidden="true"><div id="pic"><img id="art" alt=""></div><canvas id="cv"></canvas></section>
+<section id="scene" aria-hidden="true"><div id="pic"><img id="soft" alt=""><img id="art" alt=""></div><canvas id="cv"></canvas></section>
 <section id="inner" class="pray" aria-label="Texto"></section>
 <section id="panel" aria-label="Oração">
   <div id="top">
@@ -112,9 +114,9 @@ dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-hei
     <div id="seg"></div>
   </div>
   <div id="read"><div id="text" class="pray"></div></div>
-  <div id="foot"><button id="menu" aria-label="Mistérios e configurações"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button><button id="zoom" aria-label="Tamanho do texto"><span>A</span><span>A</span></button><button id="lens" aria-label="Ver o terço de perto"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.500 8v5M8 10.500h5"/></svg></button><button id="more"></button></div>
+  <div id="foot"><button id="menu" aria-label="Mistérios e configurações"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button><button id="zoom" aria-label="Tamanho do texto"><span>A</span><span>A</span></button><button id="lens" aria-label="Pegar o terço de perto"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M10.500 8v5M8 10.500h5"/></svg></button><button id="more"></button></div>
 </section>
-<button id="out" hidden>Fechar zoom</button>
+<button id="out" hidden>Voltar ao lugar</button>
 </main>
 <dialog id="sheet" aria-label="Mistérios e opções"><div>
   <header><h2>Mistérios</h2><button id="sX">Fechar</button></header>
@@ -123,7 +125,7 @@ dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-hei
   <div class="pick two"><button id="small">Letra menor</button><button id="large">Letra maior</button><button id="snd">Som das contas</button><button id="see">Ver a pintura</button></div>
   <div id="inst" hidden><h2>Aplicativo</h2><p class="note" id="instT"></p><button id="instB" class="solid" hidden>Instalar no celular</button></div>
   <h2>Recomeçar</h2><button id="again" class="solid" style="margin-top:12px">Recomeçar do início</button>
-  <p class="note">Toque à direita avança, à esquerda volta. Para aumentar a letra, abra dois dedos sobre o texto ou toque em “AA”. Para ver o terço de perto, abra dois dedos sobre ele ou toque na lupa. O ponto em que parou fica guardado neste aparelho por seis horas.</p>
+  <p class="note">Toque à direita avança, à esquerda volta. Para aumentar a letra, abra dois dedos sobre o texto ou toque em “AA”. O terço é um objeto solto: puxe qualquer conta com o dedo. Dois dedos aproximam e giram; a lupa leva à conta atual. O ponto em que parou fica guardado neste aparelho por seis horas.</p>
   <p class="note">Trechos bíblicos traduzidos do latim para este site; reflexões escritas para este site.</p>
   <p class="note" id="cred"></p>
   <p class="note">Nas contas do Pai-Nosso e na medalha, a Imaculada Conceição de Murillo. O Cristo do crucifixo e a plaquinha INRI são fotos de uma peça florentina de bronze dourado, c. 1550. Obras em domínio público do Metropolitan Museum of Art (Nova York), do Art Institute of Chicago e do Cleveland Museum of Art. Os painéis do retábulo foram ampliados digitalmente.</p>
@@ -343,11 +345,11 @@ const geometry=()=>{const W=app.clientWidth,H=app.clientHeight,big=wide.matches;
   const safe=parseFloat(getComputedStyle($('sheet')).getPropertyValue('--st'))||0;let R=10,g;
   for(let n=0;n<14;n++){
     const m=1.42*R+(big?16:5),x0=m,y0=m+safe;let x1,y1,xm,ym;
-    if(big){y1=H-m;x1=x0+Math.min((y1-y0)*.88,W*.58-10*R);xm=x1+5*R;ym=y0+3.6*R}else{xm=W-10-3.9*R;x1=W-m;ym=H-8-TAIL*R;y1=ym-.9*R}
-    const at0=([u,v])=>[x0+(x1-x0)*u,y0+(y1-y0)*v],K=[[xm-1.7*R,ym],...(big?[[x1+1.3*R,ym+.5*R]]:[]),...(big?DRAPE.wide:DRAPE.tall).map(at0),...(big?[[xm+.2*R,y0+.5*R]]:[]),[xm+1.7*R,ym]],P=[];
+    if(big){y1=H-m;x1=x0+Math.min((y1-y0)*1.16,W*.73-10.6*R);xm=x1+5*R;ym=y0+3.6*R}else{xm=W-10-3.9*R;x1=W-m;ym=H-8-TAIL*R;y1=ym-.9*R}
+    const at0=([u,v])=>[x0+(x1-x0)*u,y0+(y1-y0)*v],K=[[xm-1.7*R,ym],...(big?[[x1+1.3*R,ym+.5*R]]:[]),...(big?DRAPE.wide:DRAPE.tall).map(at0),...(big?[[xm+.2*R,y0+.5*R]]:[]),[xm+1.7*R,ym]],P=[];if(big)K.reverse();// a oração sai da medalha para a esquerda: pelo alto na tela larga, por baixo no celular
     for(let i=0;i<K.length-1;i++){const a=K[i-1]||K[i],b=K[i],c=K[i+1],d=K[i+2]||c;for(let k=0;k<=12;k++){const u=k/12;P.push([0,1].map(n=>.5*(2*b[n]+(c[n]-a[n])*u+(2*a[n]-5*b[n]+4*c[n]-d[n])*u*u+(3*b[n]-a[n]-3*c[n]+d[n])*u*u*u)))}}
     const L=[[...P[0],0]];for(const p of P){const q=L.at(-1),d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(d>.01)L.push([...p,q[2]+d])}
-    const len=L.at(-1)[2];g={W,H,R,x0,x1,y0,y1,xm,ym,L,len,U:len/63.8};R+=(g.U*.465-R)*.7}
+    const len=L.at(-1)[2];g={W,H,R,x0,x1,y0,y1,xm,ym,L,len,U:len/63.8,rev:big};R+=(g.U*.465-R)*.7}
   const{L,len,U,x0,x1,y0,y1,xm,ym}=g;R=g.R;
   const at=g.at=s=>{let a=1,b=L.length-1;while(a<b){const c=a+b>>1;L[c][2]<s?a=c+1:b=c}const p=L[a-1],q=L[a],u=(s-p[2])/(q[2]-p[2]||1);return[p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u,Math.atan2(q[1]-p[1],q[0]-p[0])]};
   // [conta, tipo, x, y, ângulo, posição na volta]
@@ -356,42 +358,85 @@ const geometry=()=>{const W=app.clientWidth,H=app.clientHeight,big=wide.matches;
   g.tail=[['p1','p',7.45],['i3','a',10.85],['i2','a',13.45],['i1','a',16.05],['p0','p',19.45],['cruz','x',21.8]].map(([b,t,y])=>{const q=hang(ym+y*R);return[b,t,q[0],q[1],t==='x'?.075:q[2]]});
   const e=1.75*R,st=app.style,px=(k,v)=>st.setProperty(k,Math.round(v)+'px');g.box=[x0+e,y0+e,x1-x0-2*e,y1-y0-2*e];
   px('--sw',W);px('--il',g.box[0]);px('--it',g.box[1]);px('--iw',g.box[2]);px('--ih',g.box[3]);px('--cx',(x0+x1)/2);px('--cy',(y0+y1)/2);
-  if(big){const l=xm+6*R;px('--tl',l);px('--tw',Math.min(W-l-40,760));px('--tt',0)}else{px('--tl',14);px('--tw',xm-3.5*R-22);px('--tt',y1+1.2*R+5)}
+  if(big){const l=xm+5.6*R,s=Math.max(28,W*.028);px('--tl',l);px('--tw',Math.min(W-l-s,620));px('--tt',0)}else{px('--tl',14);px('--tw',xm-3.5*R-22);px('--tt',y1+1.2*R+5)}
   // a pintura ocupa toda a volta e passa por baixo das contas; a máscara segue a curva, com a beirada desfeita
   const p=g.pic=[x0,y0,x1-x0,y1-y0],mk=document.createElement('canvas'),c2=mk.getContext('2d');mk.width=p[2];mk.height=p[3];c2.translate(-x0,-y0);c2.beginPath();
   if(big){// a ponta que vai até a medalha fica fora da pintura: ali o canto é arredondado
-    const a=L.findIndex(q=>q[1]>y0+(y1-y0)*.24),b=L.findLastIndex(q=>q[0]<x0+(x1-x0)*.74);for(let i=a;i<=b;i++)c2.lineTo(L[i][0],L[i][1]);c2.quadraticCurveTo(x1-R*.6,y0-R*.2,L[a][0],L[a][1])}
+    const M=[...L].reverse(),a=M.findIndex(q=>q[1]>y0+(y1-y0)*.24),b=M.findLastIndex(q=>q[0]<x0+(x1-x0)*.74);for(let i=a;i<=b;i++)c2.lineTo(M[i][0],M[i][1]);c2.quadraticCurveTo(x1-R*.6,y0-R*.2,M[a][0],M[a][1])}
   else L.forEach(q=>c2.lineTo(q[0],q[1]));
   c2.closePath();c2.fill();
   c2.globalCompositeOperation='destination-out';c2.strokeStyle='rgba(0,0,0,.2)';c2.lineJoin='round';for(let w=.3;w<2.3;w+=.25){c2.lineWidth=w*R;c2.stroke()}
   Object.assign($('pic').style,{left:x0+'px',top:y0+'px',width:p[2]+'px',height:p[3]+'px'});$('pic').style.setProperty('--mask',`url(${mk.toDataURL()})`);
-  G=g;D=Math.min(3,devicePixelRatio||1);for(const c of[cv,base]){c.width=W*D;c.height=H*D}if(CAM.k>1)aim(1,0,0);bake()};
-const spot=b=>b==='med'?['med','m',G.xm,G.ym,0]:[...G.loop,...G.tail].find(q=>q[0]===b);
-// Câmera do zoom: k = aproximação; x, y = deslocamento em pixels da tela
-const CAM={k:1,x:0,y:0};
-const aim=(k,x,y)=>{CAM.k=k=Math.min(5,Math.max(1,k));CAM.x=Math.min(0,Math.max(G.W*(1-k),x));CAM.y=Math.min(0,Math.max(G.H*(1-k),y));const p=$('pic'),[bx,by]=G.pic;
-  p.style.transform=k>1?`translate(${CAM.x+bx*(k-1)}px,${CAM.y+by*(k-1)}px) scale(${k})`:'none';app.classList.toggle('near',k>1.01);$('out').hidden=k<=1.01;redo()};
-let rq=0;const redo=()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;bake();paint()})};
-const fly=(k,x,y)=>{if(calm.matches)return aim(k,x,y);const a={...CAM},t0=performance.now(),f=t=>{const u=Math.min(1,(t-t0)/320),e=1-(1-u)**3;aim(a.k+(k-a.k)*e,a.x+(x-a.x)*e,a.y+(y-a.y)*e);if(u<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
-// camada parada: todo o terço, com o que falta rezar mais apagado
-const bake=()=>{if(!G)return;const x=base.getContext('2d'),i=S.at[S.set],{R,xm,ym,at,len,loop,tail}=G;
-  x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,base.width,base.height);x.setTransform(D*CAM.k,0,0,D*CAM.k,D*CAM.x,D*CAM.y);x.imageSmoothingQuality='high';
-  // com zoom, só desenha o que está à vista
-  const sees=(px,py,r)=>{const a=px*CAM.k+CAM.x,b=py*CAM.k+CAM.y;r*=CAM.k;return a>-r&&b>-r&&a<G.W+r&&b<G.H+r};
-  const fade=b=>x.globalAlpha=b==='cruz'||i>=first[b]?1:.55,draw=sh=>{[...loop,...tail].forEach(([b,t,px,py,a],k)=>{if(!sees(px,py,t==='x'?R*10:R*3))return;fade(b);piece(x,{t},k,px,py,a,R,sh)});x.globalAlpha=1;piece(x,{t:'m'},0,xm,ym,0,R,sh)};
-  draw(true);
-  let s=R*.2;loop.forEach(q=>{if(sees(q[2],q[3],R*7))links(x,R,at,s,q[5]-half(q[1],R));s=q[5]+half(q[1],R)});links(x,R,at,s,len-R*.2);
-  let y=ym+R*5.2;tail.forEach(([,t,,py])=>{links(x,R,G.hang,y,py-half(t,R));y=py+half(t,R)});
-  draw(false)};
+  G=g;D=Math.min(3,devicePixelRatio||1);for(const c of[cv,base]){c.width=W*D;c.height=H*D}near=moving=false;cancelAnimationFrame(tw);cancelAnimationFrame(sim);sim=tw=0;KNOT.held=-1;Object.assign(CAM,{k:1,x:0,y:0,a:0});app.classList.remove('near');$('out').hidden=true;build();bake()};
+// ---- O terço como objeto: peças ligadas por uma corrente que dobra mas não estica, pousadas numa mesa com atrito.
+// n: {b conta, t tipo, k variação, x y posição, hx hy lugar de descanso, px py posição anterior, w leveza}
+let ROPE=null;
+const build=()=>{const{loop,tail,xm,ym,R}=G,n=[],mk=(b,t,k,x,y,w=1)=>n.push({b,t,k,x,y,hx:x,hy:y,px:x,py:y,w})-1;
+  const l=loop.map(([b,t,x,y],k)=>mk(b,t,k,x,y,t==='p'?.7:1)),M=mk('med','m',0,xm,ym,.3),F=mk('','',0,xm,ym+5.2*R,.3),q=tail.map(([b,t,x,y],k)=>mk(b,t,k,x,y,t==='x'?.3:t==='p'?.7:1)),X=q.at(-1),c=tail.at(-1),Y=mk('','',0,c[2]-Math.sin(c[4])*4.5*R,c[3]+Math.cos(c[4])*4.5*R,.3);
+  const rad=i=>({a:1,p:1.5}[n[i].t]||0)*R,path=[M,...l,M,F,...q,Y],C=[];
+  for(let i=1;i<path.length;i++){const a=path[i-1],b=path[i],d=Math.hypot(n[a].x-n[b].x,n[a].y-n[b].y),stiff=(a===M&&b===F)||b===Y;C.push([a,b,d,stiff?d:Math.min(d,rad(a)+rad(b))])}
+  ROPE={n,l,M,F,q,X,Y,C,beads:[...l,...q.slice(0,-1)],rad}};
+const KNOT={held:-1,to:[0,0]};
+const step=()=>{const{n,C,beads,rad}=ROPE;
+  for(const p of n){const x=p.x,y=p.y;p.x+=(x-p.px)*.8;p.y+=(y-p.py)*.8;p.px=x;p.py=y}
+  const hold=()=>{if(KNOT.held>=0){const p=n[KNOT.held];[p.x,p.y]=KNOT.to}},W=i=>i===KNOT.held?0:n[i].w;
+  const solve=(i,j,max,min)=>{const a=n[i],b=n[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.01,to=d>max?max:d<min?min:d,s=W(i)+W(j);if(to===d||!s)return;const f=(d-to)/d/s;a.x+=dx*f*W(i);a.y+=dy*f*W(i);b.x-=dx*f*W(j);b.y-=dy*f*W(j)};
+  hold();for(let r=0;r<36;r++){for(let q=0;q<C.length;q++){const[i,j,max,min]=C[r&1?C.length-1-q:q];solve(i,j,max,min)}
+    // contas de trechos diferentes se empurram, não se atravessam
+    if(r%12===0)for(let a=0;a<beads.length;a++)for(let b=a+2;b<beads.length;b++)solve(beads[a],beads[b],1e9,rad(beads[a])+rad(beads[b]))}
+  hold()};
+// Câmera: só o terço aproxima e gira; a pintura fica parada
+const CAM={k:1,x:0,y:0,a:0};let near=false,moving=false;
+const see=(x,y)=>{const c=Math.cos(CAM.a)*CAM.k,s=Math.sin(CAM.a)*CAM.k;return[CAM.x+c*x-s*y,CAM.y+s*x+c*y]};
+const touch=(x,y)=>{const c=Math.cos(CAM.a)/CAM.k,s=Math.sin(CAM.a)/CAM.k,u=x-CAM.x,v=y-CAM.y;return[c*u+s*v,c*v-s*u]};
+// põe o ponto w do terço sob o ponto (x, y) da tela
+const aim=(k,a,w,x,y)=>{CAM.k=Math.min(6,Math.max(.6,k));CAM.a=a;CAM.x=CAM.y=0;const p=see(...w);CAM.x=x-p[0];CAM.y=y-p[1];
+  // o terço nunca some da tela
+  const c=touch(G.W/2,G.H/2),n=ROPE.n,lim=i=>Math.min(Math.max(...n.map(p=>i?p.y:p.x)),Math.max(Math.min(...n.map(p=>i?p.y:p.x)),c[i])),q=see(lim(0),lim(1));CAM.x+=G.W/2-q[0];CAM.y+=G.H/2-q[1];
+  app.dataset.zoom=CAM.k.toFixed(2);paint()};
+const spot=b=>{const{n,l,M,F,q,X,Y}=ROPE,i=n.findIndex(p=>p.b===b),p=n[i];if(!p)return null;let a;
+  if(i===M)a=Math.atan2(n[F].y-p.y,n[F].x-p.x)-Math.PI/2;
+  else if(i===X)a=Math.atan2(n[Y].y-p.y,n[Y].x-p.x)-Math.PI/2;
+  else{const s=i<M?[M,...l,M]:[F,...q],o=s.indexOf(i,i<M?1:0),u=n[s[o-1]],v=n[s[o+1]];a=Math.atan2(v.y-u.y,v.x-u.x)}
+  return[p.b,p.t,...see(p.x,p.y),a+CAM.a,p.k]};
+// desenha o terço inteiro como está agora
+const rope=x=>{const{n,l,q}=ROPE,R=G.R*CAM.k,i=S.at[S.set],P={};for(const p of n)if(p.b)P[p.b]=spot(p.b);const all=Object.values(P);
+  const vis=s=>{const r=R*(s[1]==='x'?10:s[1]==='m'?7:3);return s[2]>-r&&s[3]>-r&&s[2]<G.W+r&&s[3]<G.H+r};
+  const fade=b=>x.globalAlpha=near||b==='cruz'||b==='med'||i>=first[b]?1:.55;
+  const put=sh=>{for(const s of all)if(s[1]!=='m'&&vis(s)){fade(s[0]);piece(x,{t:s[1]},s[5],s[2],s[3],s[4],R,sh)}x.globalAlpha=1;if(vis(P.med))piece(x,{t:'m'},0,P.med[2],P.med[3],P.med[4],R,sh)};
+  put(true);
+  // elos: retos, de argola a argola
+  const end=(s,g)=>{const c=Math.cos(s[4]),z=Math.sin(s[4]),e=half(s[1],R);return s[1]==='x'?[s[2],s[3]]:s[1]==='m'?(g===0?[s[2]-z*R*5.2,s[3]+c*R*5.2]:[s[2]+g*c*R*1.7,s[3]+g*z*R*1.7]):[s[2]+g*c*e,s[3]+g*z*e]};
+  const tie=(a,b)=>{const d=Math.hypot(b[0]-a[0],b[1]-a[1]),r=Math.atan2(b[1]-a[1],b[0]-a[0]);links(x,R,s=>{const u=s/d;return[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,r]},0,d)};
+  const L=l.map(i=>P[n[i].b]),Q=q.map(i=>P[n[i].b]),apart=(a,b)=>Math.hypot(a[2]-b[2],a[3]-b[3])>half(a[1],R)+half(b[1],R)+R*.2,side=G.rev?1:-1;
+  const join=(a,b)=>{if((vis(a)||vis(b))&&apart(a,b))tie(end(a,1),end(b,-1))};
+  tie(end(P.med,side),end(L[0],-1));for(let i=1;i<L.length;i++)join(L[i-1],L[i]);tie(end(L.at(-1),1),end(P.med,-side));
+  tie(end(P.med,0),end(Q[0],-1));for(let i=1;i<Q.length;i++)join(Q[i-1],Q[i]);
+  put(false)};
+// camada parada, para não redesenhar tudo enquanto só a luz muda
+const bake=()=>{if(!G||near||moving)return;const x=base.getContext('2d');x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,G.W,G.H);x.imageSmoothingQuality='high';rope(x)};
 // por cima, a conta atual: acesa e maior. Ao avançar, a luz passa de uma conta para a outra
 const EM={};let raf=0,last=0;
-const paint=()=>{if(!G)return;cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(base,0,0);cx.setTransform(D*CAM.k,0,0,D*CAM.k,D*CAM.x,D*CAM.y);cx.imageSmoothingQuality='high';
-  for(const b in EM){const l=EM[b],q=spot(b),R=G.R;if(l<.01||!q)continue;const[,t,x,y,a]=q,k=[...G.loop,...G.tail].indexOf(q),c=t==='x'?y+R*3.4:t==='m'?y+R*2:y,soft=t==='x'||t==='m',s=R*({x:17,m:13,p:5.5,a:5.1}[t]);
-    cx.globalAlpha=l*.9;cx.drawImage(soft?aura:halo,x-s/2,c-s/2,s,s);cx.globalAlpha=1;
+const paint=()=>{if(!G)return;cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);if(!near&&!moving)cx.drawImage(base,0,0);cx.setTransform(D,0,0,D,0,0);cx.imageSmoothingQuality='high';if(near||moving)rope(cx);
+  for(const b in EM){const l=EM[b],q=spot(b),R=G.R*CAM.k;if(l<.01||!q)continue;const[,t,x,y,a,k]=q,o=t==='x'?R*3.4:t==='m'?R*2:0,soft=t==='x'||t==='m',s=R*({x:17,m:13,p:5.5,a:5.1}[t]),gx=x-Math.sin(a)*o,gy=y+Math.cos(a)*o;
+    cx.globalAlpha=l*.9;cx.drawImage(soft?aura:halo,gx-s/2,gy-s/2,s,s);cx.globalAlpha=1;
     piece(cx,{t},k,x,y,a,R,true,l);piece(cx,{t},k,x,y,a,R,false,l)}};
 const light=()=>{const b=ST[S.at[S.set]].b;if(!(b in EM))EM[b]=0;
   const tick=t=>{raf=0;const k=1-Math.exp(-Math.min(50,t-last)/90);last=t;let go=false;for(const q in EM){const to=q===b?1:0;EM[q]+=(to-EM[q])*k;if(Math.abs(to-EM[q])>.01)go=true;else if(to)EM[q]=1;else delete EM[q]}paint();if(go)raf=requestAnimationFrame(tick)};
   cancelAnimationFrame(raf);if(calm.matches){for(const q in EM)delete EM[q];EM[b]=1;paint();return}last=performance.now();raf=requestAnimationFrame(tick)};
+// laço da física: roda enquanto alguém segura ou a corrente ainda desliza
+let sim=0;const shake=()=>{moving=true;if(sim)return;const f=()=>{step();step();paint();const live=KNOT.held>=0||ROPE.n.some(p=>Math.hypot(p.x-p.px,p.y-p.py)>.04);sim=live?requestAnimationFrame(f):0;if(!live&&!near){moving=false;bake();paint()}};sim=requestAnimationFrame(f)};
+// solto: aproxima, gira e fica como a pessoa deixar; o texto e a pintura saem da frente
+const free=()=>{if(near)return;near=true;app.classList.add('near');$('out').hidden=false;cancelAnimationFrame(tw);tw=0};
+let tw=0;const home=()=>{cancelAnimationFrame(sim);sim=0;KNOT.held=-1;cancelAnimationFrame(tw);moving=true;near=false;app.classList.remove('near');$('out').hidden=true;
+  const n=ROPE.n,a=n.map(p=>[p.x,p.y]),c={...CAM},t0=performance.now(),turn=Math.atan2(Math.sin(c.a),Math.cos(c.a));
+  const f=t=>{const u=calm.matches?1:Math.min(1,Math.max(0,t-t0)/520),e=1-(1-u)**3;n.forEach((p,i)=>{p.x=p.px=a[i][0]+(p.hx-a[i][0])*e;p.y=p.py=a[i][1]+(p.hy-a[i][1])*e});CAM.k=c.k+(1-c.k)*e;CAM.a=turn*(1-e);CAM.x=c.x*(1-e);CAM.y=c.y*(1-e);app.dataset.zoom=CAM.k.toFixed(2);
+    if(u<1){paint();tw=requestAnimationFrame(f)}else{tw=0;moving=false;bake();paint()}};f(t0+(calm.matches?600:0))};
+// o meio da volta é vazio: conforme aproxima, o centro do zoom desliza até a peça mais próxima
+const nearest=w=>ROPE.n.reduce((m,p)=>{const d=Math.hypot(p.x-w[0],p.y-w[1]);return d<m[0]?[d,p]:m},[1e9])[1];
+const lean=(w,to,u)=>{u=Math.min(1,Math.max(0,u));return[w[0]+(to[0]-w[0])*u,w[1]+(to[1]-w[1])*u]};
+// peça sob o dedo
+const pick=(x,y)=>{const{n,F,X,Y}=ROPE,R=G.R*CAM.k;let m=-1,d=1;n.forEach((p,i)=>{const r=i===Y?3.4:p.t==='m'||i===F?2.8:p.t==='p'?2:1.5,q=see(p.x,p.y),e=Math.hypot(q[0]-x,q[1]-y)/Math.max(r*R,near?22:16);if(e<d){d=e;m=i}});return m};
 
 // Som: estalo de madeira na conta, sino ao fim da dezena
 let ac;
@@ -431,12 +476,13 @@ const layout=()=>{if(!G)return;const{text,extra,inside,mid}=parts,T=$('text'),I=
   app.classList.toggle('in',!!inn);rd.classList.toggle('more',rd.scrollHeight>rd.clientHeight+3);I.classList.toggle('more',I.scrollHeight>I.clientHeight+3)};
 // Pintura do momento: as de cada mistério se revezam ao longo da dezena
 const frame=s=>{const k=artKey(s),a=ART[k],n=a.length;return a[k==='ini'?+(s.of===3||s.k==='salve'||s.k==='lit'||s.k==='oremus'):!s.n?(s.k==='gloria'||s.k==='iesu'?n-1:0):Math.min(n-1,Math.floor((s.n-1)*n/10))]};
-// A pintura preenche a volta; corta no máximo 14% de um lado, para a cena continuar inteira
-const seat=im=>{if(!G||!im.naturalWidth)return;const[, ,w,h]=G.pic,n=im.naturalWidth,m=im.naturalHeight,k=Math.min(Math.max(w/n,h/m),Math.min(w/n,h/m)*1.16),a=n*k,b=m*k;Object.assign(im.style,{width:a+'px',height:b+'px',left:(w-a)/2+'px',top:(h-b)*(b>h?.3:.5)+'px'})};
+// A pintura preenche a volta; corta no máximo 14% de um lado (18% na tela larga), para a cena continuar inteira.
+// Se ainda sobrar beirada, aparece a mesma pintura desfocada atrás (#soft)
+const seat=im=>{if(!G||!im.naturalWidth)return;const[, ,w,h]=G.pic,n=im.naturalWidth,m=im.naturalHeight,k=Math.min(Math.max(w/n,h/m),Math.min(w/n,h/m)*(wide.matches?1.22:1.16)),a=n*k,b=m*k;Object.assign(im.style,{width:a+'px',height:b+'px',left:(w-a)/2+'px',top:(h-b)*(b>h?.3:.5)+'px'});im.classList.toggle('side',a<w-2);im.classList.toggle('flat',b<h-2)};
 let shown='';
 const show=s=>{const a=frame(s),k=a[0],im=$('art');if(k===shown)return;const was=shown;shown=k;
   const n=new Image();n.onload=()=>{if(shown!==k)return;const o=im.cloneNode();o.removeAttribute('id');o.className='old';document.querySelectorAll('#pic .old').forEach(e=>e.remove());
-    im.onload=()=>seat(im);im.src=n.src;im.alt=a[1];seat(im);
+    im.onload=()=>seat(im);im.src=n.src;$('soft').src=n.src;im.alt=a[1];seat(im);
     if(was&&!calm.matches){im.after(o);im.animate([{opacity:0},{opacity:1}],{duration:600,easing:'ease-in-out'});o.animate([{opacity:1},{opacity:0}],{duration:600,easing:'ease-in-out'}).onfinish=()=>o.remove()}};
   n.src=`arte/${k}.webp`};
 let lastK='',lastI=0;
@@ -455,7 +501,7 @@ const draw=()=>{
   if(s.k==='mist'){parts.inside=`<p class="lead">${m[1]}</p><h3>${g[0]}<small>${g[1]}</small></h3><p>${g[2]}</p>`;parts.text=`<h3>Reflexão</h3><p>${r}</p>`}
   else parts.text=s.k==='lit'?litany()
    :s.k==='end'?`<div class="ends"><p>Você rezou os cinco ${q.pt.toLowerCase()}.</p><button class="solid" data-cont="${nx}">Seguir com os ${SETS[nx].pt.split(' ')[1]}</button><button data-go="0"><u>Rezar de novo</u></button></div>`
-   :cut?(m?`<p class="lead">${m[1]}</p>`:''):ps.map(p=>pair(...p)).join('');
+   :cut?(m?`<p class="lead">${m[1]}</p><p>${r}</p>`:''):ps.map(p=>pair(...p)).join('');
   if(!i)parts.extra=UI.line();
   $('more').hidden=!rep;$('more').setAttribute('aria-expanded',S.open);$('more').innerHTML=`${S.open?'Reduzir':'Ver completa'}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${S.open?'M5 15l7-7 7 7':'M5 9l7 7 7-7'}"/></svg>`;
   $('back').disabled=!i;$('next').disabled=i===N;
@@ -486,31 +532,38 @@ const fwd=()=>{const i=S.at[S.set];if(i<N){go(i+1);nod($('next'))}},rew=()=>{con
 const start=d=>{
   try{load(JSON.parse(localStorage.getItem(KEY)))}catch{}
   load(d);geometry();['elo','cruz','cruz-sombra','medalha','medalha-sombra','pai','maria'].forEach(pic);draw();
-  const relayout=()=>{geometry();document.querySelectorAll('#pic img').forEach(seat);layout();paint()};new ResizeObserver(relayout).observe(app);document.fonts?.ready.then(relayout);wide.addEventListener('change',relayout);
+  const relayout=()=>{geometry();document.querySelectorAll('#pic img:not(#soft)').forEach(seat);layout();paint()};new ResizeObserver(relayout).observe(app);document.fonts?.ready.then(relayout);wide.addEventListener('change',relayout);
   requestAnimationFrame(()=>requestAnimationFrame(()=>app.classList.add('live')));
   const sheet=$('sheet'),view=$('view');let g=null,tap=-1e9;
-  // Toque: direita avança, esquerda volta. Deslizar para os lados faz o mesmo.
-  app.onpointerdown=e=>{if(e.button||g||pin||e.target.closest('button'))return;g={id:e.pointerId,x:e.clientX,y:e.clientY,m:0,cx:CAM.x,cy:CAM.y}};
-  app.onpointermove=e=>{if(g&&e.pointerId===g.id){g.m=Math.max(g.m,Math.abs(e.clientX-g.x),Math.abs(e.clientY-g.y));if(CAM.k>1.01)aim(CAM.k,g.cx+e.clientX-g.x,g.cy+e.clientY-g.y)}};
-  app.onpointerup=e=>{if(!g||e.pointerId!==g.id)return;const dx=g.x-e.clientX,dy=Math.abs(e.clientY-g.y),m=g.m;g=null;if(CAM.k>1.01)return;// com zoom, o dedo só passeia
+  // Toque: direita avança, esquerda volta; deslizar faz o mesmo. Arrastar uma peça puxa o terço, como um objeto.
+  const grab=(e,i)=>{const w=touch(e.clientX,e.clientY),p=ROPE.n[i];cancelAnimationFrame(tw);tw=0;g.node=i;g.off=[p.x-w[0],p.y-w[1]]};
+  const pull=e=>{const w=touch(e.clientX,e.clientY);KNOT.held=g.node;KNOT.to=[w[0]+g.off[0],w[1]+g.off[1]];shake()};
+  const let_=()=>{const was=KNOT.held>=0;KNOT.held=-1;if(was&&!near)home();return was};
+  app.onpointerdown=e=>{if(e.button||g||pin||e.target.closest('button'))return;g={id:e.pointerId,x:e.clientX,y:e.clientY,m:0,node:-1,at:touch(e.clientX,e.clientY)};
+    const i=pick(e.clientX,e.clientY);if(i>=0)grab(e,i);if(near||i>=0)try{app.setPointerCapture(e.pointerId)}catch{}};
+  app.onpointermove=e=>{if(!g){if(e.pointerType==='mouse')app.style.cursor=!e.target.closest('button')&&pick(e.clientX,e.clientY)>=0?'grab':'';return}
+    if(e.pointerId!==g.id||pin)return;g.m=Math.max(g.m,Math.abs(e.clientX-g.x),Math.abs(e.clientY-g.y));if(g.m<9)return;
+    if(g.node>=0)pull(e);else if(near)aim(CAM.k,CAM.a,g.at,e.clientX,e.clientY)};
+  app.onpointerup=e=>{if(!g||e.pointerId!==g.id)return;const dx=g.x-e.clientX,dy=Math.abs(e.clientY-g.y),m=g.m;g=null;if(let_()||near)return;
     if(m<9){if(pin||e.timeStamp-tap<220)return;tap=e.timeStamp;// dois toques muito juntos contam como um
       e.clientX<app.clientWidth*.36?rew():fwd()}
     else if(Math.abs(dx)>34&&Math.abs(dx)>dy*1.3)dx>0?fwd():rew()};
-  app.onpointercancel=()=>{g=null};
-  // Pinça sobre o texto muda a letra; sobre o terço ou a pintura, aproxima o terço. No computador, a roda do mouse faz o mesmo.
+  app.onpointercancel=()=>{g=null;let_()};
+  // Dois dedos sobre o texto mudam a letra; no resto da tela, aproximam e giram só o terço. No computador, a roda do mouse aproxima.
   const scale=z=>{S.fs=Math.min(2.2,Math.max(.8,z));layout()};
-  let pin=null;const two=e=>{const[a,b]=e.touches;return{d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),x:(a.clientX+b.clientX)/2,y:(a.clientY+b.clientY)/2}};
-  const onText=e=>CAM.k<=1.01&&!!e.target.closest('#panel,#inner');
-  app.addEventListener('touchstart',e=>{if(e.touches.length===2){pin={...two(e),z:S.fs,text:onText(e),c:{...CAM}};g=null}},{passive:true});
-  app.addEventListener('touchmove',e=>{if(!pin||e.touches.length<2)return;if(e.cancelable)e.preventDefault();const q=two(e);if(pin.text)return scale(pin.z*q.d/pin.d);
-    const k=Math.min(5,Math.max(1,pin.c.k*q.d/pin.d)),r=k/pin.c.k;aim(k,q.x-(pin.x-pin.c.x)*r,q.y-(pin.y-pin.c.y)*r)},{passive:false});
+  let pin=null;const two=e=>{const[a,b]=e.touches;return{d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),x:(a.clientX+b.clientX)/2,y:(a.clientY+b.clientY)/2,a:Math.atan2(b.clientY-a.clientY,b.clientX-a.clientX)}};
+  const onText=e=>!near&&!!e.target.closest('#panel,#inner')&&!(g?.node>=0);
+  app.addEventListener('touchstart',e=>{if(e.touches.length===2){const q=two(e);pin={...q,z:S.fs,text:onText(e),k:CAM.k,r:CAM.a,w:touch(q.x,q.y)};const c=nearest(pin.w);pin.to=[c.x,c.y];g=null;KNOT.held=-1}},{passive:true});
+  app.addEventListener('touchmove',e=>{if(!pin){if((near||g?.node>=0)&&e.cancelable)e.preventDefault();return}if(e.touches.length<2)return;if(e.cancelable)e.preventDefault();const q=two(e);if(pin.text)return scale(pin.z*q.d/pin.d);
+    free();const k=pin.k*q.d/pin.d;aim(k,pin.r+q.a-pin.a,lean(pin.w,pin.to,(k/pin.k-1)*.9),q.x,q.y)},{passive:false});
   app.addEventListener('touchend',e=>{if(!pin||e.touches.length>1)return;const p=pin;pin=null;tap=e.timeStamp+250;g=null;
-    if(p.text){S.fs=Math.round(S.fs*20)/20;if(Math.abs(S.fs-1)<.08)S.fs=1;save();layout()}else if(CAM.k<1.15)aim(1,0,0)},{passive:true});
+    if(p.text){S.fs=Math.round(S.fs*20)/20;if(Math.abs(S.fs-1)<.08)S.fs=1;save();layout()}else if(near&&Math.abs(CAM.k-1)<.12&&Math.abs(CAM.a)<.12)home()},{passive:true});
   app.addEventListener('wheel',e=>{if(onText(e)){if(!e.ctrlKey)return;e.preventDefault();scale(S.fs*(1-e.deltaY*.004));save();return}
-    e.preventDefault();const k=Math.min(5,Math.max(1,CAM.k*Math.exp(-e.deltaY*.0016))),r=k/CAM.k;aim(k,e.clientX-(e.clientX-CAM.x)*r,e.clientY-(e.clientY-CAM.y)*r)},{passive:false});
-  // a lupa vai direto à conta atual
-  $('lens').onclick=()=>{const q=spot(ST[S.at[S.set]].b),k=3.2,y=q[3]+(q[1]==='x'?G.R*4.5:q[1]==='m'?G.R*2:0);fly(k,G.W/2-q[2]*k,G.H/2-y*k)};
-  $('out').onclick=()=>fly(1,0,0);
+    e.preventDefault();const k=CAM.k*Math.exp(-e.deltaY*.0016),w=touch(e.clientX,e.clientY);if(near&&k<.95&&CAM.k>=.95)return home();if(!near&&k<=1)return;free();if(e.shiftKey)aim(CAM.k,CAM.a+(e.deltaY||e.deltaX)*.002,w,e.clientX,e.clientY);else{const c=nearest(w);aim(k,CAM.a,k>CAM.k&&Math.hypot(c.x-w[0],c.y-w[1])*CAM.k>G.R*3?lean(w,[c.x,c.y],.22):w,e.clientX,e.clientY)}},{passive:false});
+  // a lupa solta o terço e vai até a conta atual
+  $('lens').onclick=()=>{const p=ROPE.n.find(p=>p.b===ST[S.at[S.set]].b),w=[p.x,p.y+(p.t==='x'?G.R*4.5:p.t==='m'?G.R*2:0)],s=see(...w),t0=performance.now();free();
+    const f=t=>{const u=calm.matches?1:Math.min(1,Math.max(0,t-t0)/380),e=1-(1-u)**3;aim(1+1.6*e,0,w,s[0]+(G.W/2-s[0])*e,s[1]+(G.H/2-s[1])*e);tw=u<1?requestAnimationFrame(f):0};f(t0)};
+  $('out').onclick=home;
   $('next').onclick=fwd;$('back').onclick=rew;$('zoom').onclick=()=>{scale(S.fs<1.2?1.3:S.fs<1.5?1.6:1);save()};
   $('menu').onclick=()=>{sheet.showModal();drawSheet();sheet.scrollTop=0};
   $('more').onclick=()=>{S.open=!S.open;save();draw()};
@@ -530,7 +583,7 @@ const start=d=>{
   again.onclick=()=>{clearTimeout(arm);if(arm){arm=0;again.textContent='Recomeçar do início';sheet.close();go(0)}
     else{again.textContent='Toque de novo para recomeçar';arm=setTimeout(()=>{arm=0;again.textContent='Recomeçar do início'},3500)}};
   addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||sheet.open||view.open)return;
-    if(e.key==='Escape'&&CAM.k>1){e.preventDefault();fly(1,0,0)}
+    if(e.key==='Escape'&&near){e.preventDefault();home()}
     else if(e.key==='ArrowRight'){e.preventDefault();fwd()}
     else if(e.key==='ArrowLeft'){e.preventDefault();rew()}
     else if(e.key===' '&&!e.target.closest('button')){e.preventDefault();fwd()}});
