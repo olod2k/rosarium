@@ -1,9 +1,9 @@
 # Rosarium
 
-Rosário interativo em latim, com tradução em português. Uma página só (`index.html`, sem build), as gravuras em `arte/` e as peças do terço em `terco/`.
+Rosário interativo em latim, com tradução em português. Uma página só (`index.html`, sem build), as pinturas em `arte/` e as peças do terço em `terco/`.
 
 - Toque à direita para avançar e à esquerda para voltar (no terço ou no texto), deslize para os lados ou use as setas do teclado. Cada gesto passa uma só conta.
-- O terço pende em U em volta da gravura, com a conta atual embaixo, no centro. Glória, Ó meu Jesus, mistério e Pai-Nosso são rezados na mesma conta grande, e a corrente só anda quando a conta muda. Madrepérola (gozosos), madeira (dolorosos), granada (gloriosos); contas do Pai-Nosso em metal.
+- O terço pende em U em volta da pintura, com a conta atual embaixo, no centro. Glória, Ó meu Jesus, mistério e Pai-Nosso são rezados na mesma conta grande, e a corrente só anda quando a conta muda. Madrepérola (gozosos), madeira (dolorosos), granada (gloriosos); contas do Pai-Nosso em metal.
 - A oração aparece reduzida; deslize o texto para cima ou toque em "Ler completa". A escolha fica guardada.
 - Mistérios, idioma, tamanho da letra, som e o ponto em que você está ficam nos três pontinhos.
 - Mistérios por dia, como no documento de origem: gozosos (segunda e quinta), dolorosos (terça e sexta), gloriosos (quarta, sábado e domingo).
@@ -31,9 +31,9 @@ O Cristo do crucifixo é a foto de uma peça de prata espanhola do século XVI (
     mkdir r; for p in g d l link medal cruz; do python terco3d.py $p r 64; done
     python empacotar.py
 
-## Gravuras (domínio público, CC0)
+## Pinturas (domínio público, CC0)
 
-- Art Institute of Chicago: Albrecht Dürer. Obras 4152, 30463, 43915, 43927, 43930 (gozosos); 133809, 133811, 68079, 133848, 133814 (dolorosos); 111985, 21924, 28304 (Ressurreição, Assunção, Coroação); 28307 (abertura).
-- Cleveland Museum of Art: A Ascensão, Dürer (1962.392); Pentecostes, Georg Pencz (1946.399).
+- Metropolitan Museum of Art, 437216 (1987.290.3a–p): *The Fifteen Mysteries and the Virgin of the Rosary*, pintor de Bruxelas, c. 1515–20. Catorze mistérios e a imagem de abertura.
+- Art Institute of Chicago, 102088: *Assumption of the Virgin*, Marcellus Coffermans, século XVI. Usada no quarto glorioso, porque o painel do retábulo mostra a morte de Maria, e não a Assunção.
 
-As imagens foram recortadas e passadas para tons de cinza.
+Os painéis foram recortados da foto do museu e ampliados cerca de duas vezes com o modelo Real-ESRGAN (`realesr-general-x4v3`), misturado à imagem original. As gravuras de Dürer usadas antes estão no histórico do git.
