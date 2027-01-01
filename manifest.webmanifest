@@ -6,9 +6,9 @@
   "id": "/",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
-  "background_color": "#6b1917",
-  "theme_color": "#6b1917",
+  "display": "fullscreen",
+  "background_color": "#17100c",
+  "theme_color": "#17100c",
   "icons": [
     {"src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png"},
     {"src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png"},
