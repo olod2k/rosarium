@@ -2,10 +2,10 @@
 
 Rosário interativo em latim, com tradução em português. Uma página só (`index.html`, sem build), as gravuras em `arte/` e as peças do terço em `terco/`.
 
-- Puxe o terço, toque nele, use os botões ou as setas do teclado. Cada gesto passa uma só conta.
-- O terço pende em U em volta da gravura, com a conta atual embaixo, no centro. Cada conjunto de mistérios tem a sua cor e o seu terço: madrepérola (gozosos), madeira (dolorosos), granada (gloriosos).
-- A oração aparece reduzida ao primeiro verso e pode ser estendida; a escolha fica guardada.
-- Mistérios, idioma, tamanho da letra, som e o terço inteiro ficam no botão de menu.
+- Toque à direita para avançar e à esquerda para voltar (no terço ou no texto), deslize para os lados ou use as setas do teclado. Cada gesto passa uma só conta.
+- O terço pende em U em volta da gravura, com a conta atual embaixo, no centro. Glória, Ó meu Jesus, mistério e Pai-Nosso são rezados na mesma conta grande, e a corrente só anda quando a conta muda. Madrepérola (gozosos), madeira (dolorosos), granada (gloriosos); contas do Pai-Nosso em metal.
+- A oração aparece reduzida; deslize o texto para cima ou toque em "Ler completa". A escolha fica guardada.
+- Mistérios, idioma, tamanho da letra, som e o terço inteiro ficam nos três pontinhos.
 - Mistérios por dia, como no documento de origem: gozosos (segunda e quinta), dolorosos (terça e sexta), gloriosos (quarta, sábado e domingo).
 - O ponto da oração fica guardado no aparelho por seis horas (`localStorage`, chave `rosarium_v1`).
 
@@ -16,6 +16,12 @@ No ar em https://orosario.pages.dev (Cloudflare Pages, projeto `orosario`, envio
 Orações em latim e descrições dos mistérios: documento "ROSARIO". As traduções e as leituras foram acrescentadas depois e conferidas em 1/jan/2027 com o Compêndio do Catecismo e as páginas do Rosário em vatican.va e, na oração de Fátima, com fatima.pt. Na ladainha, algumas invocações seguem a tradução literal do latim (por exemplo, "Espelho de justiça"), e não a versão mais livre do Vaticano.
 
 As reflexões e os frutos no início de cada mistério (`REFL` em `index.html`) foram escritos para este site. Não são textos oficiais da Igreja; os frutos seguem a tradição devocional, com palavras próprias.
+
+Os trechos bíblicos (`GOSP`) são tradução própria do latim, conferida com a Vulgata Clementina e a Nova Vulgata (vatican.va). Não são o texto litúrgico da CNBB, que tem direitos reservados.
+
+## Aplicativo
+
+`manifest.webmanifest`, `sw.js` e `icones/` permitem instalar e usar sem internet. Ao trocar ou renomear arquivos de `arte/`, `terco/` ou `fontes/`, mude o nome do `CACHE` em `sw.js`. Fontes: Marcellus e Literata (SIL Open Font License), em `fontes/`.
 
 ## Terço
 

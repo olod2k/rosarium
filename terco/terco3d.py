@@ -31,23 +31,23 @@ def node(n,t,**k):
     x=n.nodes.new(t)
     for a,v in k.items(): setattr(x,a,v)
     return x
-def silver():
+def silver(hi=(.8,.77,.71,1),lo=(.045,.036,.028,1)):
     m,n,b=mat('silver'); b.inputs['Metallic'].default_value=1; b.inputs['Roughness'].default_value=.27
     ao=node(n,'ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value=.09; ao.samples=8
-    r=node(n,'ShaderNodeValToRGB'); r.color_ramp.elements[0].position=.35; r.color_ramp.elements[0].color=(.045,.036,.028,1); r.color_ramp.elements[1].position=.85; r.color_ramp.elements[1].color=(.8,.77,.71,1)
+    r=node(n,'ShaderNodeValToRGB'); r.color_ramp.elements[0].position=.35; r.color_ramp.elements[0].color=lo; r.color_ramp.elements[1].position=.85; r.color_ramp.elements[1].color=hi
     n.links.new(ao.outputs['AO'],r.inputs[0]); n.links.new(r.outputs[0],b.inputs['Base Color'])
     ns=node(n,'ShaderNodeTexNoise'); ns.inputs['Scale'].default_value=38; bp=node(n,'ShaderNodeBump'); bp.inputs['Strength'].default_value=.06
     n.links.new(ns.outputs[0],bp.inputs['Height']); n.links.new(bp.outputs[0],b.inputs['Normal']); return m
 def wood(seed=0,dark=1,stretch=(.55,2.6,2.6)):
     m,n,b=mat('wood'); t=node(n,'ShaderNodeTexCoord'); mp=node(n,'ShaderNodeMapping')
-    mp.inputs['Scale'].default_value=stretch; mp.inputs['Location'].default_value=(seed*3.7,seed*1.9,seed*2.3); mp.inputs['Rotation'].default_value=(.2*seed,.25,.3+.4*seed)
+    mp.inputs['Scale'].default_value=stretch; mp.inputs['Location'].default_value=(seed*3.7,seed*1.9,seed*2.3); mp.inputs['Rotation'].default_value=(.12*(seed-2),.1,.22*(seed-2))
     n.links.new(t.outputs['Object'],mp.inputs[0])
-    si=node(n,'ShaderNodeTexWave',wave_type='BANDS',bands_direction='Y'); si.inputs['Scale'].default_value=.62; si.inputs['Distortion'].default_value=3.2; si.inputs['Detail'].default_value=3; si.inputs['Detail Scale'].default_value=.7
+    si=node(n,'ShaderNodeTexWave',wave_type='BANDS',bands_direction='Y'); si.inputs['Scale'].default_value=.62; si.inputs['Distortion'].default_value=2.2; si.inputs['Detail'].default_value=3; si.inputs['Detail Scale'].default_value=.7
     n.links.new(mp.outputs[0],si.inputs[0])
     f=node(n,'ShaderNodeTexNoise'); f.inputs['Scale'].default_value=14; f.inputs['Detail'].default_value=8; n.links.new(mp.outputs[0],f.inputs[0])
     ad=node(n,'ShaderNodeMath',operation='MULTIPLY_ADD'); ad.inputs[1].default_value=.42; n.links.new(si.outputs['Fac'],ad.inputs[0]); n.links.new(f.outputs[0],ad.inputs[2])
     r=node(n,'ShaderNodeValToRGB'); e=r.color_ramp.elements; e[0].position=.38; e[1].position=1
-    e[0].color=(.055*dark,.014*dark,.005*dark,1); e[1].color=(.40*dark,.135*dark,.04*dark,1); k=r.color_ramp.elements.new(.66); k.color=(.19*dark,.052*dark,.015*dark,1)
+    e[0].color=(.085*dark,.024*dark,.008*dark,1); e[1].color=(.31*dark,.10*dark,.03*dark,1); k=r.color_ramp.elements.new(.66); k.color=(.19*dark,.052*dark,.015*dark,1)
     n.links.new(ad.outputs[0],r.inputs[0]); n.links.new(r.outputs[0],b.inputs['Base Color'])
     b.inputs['Roughness'].default_value=.42; b.inputs['Coat Weight'].default_value=.45; b.inputs['Coat Roughness'].default_value=.16
     bp=node(n,'ShaderNodeBump'); bp.inputs['Strength'].default_value=.1; bp.inputs['Distance'].default_value=.02; n.links.new(f.outputs[0],bp.inputs['Height']); n.links.new(bp.outputs[0],b.inputs['Normal']); return m
@@ -80,14 +80,22 @@ def shot(p): sc.render.filepath=f'{OUT}/{p}.png'; bpy.ops.render.render(write_st
 AG=[-90+22.5*i for i in range(9)]
 if what in('g','d','l'):
     M=silver(); root=link(bpy.data.objects.new('root',None)); mk={'g':pearl,'d':wood,'l':garnet}[what]
-    objs=[]
+    objs=[]; PM=silver() if what=='d' else silver((.95,.60,.20,1),(.10,.035,.008,1))
     def bead(seed,cap):
         os=[]
         if what=='l':
             bpy.ops.mesh.primitive_uv_sphere_add(radius=1,segments=12,ring_count=8,rotation=(0,math.pi/2,0)); b=act()
             bv=b.modifiers.new('b','BEVEL'); bv.width=.018; bv.segments=2
         else: b=ball(1,s=(.97,1,1))
-        setm(b,mk(seed)); os.append(b)
+        if cap: # Pai-Nosso: metal em gomos, diferente das Ave-Marias
+            bpy.data.objects.remove(b)
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=1,segments=192,ring_count=96,rotation=(0,math.pi/2,0)); bpy.ops.object.transform_apply(rotation=True); b=smooth(act())
+            for v in b.data.vertices:
+                x,y,z=v.co; q=math.hypot(y,z); g=abs(math.cos(6*math.atan2(z,y)))**.55; k=1-.15*(1-g)*min(1,q*1.5); v.co=(x*.93,y*k,z*k)
+            for xx in(-.3,.3): os.append(torus(math.sqrt(1-(xx/.93)**2)*.985,.035,(xx,0,0),(0,math.pi/2,0),PM))
+            setm(b,PM)
+        else: setm(b,mk(seed))
+        os.append(b)
         for s in(-1,1):
             os.append(torus(.17,.05,(s*1.2,0,0),(0,0,0) ,M))
             bpy.ops.mesh.primitive_cylinder_add(radius=.055,depth=.3,location=(s*1.0,0,0),rotation=(0,math.pi/2,0)); os.append(setm(smooth(act()),M))
