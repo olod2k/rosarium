@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Rosarium interativo</title>
+<meta name="claude:search" content="Rosário católico interativo em latim, com tradução em português. A pessoa puxa um terço realista com o dedo, conta por conta, diante de uma gravura antiga do mistério, e lê a oração numa página em preto e vermelho, no estilo de um missal. Traz os mistérios gozosos, dolorosos e gloriosos, a ladainha e a Salve Regina. Também chamado de terço virtual, rosary app, contador de Ave Marias.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+DW+Pica:ital@0;1&family=Sorts+Mill+Goudy:ital@0;1&display=swap">
+<style>
+:root{color-scheme:light dark;--page:light-dark(#fffefa,#191211);--ink:light-dark(#1b1412,#f3e9dc);--dim:light-dark(#5d4f49,#bfae9f);--red:light-dark(#a80f1c,#ff8a88);--gilt:#d8b25c;--pale:#fbf3e4;--fs:1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body[data-set=g]{--cloth:#1b3566;--cloth2:#11244a}
+body[data-set=d]{--cloth:#561220;--cloth2:#390a14}
+body[data-set=l]{--cloth:#765313;--cloth2:#452f08}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:400 17px/1.5 "Sorts Mill Goudy",Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:"IM Fell DW Pica",Georgia,serif;font-weight:400;margin:0;line-height:1.08}
+p{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--gilt);outline-offset:3px}
+
+header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;padding:10px max(3vw,16px);background:var(--cloth2);color:var(--pale);border-bottom:1px solid var(--gilt)}
+h1{font-size:32px;flex:1}
+#sets{display:flex;gap:6px}
+#sets button{display:grid;padding:5px 16px;line-height:1.2;text-align:center;border:1px solid transparent}
+#sets span{font-size:20px;font-style:italic}
+#sets small{font-size:14px;opacity:.85}
+#sets [aria-pressed=true]{border-color:var(--gilt);background:var(--cloth)}
+
+main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);height:calc(100svh - 134px);min-height:560px}
+.cloth{background:var(--cloth) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='132' fill='none' stroke='%23fff' stroke-opacity='.075' stroke-width='2'%3E%3Cpath d='M44 0C44 30 0 36 0 66s44 36 44 66M44 0c0 30 44 36 44 66s-44 36-44 66'/%3E%3Cg transform='translate(44 66)' stroke='none' fill='%23fff' fill-opacity='.075'%3E%3Cpath d='M-2.500-2.500V-14L-7-17Q-4-22 0-26 4-22 7-17L2.500-14V-2.500H14L17-7Q22-4 26 0 22 4 17 7L14 2.500H2.500V14L7 17Q4 22 0 26-4 22-7 17L-2.500 14V2.500H-14L-17 7Q-22 4-26 0-22-4-17-7L-14-2.500Z'/%3E%3C/g%3E%3Cg transform='translate(0 0)' stroke='none' fill='%23fff' fill-opacity='.075'%3E%3Cpath d='M-2.500-2.500V-14L-7-17Q-4-22 0-26 4-22 7-17L2.500-14V-2.500H14L17-7Q22-4 26 0 22 4 17 7L14 2.500H2.500V14L7 17Q4 22 0 26-4 22-7 17L-2.500 14V2.500H-14L-17 7Q-22 4-26 0-22-4-17-7L-14-2.500Z'/%3E%3C/g%3E%3Cg transform='translate(88 0)' stroke='none' fill='%23fff' fill-opacity='.075'%3E%3Cpath d='M-2.500-2.500V-14L-7-17Q-4-22 0-26 4-22 7-17L2.500-14V-2.500H14L17-7Q22-4 26 0 22 4 17 7L14 2.500H2.500V14L7 17Q4 22 0 26-4 22-7 17L-2.500 14V2.500H-14L-17 7Q-22 4-26 0-22-4-17-7L-14-2.500Z'/%3E%3C/g%3E%3Cg transform='translate(0 132)' stroke='none' fill='%23fff' fill-opacity='.075'%3E%3Cpath d='M-2.500-2.500V-14L-7-17Q-4-22 0-26 4-22 7-17L2.500-14V-2.500H14L17-7Q22-4 26 0 22 4 17 7L14 2.500H2.500V14L7 17Q4 22 0 26-4 22-7 17L-2.500 14V2.500H-14L-17 7Q-22 4-26 0-22-4-17-7L-14-2.500Z'/%3E%3C/g%3E%3Cg transform='translate(88 132)' stroke='none' fill='%23fff' fill-opacity='.075'%3E%3Cpath d='M-2.500-2.500V-14L-7-17Q-4-22 0-26 4-22 7-17L2.500-14V-2.500H14L17-7Q22-4 26 0 22 4 17 7L14 2.500H2.500V14L7 17Q4 22 0 26-4 22-7 17L-2.500 14V2.500H-14L-17 7Q-22 4-26 0-22-4-17-7L-14-2.500Z'/%3E%3C/g%3E%3C/svg%3E")}
+#stage{display:flex;flex-direction:column;align-items:center;overflow:hidden;color:var(--pale)}
+#art{flex:1;min-height:0;margin-top:26px;padding:9px;background:#fbf6ea;border:5px solid #b98d3a;outline:1px solid #6e4f16;box-shadow:inset 0 0 0 1px #6e4f16,0 10px 24px #0007;cursor:zoom-in;max-width:88%}
+#art img{display:block;height:100%;max-width:100%;object-fit:contain;mix-blend-mode:multiply}
+#strand{width:100%;height:212px;margin-top:-16px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;position:relative;flex:none}
+#strand:active{cursor:grabbing}
+#strand svg{width:100%;height:100%;display:block}
+#hint{position:absolute;left:0;width:43%;top:44%;text-align:right;font-style:italic;line-height:1.3;pointer-events:none;padding-left:14px;text-wrap:balance}#strand:focus-visible{outline-offset:-4px}
+
+#panel{display:flex;flex-direction:column;overflow-y:auto;padding:clamp(18px,2.6vw,38px) max(3.4vw,16px) 0;border-left:1px solid var(--gilt)}
+#ctx{font-style:italic;font-size:19px}
+#med{color:var(--dim)}
+#ttl{font-size:clamp(34px,3.8vw,52px);color:var(--red);margin:12px 0 12px;text-wrap:balance}
+.pray{font-size:calc(clamp(20px,2vw,29px)*var(--fs));line-height:1.42;max-width:34em;flex:1 0 auto;padding-bottom:20px}
+.pray p{white-space:pre-line;margin-bottom:.55em}
+.pray .pt{color:var(--dim);font-size:.8em;font-style:italic}
+.cap::first-letter{font-family:"IM Fell DW Pica",Georgia,serif;color:var(--red);font-size:3.1em;line-height:.78;float:left;padding:.06em .08em 0 0;font-style:normal}
+.lit{list-style:none;margin:0 0 1em;padding:0;columns:2 250px;column-gap:28px;font-size:.84em}
+.lit li{break-inside:avoid;padding:3px 0}
+.lit i{color:var(--red)}
+.lit small{display:block;color:var(--dim);font-size:.86em;line-height:1.25}
+#cont{border:1px solid var(--red);color:var(--red);padding:8px 20px}
+nav{position:sticky;bottom:0;background:var(--page);padding:10px 0 14px;display:grid;grid-template-columns:auto 1fr;gap:10px}
+#back{padding:0 20px;border:1px solid var(--dim)}
+#back:disabled{opacity:.4;cursor:default}
+#next{background:#9c0f1b;color:#fff;min-height:58px;font-size:20px;line-height:1.15;padding:6px 16px}
+#next small{display:block;font-size:15px;font-style:italic}
+
+#tools{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:8px max(3vw,16px);border-block:1px solid var(--gilt)}
+#tools>div{display:flex}
+#tools button{padding:0 12px;color:var(--dim)}
+#tools [aria-pressed=true]{color:var(--red);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+#again{margin-left:auto}
+
+#whole{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 5vw;align-items:center;padding:clamp(28px,4vw,56px) max(4vw,16px);color:var(--pale)}
+#full{width:100%;max-height:820px;display:block}
+#full g[data-go]{cursor:pointer}
+#full .todo use{opacity:.5}#full .un{fill:var(--cloth2)}
+#whole h2{font-size:38px;margin-bottom:12px}
+#list button{display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:18px;align-items:center;width:100%;text-align:left;padding:10px 0;border-top:1px solid #d8b25c66}
+#list img{width:84px;height:104px;object-fit:cover;background:#fbf6ea;border:2px solid #b98d3a;display:block}
+#list h3{font-size:25px;margin-bottom:3px}
+#list span span{display:block;line-height:1.35}
+#list .ref{font-style:italic;color:#f0d28c;font-size:16px}
+#list [aria-current=true] h3{color:#f0d28c;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+footer{padding:24px max(4vw,16px) 36px;color:var(--dim)}
+footer p{max-width:68ch;margin-bottom:.6em}
+dialog{border:0;padding:0;background:#fbf6ea;color:#1b1412;max-width:min(94vw,760px);max-height:94svh}
+dialog::backdrop{background:#000c}
+dialog img{display:block;max-width:100%;max-height:calc(94svh - 92px);margin:auto}
+dialog div{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:8px 14px;line-height:1.3}
+dialog button{border:1px solid #1b1412;padding:0 16px}
+@media(max-width:760px){
+ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ header{padding:6px 10px}
+ #sets{width:100%}#sets button{flex:1;padding:3px 4px}#sets span{font-size:18px}
+ main{grid-template-columns:minmax(0,1fr);height:auto;min-height:0}
+ #stage{height:clamp(250px,39svh,400px)}
+ #art{align-self:stretch;max-width:none;margin:0;padding:0;border-width:0 0 3px;outline:0;box-shadow:none}
+ #art img{width:100%;height:100%;object-fit:cover}
+ #strand{height:132px;margin-top:-4px}
+ #hint{top:34%;font-size:15px}
+ #panel{padding-top:8px;overflow:visible;border-left:0;border-top:1px solid var(--gilt)}
+ #ctx{font-size:17px;line-height:1.3}#med{font-size:16px;line-height:1.3}
+ #ttl{font-size:30px;margin:4px 0 5px}
+ .pray{line-height:1.3;padding-bottom:6px}.pray p{margin-bottom:.3em}
+ .cap::first-letter{font-size:2.7em}
+ #whole{grid-template-columns:minmax(0,1fr)}
+ #full{max-height:78svh}
+}
+@media(max-width:760px) and (max-height:690px){#stage{height:212px}#strand{height:112px}#art img{object-fit:cover}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body data-set="g">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+ <radialGradient id="bg-g" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#f4ece0"/><stop offset=".75" stop-color="#c3b5a6"/><stop offset="1" stop-color="#7d7068"/></radialGradient>
+ <radialGradient id="bg-d" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#d79a66"/><stop offset=".3" stop-color="#93552c"/><stop offset=".75" stop-color="#54290f"/><stop offset="1" stop-color="#251006"/></radialGradient>
+ <radialGradient id="bg-l" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#ffb9a8"/><stop offset=".3" stop-color="#c8402f"/><stop offset=".75" stop-color="#7c1512"/><stop offset="1" stop-color="#360605"/></radialGradient>
+ <linearGradient id="met" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf7ee"/><stop offset=".45" stop-color="#b9b1a4"/><stop offset="1" stop-color="#6b6359"/></linearGradient>
+ <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a4522"/><stop offset=".5" stop-color="#55290f"/><stop offset="1" stop-color="#331606"/></linearGradient>
+ <g id="caps"><path d="M-24-4.5H-17V4.5H-24ZM17-4.5H24V4.5H17Z" fill="url(#met)" stroke="#4d463d" stroke-width=".7"/></g>
+ <g id="bead-g"><use href="#caps"/><circle r="19" fill="url(#bg-g)"/></g>
+ <g id="bead-d"><use href="#caps"/><circle r="19" fill="url(#bg-d)"/><path d="M-13 8Q0 15 13 7M-16-1Q-2 7 16-3M-11-12Q2-7 13-10" fill="none" stroke="#2b1206" stroke-opacity=".45" stroke-width="1.2"/><ellipse cx="-6" cy="-8" rx="4.5" ry="3" fill="#fff" opacity=".35" transform="rotate(-35 -6 -8)"/></g>
+ <g id="bead-l"><use href="#caps"/><circle r="19" fill="url(#bg-l)"/><ellipse cx="-6" cy="-8" rx="5" ry="3" fill="#fff" opacity=".6" transform="rotate(-35 -6 -8)"/></g>
+ <g id="medal"><path d="M0-34V-28M-24-10H-20M20-10H24" stroke="#b9b1a4" stroke-width="4"/><ellipse rx="23" ry="29" fill="url(#met)" stroke="#4d463d"/><ellipse rx="18.500" ry="24" fill="none" stroke="#5b5348" stroke-width="1"/><path d="M-10 13V-1L0 9 10-1V13M-12 1H12M0 1V-17M-5-11H5" fill="none" stroke="#39322a" stroke-width="2.600" stroke-linejoin="round"/></g>
+ <g id="crucifix">
+  <circle cy="2" r="5" fill="none" stroke="url(#met)" stroke-width="2.600"/>
+  <path d="M-7 8H7V33H34V47H7V112H-7V47H-34V33H-7Z" fill="url(#wood)" stroke="#d9d1c2" stroke-width="1.600"/>
+  <path d="M-9 6Q0 2 9 6V11H-9ZM-9 114Q0 119 9 114V108H-9ZM-36 31Q-41 40-36 49H-31V31ZM36 31Q41 40 36 49H31V31Z" fill="url(#met)" stroke="#4d463d" stroke-width=".8"/>
+  <path d="M-6.500 15H6.500V21H-6.500Z" fill="#efe8d8" stroke="#4d463d" stroke-width=".6"/><text y="20" text-anchor="middle" font-size="5" font-family="Georgia,serif" fill="#2a211a">INRI</text>
+  <path d="M-28 36.500C-18 40-10 42-6 42Q0 44 6 42C10 42 18 40 28 36.500L28.500 39C20 43.500 11 46 7 47.500 7 55 5.500 60 5 64 7 67 7 71 5 73 5 80 3.500 86 3 92 3 96 2 101 1 105H-2C-3 100-3 96-2.500 92-4 86-5 80-5 73-7 71-7 67-5 64-5.500 60-7 55-7 47.500-11 46-20 43.500-28.500 39Z" fill="url(#met)" stroke="#3f382f" stroke-width=".8"/>
+  <path d="M-6 64Q0 67 6 63L7 72Q1 76-6 72ZM5 66L10 76 5 74Z" fill="#f4eee2" stroke="#4d463d" stroke-width=".6"/>
+  <ellipse cx="-1.500" cy="34.500" rx="4.600" ry="5.600" transform="rotate(16 -1.500 34.500)" fill="url(#met)" stroke="#3f382f" stroke-width=".8"/>
+  <path d="M-4 52Q0 55 4 52M-3 58H3" fill="none" stroke="#4d463d" stroke-width=".7"/>
+ </g>
+</defs></svg>
+<header><h1>Rosarium</h1><div id="sets" role="group" aria-label="Escolher os mistérios"></div></header>
+<main>
+  <section id="stage" class="cloth" aria-label="Mistério e terço">
+    <button id="art" aria-label="Ver a gravura inteira"><img id="artI" alt=""></button>
+    <div id="strand" role="button" tabindex="0" aria-label="Terço. Passar para a próxima conta."><svg id="sv" aria-hidden="true"></svg><p id="hint">Puxe o terço para a esquerda, uma conta por vez</p></div>
+  </section>
+  <section id="panel" aria-label="Oração">
+    <p id="ctx"></p><p id="med"></p>
+    <h2 id="ttl" aria-live="polite"></h2>
+    <div id="text" class="pray"></div>
+    <nav aria-label="Passos"><button id="back">Voltar</button><button id="next"></button></nav>
+  </section>
+</main>
+<div id="tools">
+  <div id="langs" role="group" aria-label="Idioma"></div>
+  <div role="group" aria-label="Tamanho do texto"><button id="small" aria-label="Diminuir o texto">A−</button><button id="large" aria-label="Aumentar o texto">A+</button></div>
+  <button id="snd">Som das contas</button>
+  <button id="again">Recomeçar</button>
+</div>
+<section id="whole" class="cloth"><svg id="full" viewBox="0 0 600 880" role="img" aria-label="Terço inteiro com o ponto em que você está"></svg><div><h2 id="fiveT"></h2><div id="list"></div></div></section>
+<footer><p>Puxe o terço com o dedo ou com o mouse, toque nele, ou use as setas do teclado. Cada gesto passa uma só conta, para não perder a contagem. Você também pode tocar numa conta do terço inteiro para ir direto a ela. O ponto em que parou fica guardado neste aparelho por seis horas.</p>
+<p>Gravuras de Albrecht Dürer, 1498 a 1518 (A Vida da Virgem, a Grande Paixão, a Paixão gravada e a Pequena Paixão). O Pentecostes é de Georg Pencz, c. 1534. Imagens em domínio público do Art Institute of Chicago e do Cleveland Museum of Art.</p></footer>
+<dialog id="dlg" aria-label="Gravura"><img id="dI" alt=""><div><p id="dT"></p><button id="dX">Fechar</button></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i);
+const SIGN=['In nomine Patris, et Filii, et Spiritus Sancti. Amen.','Em nome do Pai, e do Filho, e do Espírito Santo. Amém.'];
+// Orações: título latim, título português, parágrafos [latim, português]
+const P={
+sinal:['Signum crucis','Sinal da cruz',[['Per signum crucis, de inimicis nostris libera nos, Deus noster.','Pelo sinal da santa cruz, livrai-nos, Deus, nosso Senhor, dos nossos inimigos.'],SIGN]],
+credo:['Credo','Creio',[['Credo in Deum Patrem omnipotentem, Creatorem caeli et terrae. Et in Iesum Christum, Filium eius unicum, Dominum nostrum, qui conceptus est de Spiritu Sancto, natus ex Maria Virgine, passus sub Pontio Pilato, crucifixus, mortuus, et sepultus, descendit ad inferos, tertia die resurrexit a mortuis, ascendit ad caelos, sedet ad dexteram Dei Patris omnipotentis, inde venturus est iudicare vivos et mortuos.','Creio em Deus Pai todo-poderoso, Criador do céu e da terra. E em Jesus Cristo, seu único Filho, nosso Senhor, que foi concebido pelo poder do Espírito Santo, nasceu da Virgem Maria, padeceu sob Pôncio Pilatos, foi crucificado, morto e sepultado, desceu à mansão dos mortos, ressuscitou ao terceiro dia, subiu aos céus, está sentado à direita de Deus Pai todo-poderoso, donde há de vir a julgar os vivos e os mortos.'],['Credo in Spiritum Sanctum, sanctam Ecclesiam catholicam, sanctorum communionem, remissionem peccatorum, carnis resurrectionem, vitam aeternam. Amen.','Creio no Espírito Santo, na santa Igreja católica, na comunhão dos santos, na remissão dos pecados, na ressurreição da carne, na vida eterna. Amém.']]],
+pater:['Pater noster','Pai-nosso',[['Pater noster, qui es in caelis, sanctificetur nomen tuum. Adveniat regnum tuum. Fiat voluntas tua, sicut in caelo et in terra.','Pai nosso que estais nos céus, santificado seja o vosso nome. Venha a nós o vosso reino. Seja feita a vossa vontade, assim na terra como no céu.'],['Panem nostrum quotidianum da nobis hodie, et dimitte nobis debita nostra, sicut et nos dimittimus debitoribus nostris. Et ne nos inducas in tentationem, sed libera nos a malo. Amen.','O pão nosso de cada dia nos dai hoje. Perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido. E não nos deixeis cair em tentação, mas livrai-nos do mal. Amém.']]],
+ave:['Ave Maria','Ave-Maria',[['Ave Maria, gratia plena, Dominus tecum. Benedicta tu in mulieribus, et benedictus fructus ventris tui, Iesus.','Ave Maria, cheia de graça, o Senhor é convosco. Bendita sois vós entre as mulheres, e bendito é o fruto do vosso ventre, Jesus.'],['Sancta Maria, Mater Dei, ora pro nobis peccatoribus, nunc et in hora mortis nostrae. Amen.','Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém.']]],
+gloria:['Gloria Patri','Glória ao Pai',[['Gloria Patri, et Filio, et Spiritui Sancto.','Glória ao Pai, e ao Filho, e ao Espírito Santo.'],['Sicut erat in principio, et nunc et semper, et in saecula saeculorum. Amen.','Como era no princípio, agora e sempre, e por todos os séculos dos séculos. Amém.']]],
+iesu:['O Domine Iesu','Ó meu Jesus',[['O Domine Iesu, dimitte nobis debita nostra. Salva nos ab igne inferiori. Perduc in caelum omnes animas, praesertim eas, quae misericordiae tuae maxime indigent. Amen.','Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem. Amém.']]],
+salve:['Salve Regina','Salve Rainha',[['Salve, Regina, Mater misericordiae, vita, dulcedo, et spes nostra, salve. Ad te clamamus, exsules filii Hevae. Ad te suspiramus, gementes et flentes in hac lacrimarum valle.','Salve, Rainha, Mãe de misericórdia, vida, doçura e esperança nossa, salve! A vós bradamos, os degredados filhos de Eva. A vós suspiramos, gemendo e chorando neste vale de lágrimas.'],['Eia ergo, advocata nostra, illos tuos misericordes oculos ad nos converte. Et Iesum, benedictum fructum ventris tui, nobis post hoc exsilium ostende. O clemens, o pia, o dulcis Virgo Maria.','Eia, pois, advogada nossa, esses vossos olhos misericordiosos a nós volvei. E, depois deste desterro, mostrai-nos Jesus, bendito fruto do vosso ventre. Ó clemente, ó piedosa, ó doce Virgem Maria.'],['Ora pro nobis, sancta Dei Genitrix.\nUt digni efficiamur promissionibus Christi.','Rogai por nós, santa Mãe de Deus.\nPara que sejamos dignos das promessas de Cristo.']]],
+lit:['Litaniae Lauretanae','Ladainha de Nossa Senhora',[]],
+oremus:['Oremus','Oremos',[['Deus, cuius Unigenitus per vitam, mortem et resurrectionem suam nobis salutis aeternae praemia comparavit, concede, quaesumus: ut haec mysteria sacratissimo beatae Mariae Virginis Rosario recolentes, et imitemur quod continent, et quod promittunt assequamur. Per Christum Dominum nostrum. Amen.','Ó Deus, cujo Filho unigênito, por sua vida, morte e ressurreição, nos alcançou o prêmio da salvação eterna, concedei, nós vos pedimos, que, meditando estes mistérios do santíssimo Rosário da bem-aventurada Virgem Maria, imitemos o que contêm e alcancemos o que prometem. Por Cristo, nosso Senhor. Amém.']]],
+fim:['In nomine Patris','Em nome do Pai',[SIGN]],
+end:['Deo gratias','Graças a Deus',[]]
+};
+const LIT=[
+['','',`Kyrie, eleison.|Senhor, tende piedade de nós.
+Christe, eleison.|Cristo, tende piedade de nós.
+Kyrie, eleison.|Senhor, tende piedade de nós.
+Christe, audi nos.|Cristo, ouvi-nos.
+Christe, exaudi nos.|Cristo, atendei-nos.`],
+['miserere nobis','tende piedade de nós',`Pater de caelis Deus|Pai celeste, que sois Deus
+Fili, Redemptor mundi, Deus|Filho, Redentor do mundo, que sois Deus
+Spiritus Sancte Deus|Espírito Santo, que sois Deus
+Sancta Trinitas, unus Deus|Santíssima Trindade, que sois um só Deus`],
+['ora pro nobis','rogai por nós',`Sancta Maria|Santa Maria
+Sancta Dei Genitrix|Santa Mãe de Deus
+Sancta Virgo virginum|Santa Virgem das virgens
+Mater Christi|Mãe de Cristo
+Mater divinae gratiae|Mãe da divina graça
+Mater purissima|Mãe puríssima
+Mater castissima|Mãe castíssima
+Mater inviolata|Mãe imaculada
+Mater intemerata|Mãe intacta
+Mater amabilis|Mãe amável
+Mater admirabilis|Mãe admirável
+Mater boni consilii|Mãe do bom conselho
+Mater Creatoris|Mãe do Criador
+Mater Salvatoris|Mãe do Salvador
+Virgo prudentissima|Virgem prudentíssima
+Virgo veneranda|Virgem venerável
+Virgo praedicanda|Virgem louvável
+Virgo potens|Virgem poderosa
+Virgo clemens|Virgem clemente
+Virgo fidelis|Virgem fiel
+Speculum justitiae|Espelho de justiça
+Sedes sapientiae|Sede da sabedoria
+Causa nostrae laetitiae|Causa da nossa alegria
+Vas spirituale|Vaso espiritual
+Vas honorabile|Vaso honorífico
+Vas insigne devotionis|Vaso insigne de devoção
+Rosa mystica|Rosa mística
+Turris Davidica|Torre de Davi
+Turris eburnea|Torre de marfim
+Domus aurea|Casa de ouro
+Foederis arca|Arca da aliança
+Janua caeli|Porta do céu
+Stella matutina|Estrela da manhã
+Salus infirmorum|Saúde dos enfermos
+Refugium peccatorum|Refúgio dos pecadores
+Consolatrix afflictorum|Consoladora dos aflitos
+Auxilium christianorum|Auxílio dos cristãos
+Regina angelorum|Rainha dos anjos
+Regina patriarcharum|Rainha dos patriarcas
+Regina prophetarum|Rainha dos profetas
+Regina apostolorum|Rainha dos apóstolos
+Regina martyrum|Rainha dos mártires
+Regina confessorum|Rainha dos confessores
+Regina virginum|Rainha das virgens
+Regina sanctorum omnium|Rainha de todos os santos
+Regina sine labe originali concepta|Rainha concebida sem pecado original
+Regina in caelum assumpta|Rainha assunta ao céu
+Regina sacratissimi Rosarii|Rainha do santíssimo Rosário
+Regina pacis|Rainha da paz`],
+['','',`Agnus Dei, qui tollis peccata mundi, parce nobis, Domine.|Cordeiro de Deus, que tirais o pecado do mundo, perdoai-nos, Senhor.
+Agnus Dei, qui tollis peccata mundi, exaudi nos, Domine.|Cordeiro de Deus, que tirais o pecado do mundo, ouvi-nos, Senhor.
+Agnus Dei, qui tollis peccata mundi, miserere nobis.|Cordeiro de Deus, que tirais o pecado do mundo, tende piedade de nós.
+V. Ora pro nobis, sancta Dei Genitrix.|V. Rogai por nós, santa Mãe de Deus.
+R. Ut digni efficiamur promissionibus Christi.|R. Para que sejamos dignos das promessas de Cristo.`]];
+const SETS={
+g:{n:'Gaudii',pt:'Mistérios gozosos',d:'seg e qui',days:[1,4],m:[['Annuntiatio','O anjo Gabriel anuncia a Maria que ela será a Mãe de Deus.','Lc 1,26-38'],['Visitatio','Maria visita sua prima Isabel.','Lc 1,39-56'],['Nativitas','Nascimento de Jesus em Belém.','Lc 2,1-20'],['Praesentatio in Templo','Jesus é apresentado no Templo por Maria e José.','Lc 2,22-40'],['Inventio in Templo','Jesus é encontrado entre os doutores da Lei.','Lc 2,41-52']]},
+d:{n:'Doloris',pt:'Mistérios dolorosos',d:'ter e sex',days:[2,5],m:[['Agonia in Horto','Jesus ora no Getsêmani antes de sua Paixão.','Mt 26,36-46'],['Flagellatio','Jesus é açoitado por ordem de Pilatos.','Jo 19,1'],['Coronatio Spinis','Jesus é coroado com espinhos.','Mt 27,27-31'],['Baiulatio Crucis','Jesus carrega a cruz até o Calvário.','Lc 23,26-32'],['Crucifixio','Jesus morre na cruz pela salvação da humanidade.','Jo 19,18-30']]},
+l:{n:'Gloriae',pt:'Mistérios gloriosos',d:'qua, sáb, dom',days:[3,6,0],m:[['Resurrectio','Jesus ressuscita dos mortos no terceiro dia.','Mt 28,1-10'],['Ascensio','Jesus sobe aos céus.','At 1,6-11'],['Descensus Spiritus Sancti','O Espírito Santo desce sobre os apóstolos no Pentecostes.','At 2,1-13'],['Assumptio Mariae','Maria é elevada ao céu em corpo e alma.','Ap 11,19–12,6'],['Coronatio Mariae','Maria é coroada Rainha do Céu e da Terra.','Ap 12,1']]}};
+const ORD=['Primeiro','Segundo','Terceiro','Quarto','Quinto'],KEYS=['g','d','l'];
+// Gravuras: [o que mostra, autor e data, parte que aparece no recorte do celular]
+const ART={g0:['A Anunciação','Dürer, c. 1503','50% 74%'],g1:['A Visitação','Dürer, c. 1504','50% 60%'],g2:['A Adoração dos Pastores','Dürer, c. 1503','50% 82%'],g3:['A Apresentação no Templo','Dürer, c. 1505','50% 82%'],g4:['Jesus entre os doutores','Dürer, c. 1503','50% 62%'],
+d0:['A Agonia no Horto','Dürer, c. 1497','50% 42%'],d1:['A Flagelação','Dürer, c. 1497','50% 44%'],d2:['A Coroação de Espinhos','Dürer, 1512','50% 46%'],d3:['Jesus carrega a cruz','Dürer, c. 1498','50% 62%'],d4:['A Crucifixão','Dürer, 1498','50% 8%'],
+l0:['A Ressurreição','Dürer, 1510','50% 14%'],l1:['A Ascensão','Dürer, c. 1510','50% 30%'],l2:['Pentecostes','Georg Pencz, c. 1534','50% 30%'],l3:['Assunção e Coroação da Virgem','Dürer, 1510','50% 6%'],l4:['Nossa Senhora coroada por dois anjos','Dürer, 1518','50% 14%'],ini:['Nossa Senhora com a coroa de estrelas','Dürer, 1508','50% 14%']};
+
+// Passos da oração. b = conta do terço, c = ponto da corrente (em contas) que fica no centro
+const ST=[],IT=[];
+const add=(k,b,c,o={})=>ST.push({k,b,c,...o}),put=(b,t,c)=>IT.push({b,t,c});
+put('cruz','x',0);add('sinal','cruz',0);add('credo','cruz',.35);
+put('p0','p',1.9);add('pater','p0',1.9);
+for(let n=1;n<4;n++){put('i'+n,'a',2.3+n);add('ave','i'+n,2.3+n,{n,of:3})}
+add('gloria','x0',5.95);add('iesu','x0',6.3);
+put('p1','p',7.1);put('med','m',8.7);
+let c=8.7;
+for(let d=0;d<5;d++){
+  const b='p'+(d+1),pc=d?c+1.7:7.1;
+  if(d)put(b,'p',pc);
+  add('mist',b,pc-.25,{d});add('pater',b,pc,{d});
+  const a0=d?pc+.4:9.2;
+  for(let n=1;n<11;n++){put('a'+d+'_'+n,'a',a0+n);add('ave','a'+d+'_'+n,a0+n,{d,n,of:10})}
+  c=a0+10;add('gloria','x'+(d+1),c+.65,{d});add('iesu','x'+(d+1),c+1,{d});
+}
+put('med','m',c+1.9);put('cruz','x',c+3.9);
+['salve','lit','oremus'].forEach((k,i)=>add(k,'med',c+1.9+i*.15));
+add('fim','cruz',c+3.9);add('end','cruz',c+4.1);
+const END=c+3.9,N=ST.length-1;
+const first={},last={};ST.forEach((s,i)=>{if(!(s.b in first))first[s.b]=i;if(s.k!=='fim'&&s.k!=='end')last[s.b]=i});
+
+const KEY='rosarium_v1',LANG={la:'Latim',both:'Com tradução',pt:'Português'};
+const todaySet=()=>KEYS.find(k=>SETS[k].days.includes(new Date().getDay()));
+let S={set:todaySet(),at:{g:0,d:0,l:0},lang:'la',fs:1,snd:false,t:0};
+const load=o=>{if(!o||typeof o!=='object')return;
+  if(LANG[o.lang])S.lang=o.lang;
+  if(o.fs>=.8&&o.fs<=1.6)S.fs=o.fs;
+  S.snd=o.snd===true;
+  if(SETS[o.set]&&o.at&&Date.now()-o.t<216e5){S.set=o.set;S.t=o.t;for(const k of KEYS){const n=o.at[k];if(Number.isInteger(n)&&n>=0&&n<=N)S.at[k]=n}}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const calm=matchMedia('(prefers-reduced-motion:reduce)'),phone=matchMedia('(max-width:760px)');
+
+// O terço na mão: a corrente corre por um arco e a conta atual fica no centro
+const sv=$('sv');let W=0,H=0,nodes=[],chain,pos=0,raf=0,bset='';
+const kind={x:'#crucifix',m:'#medal'};
+const href=(t,set)=>kind[t]||'#bead-'+set;
+const buildStrand=()=>{
+  sv.innerHTML='<path id="ch0" fill="none" stroke="#2a241d" stroke-width="6" stroke-opacity=".55"/><path id="ch1" fill="none" stroke="#d2cabc" stroke-width="4.500" stroke-dasharray="6 3"/>'+IT.map(i=>`<g><ellipse cx="4" cy="${i.t==='x'?118:24}" rx="${i.t==='x'?12:17}" ry="4" fill="#000" opacity=".28"/><use href="${href(i.t,S.set)}"/></g>`).join('');
+  nodes=[...sv.querySelectorAll('g')];chain=[sv.querySelector('#ch0'),sv.querySelector('#ch1')];bset=S.set};
+const coord=p=>{p=Math.max(0,Math.min(N,p));const i=Math.floor(p),f=p-i;return ST[i].c+(f?(ST[i+1].c-ST[i].c)*f:0)};
+const paint=()=>{
+  if(!W)return;
+  const m=W<520||H<150?.78:1,sp=54*m,R=W*2.1,o=coord(pos),yb=H*(H<150?.43:.4),lim=(W/2+50)/R;
+  nodes.forEach((g,i)=>{const it=IT[i],s=(it.c-o)*sp,th=s/R,x=R*Math.sin(th);
+    if(Math.abs(x)>W/2+60){g.style.display='none';return}
+    g.style.display='';
+    const big=1+.26*Math.exp(-((s/(sp*.62))**2)),k=(it.t==='p'?1.22:it.t==='m'?1.08:it.t==='x'?(H<150?.83:1.02):.94)*m*(it.t==='x'?1:big);
+    g.setAttribute('transform',`translate(${(W/2+x).toFixed(1)} ${(yb-R*(1-Math.cos(th))).toFixed(1)}) rotate(${it.t==='x'?0:(-th*57.3).toFixed(1)}) scale(${k.toFixed(3)})`)});
+  const a=Math.max(-lim,-o*sp/R),b=Math.min(lim,(END-o)*sp/R),P=t=>`${(W/2+R*Math.sin(t)).toFixed(1)} ${(yb-R*(1-Math.cos(t))).toFixed(1)}`;
+  const d=b>a?`M${P(a)}A${R} ${R} 0 0 0 ${P(b)}`:'';
+  chain.forEach(e=>e.setAttribute('d',d));chain[1].setAttribute('stroke-dashoffset',(((o*sp+R*a)%9)+9)%9)};
+const glide=to=>{cancelAnimationFrame(raf);
+  if(calm.matches){pos=to;paint();return}
+  if(Math.abs(to-pos)>2.5)pos=to-Math.sign(to-pos)*1.5;
+  const f=()=>{pos+=(to-pos)*.2;if(Math.abs(to-pos)<.004)pos=to;paint();if(pos!==to)raf=requestAnimationFrame(f)};f()};
+const strandRo=new ResizeObserver(()=>{W=sv.clientWidth;H=sv.clientHeight;paint()});
+
+// Som: estalo de madeira na conta, sino ao fim da dezena
+let ac;
+const sound=k=>{if(!S.snd)return;
+  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();
+    const t=ac.currentTime+.01,tone=(f,v,d,ty='sine')=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)};
+    if(k==='gloria')[[523,.14,2.4],[1046,.07,1.7],[1568,.04,1.1]].forEach(a=>tone(...a));
+    else{const f=k==='ave'?1250:760;tone(f,.16,.05,'triangle');tone(f*1.9,.06,.03)}
+  }catch{}};
+// Tela acesa durante a oração, onde o navegador deixa
+let lock;const awake=async()=>{try{if(!lock||lock.released)lock=await navigator.wakeLock.request('screen')}catch{}};
+
+// O terço inteiro
+const U=360/62.2,ring=u=>{const a=(90+u*U)*Math.PI/180;return[300+255*Math.cos(a),275+250*Math.sin(a)]};
+const POS={med:[300,525],p1:[300,586],x0:[300,612],i3:[300,634],i2:[300,662],i1:[300,690],p0:[300,725],cruz:[300,752]};
+{let u=1.8;for(let d=0;d<5;d++){for(let n=1;n<11;n++)POS['a'+d+'_'+n]=ring(u+n-1);u+=9;if(d<4){POS['x'+(d+1)]=ring(u+.85);POS['p'+(d+2)]=ring(u+1.7);u+=3.4}else POS.x5=ring(u+.9)}}
+const drawFull=i=>{
+  let h='<g fill="none"><path d="M300 525V752" stroke="#1d1711" stroke-width="5" stroke-opacity=".5"/><ellipse cx="300" cy="275" rx="255" ry="250" stroke="#1d1711" stroke-width="5" stroke-opacity=".5"/><path d="M300 525V752" stroke="#d2cabc" stroke-width="3" stroke-dasharray="4 2"/><ellipse cx="300" cy="275" rx="255" ry="250" stroke="#d2cabc" stroke-width="3" stroke-dasharray="4 2"/></g>';
+  const cur=ST[i].b;
+  for(const b in POS){const[x,y]=POS[b];if(b[0]==='x')continue;
+    const t=b==='med'?'m':b==='cruz'?'x':b[0]==='p'?'p':'a',s={m:1,x:.95,p:.72,a:.53}[t];
+    const r=t==='m'||t==='x'?0:b[0]==='a'?Math.atan2((y-275)/250,(x-300)/255)*57.3+90:b==='p1'||b==='p0'||b[0]==='i'?90:Math.atan2((y-275)/250,(x-300)/255)*57.3+90;
+    h+=`<g data-go="${first[b]}" class="${b==='cruz'||i>=first[b]?'':'todo'}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(0)}) scale(${s})"><circle r="25" fill="transparent"/>${t==='m'?'<ellipse rx="23" ry="29" class="un"/>':t==='x'?'':'<circle r="19" class="un"/>'}<use href="${href(t,S.set)}"/></g>`}
+  const[x,y]=POS[cur],r=cur==='cruz'?64:cur==='med'?37:cur[0]==='p'?21:cur[0]==='x'?9:17;
+  $('full').innerHTML=h+`<circle cx="${x}" cy="${cur==='cruz'?y+56:y}" r="${r}" fill="none" stroke="#f0d28c" stroke-width="3.500"/>`};
+
+const red=t=>t.replace(/^([VR])\.(?= )/,'<i>$1.</i>');
+const pair=(a,b,cap)=>{const k=cap?'cap':'';return S.lang==='la'?`<p lang="la" class="${k}">${a}</p>`:S.lang==='pt'?`<p class="${k}">${b}</p>`:`<p lang="la" class="${k}">${a}</p><p class="pt">${b}</p>`};
+const name=s=>{const pt=S.lang==='pt';return s.k==='mist'?(pt?ORD[s.d]+' mistério':SETS[S.set].m[s.d][0]):P[s.k][pt?1:0]};
+const litany=()=>LIT.map(([r,rp,t])=>`<ul class="lit">${t.split('\n').map(l=>{const[a,b]=l.split('|').map(red),A=a+(r?`, <i>${r}</i>`:''),B=b+(rp?`, <i>${rp}</i>`:'');
+  return S.lang==='pt'?`<li>${B}</li>`:`<li lang="la">${A}${S.lang==='both'?`<small lang="pt-BR">${B}</small>`:''}</li>`}).join('')}</ul>`).join('');
+const artKey=s=>s.d!=null?S.set+s.d:'ini';
+
+let lastList='';
+const draw=()=>{
+  const q=SETS[S.set],i=S.at[S.set],s=ST[i],m=s.d!=null&&q.m[s.d];
+  document.body.dataset.set=S.set;
+  document.documentElement.style.setProperty('--fs',S.fs);
+  $('sets').innerHTML=KEYS.map(k=>`<button id="set-${k}" data-set="${k}" aria-pressed="${k===S.set}"><span lang="la">${SETS[k].n}</span><small>${k===todaySet()?'hoje':SETS[k].d}</small></button>`).join('');
+  $('langs').innerHTML=Object.keys(LANG).map(k=>`<button id="lang-${k}" data-lang="${k}" aria-pressed="${k===S.lang}">${LANG[k]}</button>`).join('');
+  $('snd').setAttribute('aria-pressed',S.snd);
+  $('ctx').textContent=s.k==='mist'?q.pt:m?`${ORD[s.d]} mistério: ${m[0]}`:s.k==='end'?q.pt:i<8?'Orações iniciais':'Orações finais';
+  $('med').textContent=m&&s.k!=='mist'?m[1]:'';
+  $('ttl').textContent=name(s)+(s.n?`, ${s.n} de ${s.of}`:'');
+  $('ttl').lang=S.lang==='pt'?'pt-BR':'la';
+  const nx=KEYS[(KEYS.indexOf(S.set)+1)%3];
+  $('text').innerHTML=s.k==='mist'?`<p class="cap">${m[1]}</p><p class="pt">${ORD[s.d]} mistério. Leitura para meditar: ${m[2]}.</p>`
+   :s.k==='lit'?litany()
+   :s.k==='end'?`<p class="cap">Você rezou os cinco ${q.pt.toLowerCase()}.</p><button id="cont" data-cont="${nx}">Seguir com os ${SETS[nx].pt.toLowerCase()}</button>`
+   :P[s.k][2].map((p,j)=>pair(...p,!j)).join('');
+  const n=ST[i+1];
+  $('next').innerHTML=n?`Próxima conta<small>${n.k==='ave'&&s.k==='ave'?`${name(n)}, ${n.n} de ${n.of}`:name(n)}</small>`:'Rezar de novo';
+  if(n&&n.b===s.b)$('next').firstChild.data='Avançar';
+  $('back').disabled=!i;$('hint').hidden=i>0;
+  const k=artKey(s),src=`arte/${k}.jpg`,im=$('artI');
+  if(im.getAttribute('src')!==src){im.src=src;im.alt=`Gravura: ${ART[k][0]}`;im.style.objectPosition=ART[k][2];
+    const f=ST[Math.min(N,i+14)],pre=new Image();pre.src=`arte/${artKey(f)}.jpg`}
+  if(bset!==S.set){buildStrand();paint()}
+  drawFull(i);
+  const li=S.set+s.d;
+  if(li!==lastList){lastList=li;$('fiveT').textContent=`Mysteria ${q.n}`;
+    $('list').innerHTML=q.m.map((a,d)=>`<button id="mist-${d}" data-go="${8+d*14}" aria-current="${s.d===d}"><img src="arte/${S.set+d}.jpg" alt="" loading="lazy" style="object-position:${ART[S.set+d][2]}"><span><h3 lang="la">${a[0]}</h3><span>${a[1]}</span><span class="ref">${a[2]}</span></span></button>`).join('')}
+};
+const toTop=()=>scrollTo({top:0,behavior:calm.matches?'auto':'smooth'});
+const go=(i,set=S.set)=>{const was=S.at[S.set],same=set===S.set;
+  S.set=set;S.at[set]=Math.max(0,Math.min(N,i));S.t=Date.now();save();draw();glide(S.at[set]);awake();
+  if(!same||S.at[set]!==was){const k=ST[S.at[set]].k;sound(k);try{navigator.vibrate?.(k==='ave'?12:k==='gloria'?[30,60,30]:22)}catch{}}
+  // A oração anterior pode ter deixado o texto rolado
+  $('panel').scrollTop=0;
+  if(phone.matches?$('panel').getBoundingClientRect().top<60:scrollY>90)toTop()};
+const fwd=()=>{const i=S.at[S.set];go(i===N?0:i+1)},rew=()=>go(S.at[S.set]-1);
+const keep=f=>{const id=document.activeElement?.id;f();if(id&&document.activeElement?.id!==id)$(id)?.focus({preventScroll:true})};
+
+const start=d=>{
+  try{load(JSON.parse(localStorage.getItem(KEY)))}catch{}
+  load(d);pos=S.at[S.set];draw();strandRo.observe(sv);
+  const st=$('strand');let g=null;
+  st.onpointerdown=e=>{if(e.button||g)return;g={id:e.pointerId,x:e.clientX,i:S.at[S.set],m:0};cancelAnimationFrame(raf);pos=g.i;try{st.setPointerCapture(e.pointerId)}catch{}};
+  st.onpointermove=e=>{if(!g||e.pointerId!==g.id)return;const dx=g.x-e.clientX;g.m=Math.max(g.m,Math.abs(dx));
+    // No máximo uma conta por gesto: depois dela a corrente resiste
+    const w=phone.matches?64:84,f=Math.abs(dx)/w;g.f=Math.sign(dx)*(f<1?f:1);pos=Math.max(0,Math.min(N,g.i+g.f));paint()};
+  st.onpointerup=e=>{if(!g||e.pointerId!==g.id)return;const{m,f=0,i}=g;g=null;st.blur();
+    if(m<7)fwd();else if(f>.38&&i<N)go(i+1);else if(f<-.38&&i)go(i-1);else glide(i)};
+  st.onpointercancel=()=>{if(g){const i=g.i;g=null;glide(i)}};
+  st.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();fwd()}};
+  $('next').onclick=fwd;$('back').onclick=rew;
+  $('full').onclick=e=>{const b=e.target.closest('[data-go]');if(b){go(+b.dataset.go);toTop()}};
+  $('list').onclick=e=>{const b=e.target.closest('[data-go]');if(b){go(+b.dataset.go);toTop()}};
+  $('sets').onclick=e=>{const b=e.target.closest('[data-set]');if(b)keep(()=>go(S.at[b.dataset.set],b.dataset.set))};
+  $('langs').onclick=e=>{const b=e.target.closest('[data-lang]');if(b)keep(()=>{S.lang=b.dataset.lang;save();draw()})};
+  $('text').onclick=e=>{const b=e.target.closest('[data-cont]');if(b)go(8,b.dataset.cont)};
+  $('snd').onclick=()=>{S.snd=!S.snd;save();draw();sound('ave')};
+  const size=x=>{S.fs=Math.min(1.6,Math.max(.8,Math.round((S.fs+x)*10)/10));save();draw()};
+  $('small').onclick=()=>size(-.1);$('large').onclick=()=>size(.1);
+  const dlg=$('dlg');
+  $('art').onclick=()=>{const k=artKey(ST[S.at[S.set]]);$('dI').src=`arte/${k}.jpg`;$('dI').alt=ART[k][0];$('dT').textContent=`${ART[k][0]}. ${ART[k][1]}.`;dlg.showModal()};
+  $('dX').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+  let arm=0;const again=$('again');
+  again.onclick=()=>{if(arm){clearTimeout(arm);arm=0;again.textContent='Recomeçar';go(0)}
+    else{again.textContent='Toque de novo para recomeçar';arm=setTimeout(()=>{arm=0;again.textContent='Recomeçar'},3500)}};
+  addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||dlg.open)return;
+    if(e.key==='ArrowRight'){e.preventDefault();fwd()}
+    else if(e.key==='ArrowLeft'){e.preventDefault();rew()}
+    else if(e.key===' '&&!e.target.closest('button')){e.preventDefault();fwd()}});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&lock)awake()});
+  window.claude?.hot?.snapshot?.(()=>S);
+};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
