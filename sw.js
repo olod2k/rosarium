@@ -1,6 +1,6 @@
 // Uso sem internet. A página vem da rede quando há conexão (para receber atualizações) e do aparelho quando não há.
 // Os outros arquivos abrem do aparelho e se atualizam por trás.
-const CACHE='rosario-9';
+const CACHE='rosario-10';
 const BASE=['./','manifest.webmanifest','icones/icone-192.png','fontes/marcellus.woff2','fontes/literata.woff2','fontes/literata-italico.woff2','arte/ini.webp',
   ...['elo','cruz','cruz-sombra','medalha','medalha-sombra','pai','maria'].map(n=>`terco/${n}.webp`)];
 const RESTO=['g','d','l'].flatMap(s=>[`terco/${s}-a.webp`,...[0,1,2,3,4].map(i=>`arte/${s}${i}.webp`)]).concat(['d0b','d1b','d2b','d2c','d3b','d3c','d4b','d4c','g0b','g1b','g2b','g2c','g3b','g4b','inib','l0b','l1b','l2b','l3b','l4b'].map(n=>`arte/${n}.webp`));
