@@ -3,10 +3,10 @@
 Rosário interativo em latim, com tradução em português. Uma página só (`index.html`, sem build), as pinturas em `arte/` e as peças do terço em `terco/`.
 
 - Toque à direita para avançar e à esquerda para voltar (no terço ou no texto), deslize para os lados ou use as setas do teclado. Cada gesto passa uma só conta.
-- O terço pende em U em volta da pintura, com a conta atual embaixo, no centro. Glória, Ó meu Jesus, mistério e Pai-Nosso são rezados na mesma conta grande, e a corrente só anda quando a conta muda. Madrepérola (gozosos), madeira (dolorosos), granada (gloriosos); contas do Pai-Nosso em medalhinhas de ouro velho com a imagem de Maria.
-- O texto aparece sempre inteiro e diminui sozinho até caber. Para aumentar: pinça com dois dedos, Ctrl + roda do mouse ou o botão AA.
-- A pintura muda na 4ª e na 8ª Ave-Maria (`ART` em `index.html`).
-- Mistérios, idioma, tamanho da letra, e som ficam nos três pontinhos. O terço inteiro aparece pequeno no canto esquerdo; toque para ver grande, com o ponto em que você está.
+- O terço aparece inteiro e parado: a volta emoldura a pintura, e a luz passa de conta em conta. No celular o pendente desce ao lado do texto; em tela larga, entre a pintura e o texto (`geometry()` em `index.html`). Glória, Ó meu Jesus, mistério e Pai-Nosso são rezados na mesma conta grande. Madrepérola (gozosos), madeira (dolorosos), granada (gloriosos); contas do Pai-Nosso em medalhinhas de ouro velho com a imagem de Maria.
+- Ave-Marias e Pai-Nossos repetidos mostram só o começo, com "Ver completa". Os textos longos vão para dentro da volta. Zoom: pinça com dois dedos, Ctrl + roda do mouse ou o botão AA.
+- As pinturas de cada mistério se revezam ao longo da dezena (`ART`) e aparecem inteiras.
+- Mistérios, idioma, tamanho da letra, e som ficam nos três pontinhos.
 - Mistérios por dia, como no documento de origem: gozosos (segunda e quinta), dolorosos (terça e sexta), gloriosos (quarta, sábado e domingo).
 - O ponto da oração fica guardado no aparelho por seis horas (`localStorage`, chave `rosarium_v1`).
 
@@ -38,6 +38,6 @@ O Cristo do crucifixo e a plaquinha INRI são fotos de uma peça florentina de b
 - Metropolitan Museum of Art, 437216 (1987.290.3a–p): *The Fifteen Mysteries and the Virgin of the Rosary*, pintor de Bruxelas, c. 1515–20. Catorze mistérios e a imagem de abertura.
 - Art Institute of Chicago, 102088: *Assumption of the Virgin*, Marcellus Coffermans, século XVI. Usada no quarto glorioso, porque o painel do retábulo mostra a morte de Maria, e não a Assunção.
 
-- Segundas e terceiras pinturas da dezena (arquivos com `b` e `c`): Art Institute of Chicago 16327, 184371, 80537, 234781, 183006, 80084, 111622, 19336, 16313, 41217, 87479; Cleveland Museum of Art 2001.78, 1927.161, 1945.115, 1959.189; Metropolitan 435853. Onde não há outra pintura, a mesma aparece aproximada.
+- Segundas e terceiras pinturas da dezena (arquivos com `b` e `c`): Art Institute of Chicago 16327, 184371, 80537, 234781, 183006, 80084, 111622, 19336, 16313, 41217, 87479; Cleveland Museum of Art 2001.78, 1927.161, 1945.115, 1959.189; Metropolitan 435853. A Visitação e "Jesus entre os doutores" têm uma só pintura.
 
 Os painéis do retábulo foram recortados da foto do museu e ampliados cerca de duas vezes com o modelo Real-ESRGAN (`realesr-general-x4v3`), misturado à imagem original. As gravuras de Dürer usadas antes estão no histórico do git.

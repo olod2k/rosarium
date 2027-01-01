@@ -29,41 +29,44 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
-/* A cena tem tamanho fixo. Quando o texto cresce, ele sobe como uma folha e a cena sobe junto, sem encolher. */
+/* O terço aparece inteiro e não se mexe: a volta emoldura a pintura e o texto ocupa o espaço ao lado do pendente.
+   As medidas (--…) vêm de geometry(), em pixels. */
 #app{position:relative;height:100%;overflow:hidden;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-#scene{position:absolute;inset:0 0 auto;height:var(--sh,68%);overflow:hidden;transform:translateY(calc(var(--up,0px)*-1));background:radial-gradient(ellipse 62% 60% at 50% 44%,var(--hi),var(--c));isolation:isolate}
-#frame{position:absolute;inset:0;overflow:hidden;pointer-events:none;transform:translateY(calc(var(--up,0px)*.82));-webkit-mask-image:radial-gradient(ellipse 56% 60% at 50% 42%,#000 66%,#0006 84%,#0000);mask-image:radial-gradient(ellipse 56% 60% at 50% 42%,#000 66%,#0006 84%,#0000)}
-#frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#scene{position:absolute;inset:0 auto 0 0;width:var(--sw,100%);background:radial-gradient(ellipse 60% 46% at var(--cx,50%) var(--cy,32%),var(--hi),var(--c))}
+#sheet{--st:env(safe-area-inset-top,0px)}
+#pic{position:absolute;left:var(--il);top:var(--it);width:var(--iw);height:var(--ih);pointer-events:none}
+#pic img{position:absolute;border-radius:7px;box-shadow:0 0 0 1.5px #c79a55,0 0 0 4px #3a220e66,0 8px 22px #0007}
 #cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#panel{position:absolute;inset:auto 0 0;height:var(--ph,32%);display:flex;flex-direction:column;background:var(--c);padding:0 16px max(6px,env(safe-area-inset-bottom))}
-.live #scene{transition:transform var(--ease)}.live #panel{transition:height var(--ease)}.live #frame{transition:transform var(--ease)}
-#panel::before{content:"";position:absolute;inset:-34px 0 auto;height:35px;background:linear-gradient(#0000,var(--c));pointer-events:none}
-#read{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none}
-#read::-webkit-scrollbar{display:none}
-#panel.more #read{-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),#0000);mask-image:linear-gradient(#000 calc(100% - 26px),#0000)}
-#ctx{height:22px;font-size:15px;line-height:22px;font-style:italic;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9}
-#bar{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;margin:0 -8px}
-#bar button{opacity:.75}#bar button:disabled{opacity:.18;cursor:default}
+.live #pic{transition:opacity .45s}.in #pic{opacity:.13}
+#inner{position:absolute;left:var(--il);top:var(--it);width:var(--iw);height:var(--ih);overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;display:flex;flex-direction:column}
+#inner:empty{display:none}#inner>div{margin:auto 0;width:100%}#inner::-webkit-scrollbar,#read::-webkit-scrollbar{display:none}
+#panel{position:absolute;left:var(--tl,16px);top:var(--tt,60%);width:var(--tw,70%);bottom:0;display:flex;flex-direction:column}
+#read{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;margin-bottom:46px}
+.more{-webkit-mask-image:linear-gradient(#000 calc(100% - 26px),#0000);mask-image:linear-gradient(#000 calc(100% - 26px),#0000)}
+#ctx{font-size:13.5px;line-height:19px;font-style:italic;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9}
+#bar{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center}
+#bar button{opacity:.8}#bar button:disabled{opacity:.18;cursor:default}
 #bar svg{width:24px;height:24px;display:block;margin:auto}
-#ttl{font-size:30px;line-height:36px;min-height:44px;padding:4px 0;text-align:center;text-wrap:balance}
-#seg{display:flex;align-items:center;gap:4px;height:20px;max-width:300px;margin:auto}
-#seg i{flex:1;height:3px;border-radius:2px;background:currentColor;opacity:.28}#seg i.on{opacity:1}
-#seg span{font-size:15px;line-height:20px;margin-left:8px;white-space:nowrap}
-.pray{font-size:calc(18px*var(--fs));line-height:1.45;padding:6px 0 2px;max-width:34em;margin:auto}
-.pray p{white-space:pre-line;margin-bottom:.55em}
+#ttl{font-size:25px;line-height:28px;padding:3px 0;text-align:center;text-wrap:balance}
+#seg{display:flex;align-items:center;gap:3px;height:16px;max-width:230px;margin:auto}
+#seg i{flex:1;height:2.5px;border-radius:2px;background:currentColor;opacity:.28}#seg i.on{opacity:1}
+#seg span{font-size:13.5px;line-height:16px;margin-left:7px;white-space:nowrap}
+.pray{font-size:calc(var(--fb,16px)*var(--fs,1));line-height:1.42;padding:5px 0 2px}
+.pray p{white-space:pre-line;margin-bottom:.5em}
 .pray .pt{font-style:italic;font-size:.92em}
-.pray.mid{text-align:center;text-wrap:pretty}#probe{position:absolute;left:0;max-width:none;visibility:hidden;pointer-events:none}
-.pray h3{font-size:1.16em;margin:.5em 0 .15em}.pray h3 small{font:italic 400 .82em Literata,Georgia,serif;margin-left:.3em}
+.mid{text-align:center;text-wrap:pretty}#probe{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none}
+.pray h3{font-size:1.14em;margin:.3em 0 .15em}.pray h3 small{font:italic 400 .82em Literata,Georgia,serif;margin-left:.3em}
 .pray .lead{text-align:center;font-style:italic}
-.line{display:flex;justify-content:center;gap:0 4px;font-size:16px}.line+.line{margin-top:-4px}.line button{padding:0 9px;white-space:nowrap;opacity:.72}.line [aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
-#foot{flex:none;display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center;height:58px;margin:0 -8px}
-#map{height:56px;justify-self:start}#map svg{width:44px;height:56px;display:block;stroke:none;fill:currentColor}#map circle{opacity:.45}#map .on{opacity:1}#map .now{opacity:1;fill:var(--gold)}#map path{fill:none;stroke:currentColor;stroke-width:1.7}
-#zoom{grid-column:2;justify-self:center;padding:0 18px;opacity:.7;font-family:Marcellus,Georgia,serif}#zoom span{font-size:15px}#zoom span+span{font-size:23px;margin-left:1px}
-#menu{grid-column:3;justify-self:end;width:44px;opacity:.6}#menu svg{width:20px;height:20px;display:block;margin:auto;fill:currentColor;stroke:none}
-.lit{list-style:none;margin:0 0 1em;padding:0;text-align:center}.lit li{padding:4px 0}
+.line{display:flex;justify-content:center;gap:0;font-size:14.5px}.line+.line{margin-top:-8px}.line button{padding:0 7px;white-space:nowrap;opacity:.72}.line [aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+/* controles presos no canto */
+#foot{position:absolute;left:-8px;right:0;bottom:max(2px,env(safe-area-inset-bottom));display:flex;align-items:center;height:44px}
+#foot button{opacity:.68}#menu{width:40px}#menu svg{width:20px;height:20px;display:block;margin:auto;fill:currentColor;stroke:none}
+#zoom{padding:0 10px;font-family:Marcellus,Georgia,serif}#zoom span{font-size:13px}#zoom span+span{font-size:20px;margin-left:1px}
+#foot #more{margin:0 auto;display:flex;align-items:center;gap:6px;padding:0 10px;font-size:14px;font-style:italic;white-space:nowrap;opacity:.9}#more svg{width:16px;height:16px}#foot #more[hidden]{display:none}
+.lit{list-style:none;margin:0 0 1em;padding:0;text-align:center}.lit li{padding:3px 0}
 .lit small{display:block;font-size:.88em;font-style:italic;line-height:1.3}
-.solid{background:var(--press);color:var(--c);padding:8px 20px}
-.ends{text-align:center}.ends button{margin:4px}
+.solid{background:var(--press);color:var(--c);padding:8px 18px}
+.ends{text-align:center}.ends button{margin:3px}
 .pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0}
 .pick button{white-space:nowrap;border:1.5px solid var(--ink);padding:6px 4px;line-height:1.15;font-size:clamp(13px,3.7vw,16px)}
 .pick small{display:block;font-size:14px;font-style:italic}
@@ -82,19 +85,13 @@ dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-hei
 #list span span{display:block;line-height:1.3}#list .st{font-style:italic;font-size:15px}
 #list [aria-current=true] h3{text-decoration:underline;text-underline-offset:5px}
 #sheet .note{font-size:16px;margin-top:14px}
-#whole[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:max(12px,env(safe-area-inset-top)) 12px max(16px,env(safe-area-inset-bottom))}
-#whole div{position:relative;width:min(100%,calc((100vh - 110px)*.625),560px);aspect-ratio:600/960;flex:none}#full{width:100%;height:100%;display:block}
-#whole p{position:absolute;left:24%;right:25%;top:33%;transform:translateY(-50%);text-align:center;font-size:16px;line-height:1.4}#whole b{display:block;font:400 24px/1.15 Marcellus,Georgia,serif;margin:3px 0 5px}
-#wX{border:1.5px solid var(--ink);padding:0 22px}
 #view[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px}
 #view img{max-width:100%;max-height:calc(100% - 90px)}
 #view div{display:flex;gap:16px;align-items:center}
 @media(min-width:760px) and (min-aspect-ratio:1/1){
- #frame{transform:none}
- #scene{inset:0 auto 0 0;width:54%;height:100%;transform:none}
- #panel{inset:0 0 0 54%;height:auto;justify-content:center;padding:clamp(16px,5vh,56px) clamp(24px,4vw,64px) 16px}
- #panel::before{content:"";inset:0 auto 0 -89px;width:90px;height:auto;background:linear-gradient(90deg,#0000,var(--c))}
- #read{flex:0 1 auto}#ttl{font-size:clamp(34px,3.2vw,64px);line-height:1.15}.pray{font-size:calc(clamp(19px,1.75vw,34px)*var(--fs));max-width:30em}.line{font-size:clamp(16px,1.1vw,20px)}#ctx{font-size:clamp(15px,1vw,19px);height:auto}
+ #panel{--fb:clamp(16px,1.25vw,25px);padding-top:clamp(20px,15vh,170px)}
+ #ttl{font-size:clamp(28px,2.5vw,50px);line-height:1.15}#ctx{font-size:clamp(14px,.95vw,18px);line-height:1.6}#seg{max-width:300px;height:22px}
+ .line{font-size:clamp(15px,1vw,19px)}#foot{bottom:18px}#read{margin-bottom:70px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -102,7 +99,8 @@ dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-hei
 <body data-set="g">
 <h1>Rosarium</h1>
 <main id="app">
-<section id="scene" aria-hidden="true"><div id="frame"><img id="art" alt=""></div><canvas id="cv"></canvas></section>
+<section id="scene" aria-hidden="true"><div id="pic"><img id="art" alt=""></div><canvas id="cv"></canvas></section>
+<section id="inner" class="pray" aria-label="Texto"></section>
 <section id="panel" aria-label="Oração">
   <div id="top">
     <p id="ctx"></p>
@@ -110,7 +108,7 @@ dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-hei
     <div id="seg"></div>
   </div>
   <div id="read"><div id="text" class="pray"></div></div>
-  <div id="foot"><button id="map" aria-label="Ver o terço inteiro"></button><button id="zoom" aria-label="Tamanho do texto"><span>A</span><span>A</span></button><button id="menu" aria-label="Mistérios e configurações"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button></div>
+  <div id="foot"><button id="menu" aria-label="Mistérios e configurações"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button><button id="zoom" aria-label="Tamanho do texto"><span>A</span><span>A</span></button><button id="more"></button></div>
 </section>
 </main>
 <dialog id="sheet" aria-label="Mistérios e opções"><div>
@@ -125,7 +123,6 @@ dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-hei
   <p class="note" id="cred"></p>
   <p class="note">Nas contas do Pai-Nosso e na medalha, a Imaculada Conceição de Murillo. O Cristo do crucifixo e a plaquinha INRI são fotos de uma peça florentina de bronze dourado, c. 1550. Obras em domínio público do Metropolitan Museum of Art (Nova York), do Art Institute of Chicago e do Cleveland Museum of Art. Os painéis do retábulo foram ampliados digitalmente.</p>
 </div></dialog>
-<dialog id="whole" aria-label="Terço inteiro"><div><canvas id="full" width="1200" height="1920" aria-hidden="true"></canvas><p id="wT"></p></div><button id="wX">Fechar</button></dialog>
 <dialog id="view" aria-label="Pintura"><img id="vI" alt=""><div><p id="vT"></p><button id="dX">Fechar</button></div></dialog>
 <script>
 {
@@ -214,24 +211,24 @@ g:{n:'Gaudii',pt:'Mistérios gozosos',d:'seg e qui',days:[1,4],m:[['Annuntiatio'
 d:{n:'Doloris',pt:'Mistérios dolorosos',d:'ter e sex',days:[2,5],m:[['Agonia in Horto','Jesus ora no Getsêmani antes de sua Paixão.','Mt 26,36-46'],['Flagellatio','Jesus é açoitado por ordem de Pilatos.','Jo 19,1'],['Coronatio Spinis','Jesus é coroado com espinhos.','Mt 27,27-31'],['Baiulatio Crucis','Jesus carrega a cruz até o Calvário.','Lc 23,26-32'],['Crucifixio','Jesus morre na cruz pela salvação da humanidade.','Lc 23,33-46']]},
 l:{n:'Gloriae',pt:'Mistérios gloriosos',d:'qua, sáb, dom',days:[3,6,0],m:[['Resurrectio','Jesus ressuscita dos mortos no terceiro dia.','Mt 28,1-10'],['Ascensio','Jesus sobe aos céus.','At 1,6-11'],['Descensus Spiritus Sancti','O Espírito Santo desce sobre os apóstolos no Pentecostes.','At 2,1-13'],['Assumptio Mariae','Maria é elevada ao céu em corpo e alma.','Lc 1,48-49'],['Coronatio Mariae','Maria é coroada Rainha do Céu e da Terra.','Ap 12,1']]}};
 const ORD=['Primeiro','Segundo','Terceiro','Quarto','Quinto'],KEYS=['g','d','l'];
-// Pinturas de cada mistério, na ordem em que aparecem: [arquivo, o que mostra, autor e data, parte à vista, aproximação, centro da aproximação]
+// Pinturas de cada mistério, na ordem em que aparecem: [arquivo, o que mostra, autor e data, parte à vista na lista]
 const MET='Retábulo dos Quinze Mistérios, Bruxelas, c. 1515–20',T='50% 20%';
 const ART={
-g0:[['g0','A Anunciação',MET,T],['g0b','A Anunciação','Jean Hey, 1490–95','60% 60%'],['g0','A Anunciação (detalhe)',MET,T,1.6,'78% 34%']],
-g1:[['g1','A Visitação',MET,T],['g1','A Visitação (detalhe)',MET,T,1.65,'66% 42%'],['g1','A Visitação (detalhe)',MET,T,1.75,'24% 12%']],
+g0:[['g0','A Anunciação',MET,T],['g0b','A Anunciação','Jean Hey, 1490–95','60% 60%']],
+g1:[['g1','A Visitação',MET,T]],
 g2:[['g2','O Nascimento de Jesus',MET,T],['g2b','O Nascimento de Jesus','Fra Bartolommeo, 1504–7','50% 60%'],['g2c','A Adoração do Menino Jesus','Vincenzo Frediani, c. 1490','50% 40%']],
-g3:[['g3','A Apresentação no Templo',MET,T],['g3b','A Apresentação no Templo','Livro de Horas francês, c. 1460–70','50% 50%'],['g3','A Apresentação no Templo (detalhe)',MET,T,1.6,'54% 44%']],
-g4:[['g4','Jesus entre os doutores',MET,T],['g4','Jesus entre os doutores (detalhe)',MET,T,1.65,'50% 20%'],['g4','Jesus entre os doutores (detalhe)',MET,T,1.55,'12% 48%']],
-d0:[['d0','A Agonia no Horto',MET,T],['d0b','A Agonia no Horto','Timoteo Viti, c. 1490–1500','60% 30%'],['d0','A Agonia no Horto (detalhe)',MET,T,1.6,'44% 30%']],
-d1:[['d1','A Flagelação',MET,T],['d1b','A Flagelação','Áustria, c. 1400','52% 50%'],['d1','A Flagelação (detalhe)',MET,T,1.6,'56% 18%']],
-d2:[['d2','A Coroação de Espinhos',MET,T],['d2b','A Coroação de Espinhos','Áustria, c. 1400','50% 50%'],['d2','A Coroação de Espinhos (detalhe)',MET,T,1.6,'42% 32%']],
+g3:[['g3','A Apresentação no Templo',MET,T],['g3b','A Apresentação no Templo','Livro de Horas francês, c. 1460–70','50% 50%']],
+g4:[['g4','Jesus entre os doutores',MET,T]],
+d0:[['d0','A Agonia no Horto',MET,T],['d0b','A Agonia no Horto','Timoteo Viti, c. 1490–1500','60% 30%']],
+d1:[['d1','A Flagelação',MET,T],['d1b','A Flagelação','Áustria, c. 1400','52% 50%']],
+d2:[['d2','A Coroação de Espinhos',MET,T],['d2b','A Coroação de Espinhos','Áustria, c. 1400','50% 50%']],
 d3:[['d3','Jesus carrega a cruz',MET,T],['d3b','Jesus carrega a cruz','Sebastiano del Piombo, c. 1515–17','40% 40%'],['d3c','Maria no caminho do Calvário','Jean Hey, c. 1500','50% 20%']],
 d4:[['d4','A Crucifixão',MET,T],['d4b','A Crucifixão','Francisco de Zurbarán, 1627','50% 20%'],['d4c','A Crucifixão','Carlo Crivelli, c. 1487','50% 30%']],
-l0:[['l0','A Ressurreição',MET,T],['l0b','A Ressurreição','Cecco del Caravaggio, c. 1619–20','50% 10%'],['l0','A Ressurreição (detalhe)',MET,T,1.6,'50% 10%']],
-l1:[['l1','A Ascensão',MET,T],['l1b','A Ascensão','Cartuxa de Saint-Honoré, c. 1495','50% 0%'],['l1','A Ascensão (detalhe)',MET,T,1.55,'12% 36%']],
-l2:[['l2','Pentecostes',MET,T],['l2b','Pentecostes','Oficina de Bernard van Orley, c. 1520','50% 20%'],['l2','Pentecostes (detalhe)',MET,T,1.55,'50% 30%']],
-l3:[['l3','A Assunção de Maria','Marcellus Coffermans, século XVI','50% 0%'],['l3b','A Assunção de Maria','El Greco, 1577–79','50% 0%'],['l3','A Assunção de Maria (detalhe)','Marcellus Coffermans, século XVI','50% 0%',1.5,'50% 12%']],
-l4:[['l4','A Coroação de Maria',MET,T],['l4b','A Coroação de Maria','Annibale Carracci, c. 1595','50% 0%'],['l4','A Coroação de Maria (detalhe)',MET,T,1.6,'53% 50%']],
+l0:[['l0','A Ressurreição',MET,T],['l0b','A Ressurreição','Cecco del Caravaggio, c. 1619–20','50% 10%']],
+l1:[['l1','A Ascensão',MET,T],['l1b','A Ascensão','Cartuxa de Saint-Honoré, c. 1495','50% 0%']],
+l2:[['l2','Pentecostes',MET,T],['l2b','Pentecostes','Oficina de Bernard van Orley, c. 1520','50% 20%']],
+l3:[['l3','A Assunção de Maria','Marcellus Coffermans, século XVI','50% 0%'],['l3b','A Assunção de Maria','El Greco, 1577–79','50% 0%']],
+l4:[['l4','A Coroação de Maria',MET,T],['l4b','A Coroação de Maria','Annibale Carracci, c. 1595','50% 0%']],
 ini:[['ini','Nossa Senhora na coroa de rosas',MET,'50% 0%'],['inib','A Imaculada Conceição','Bartolomé Esteban Murillo, c. 1680','50% 10%']]};
 // Reflexões escritas para este site (não são textos oficiais da Igreja): uma para cada mistério
 const REFL={
@@ -268,39 +265,35 @@ l:[['Evangelho de Mateus','28,5-6','O anjo disse às mulheres: “Não tenhais m
 ['Evangelho de Lucas','1,46-49','Maria disse: “A minha alma engrandece o Senhor, e o meu espírito exulta em Deus, meu Salvador, porque ele olhou para a humildade de sua serva. De agora em diante, todas as gerações me chamarão bem-aventurada, porque o Poderoso fez em mim grandes coisas, e santo é o seu nome.”'],
 ['Apocalipse','12,1','Um grande sinal apareceu no céu: uma mulher vestida de sol, com a lua debaixo dos pés e, sobre a cabeça, uma coroa de doze estrelas.']]};
 
-// Passos da oração. b = conta do terço, c = lugar dela na corrente (em contas).
-// A corrente só anda quando a conta muda: Glória, Ó meu Jesus, mistério e Pai-Nosso são rezados na mesma conta grande.
-const ST=[],IT=[],AT={};
-const put=(b,t,c)=>{IT.push({b,t,c});AT[b]=c},add=(k,b,o={})=>ST.push({k,b,c:AT[b],...o});
-put('cruz','x',0);put('p0','p',2.1);put('i1','a',3.5);put('i2','a',4.5);put('i3','a',5.5);put('p1','p',6.9);put('med','m',8.9);
-let c=9.3;
-for(let d=0;d<5;d++){if(d){put('p'+(d+1),'p',c+1.4);c+=1.8}for(let n=1;n<11;n++)put('a'+d+'_'+n,'a',c+n);c+=10}
-add('sinal','cruz');add('credo','cruz');add('pater','p0');
-for(let n=1;n<4;n++)add('ave','i'+n,{n,of:3});
+// Passos da oração. b = conta do terço. Glória, Ó meu Jesus, mistério e Pai-Nosso são rezados na mesma conta grande.
+// one = aparece sempre por extenso; as Ave-Marias e Pai-Nossos seguintes mostram só o começo
+const ST=[],add=(k,b,o={})=>ST.push({k,b,...o});
+add('sinal','cruz');add('credo','cruz');add('pater','p0',{one:1});
+for(let n=1;n<4;n++)add('ave','i'+n,{n,of:3,one:n===1});
 add('gloria','p1');add('iesu','p1');
-put('fm','m',c+1.7);put('fx','x',c+4);
-for(let d=0;d<5;d++){const b='p'+(d+1),e=d<4?'p'+(d+2):'fm';
+for(let d=0;d<5;d++){const b='p'+(d+1),e=d<4?'p'+(d+2):'med';
   add('mist',b,{d});add('pater',b,{d});
   for(let n=1;n<11;n++)add('ave','a'+d+'_'+n,{d,n,of:10});
   add('gloria',e,{d});add('iesu',e,{d})}
-['salve','lit','oremus'].forEach(k=>add(k,'fm'));
-add('fim','fx');add('end','fx');
-const END=c+4,N=ST.length-1;
+['salve','lit','oremus'].forEach(k=>add(k,'med'));
+add('fim','cruz');add('end','cruz');
+const N=ST.length-1;
+// primeiro passo de cada conta, para saber o que já foi rezado
 const first={};ST.forEach((s,i)=>{if(!(s.b in first))first[s.b]=i});first.med=first.a0_1;
 
 const KEY='rosarium_v1',LANG={la:'Latim',both:'Com tradução',pt:'Português'};
 const todaySet=()=>KEYS.find(k=>SETS[k].days.includes(new Date().getDay()));
-let S={set:todaySet(),at:{g:0,d:0,l:0},lang:'la',fs:1,snd:false,t:0};
+let S={set:todaySet(),at:{g:0,d:0,l:0},lang:'la',fs:1,snd:false,open:false,t:0};
 const load=o=>{if(!o||typeof o!=='object')return;
   if(LANG[o.lang])S.lang=o.lang;
   if(o.fs>=.8&&o.fs<=2.2)S.fs=o.fs;
-  S.snd=o.snd===true;
+  S.snd=o.snd===true;S.open=o.open===true;
   if(SETS[o.set]&&o.at&&Date.now()-o.t<216e5){S.set=o.set;S.t=o.t;for(const k of KEYS){const n=o.at[k];if(Number.isInteger(n)&&n>=0&&n<=N)S.at[k]=n}}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 
 // Peças do terço: imagens renderizadas em 3D (terco/terco3d.py), cada conta em 9 ângulos de -90 a 90 graus
-const IMG={},pic=n=>{if(!IMG[n]){const i=IMG[n]=new Image();i.onload=()=>{i.ok=true;paint();if($('whole').open)drawFull()};i.src=`terco/${n}.webp`}return IMG[n]};
+const IMG={},pic=n=>{if(!IMG[n]){const i=IMG[n]=new Image();i.onload=()=>{i.ok=true;bake();paint()};i.src=`terco/${n}.webp`}return IMG[n]};
 const ready=n=>{const i=pic(n);return i.ok?i:null};
 let beads='';// conjunto de contas já carregado; o anterior fica até o novo chegar
 const beadSet=()=>{if(ready(S.set+'-a'))beads=S.set;return beads};
@@ -312,70 +305,70 @@ const shade=document.createElement('canvas');shade.width=shade.height=64;
 {const x=shade.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(20,6,2,.72)');g.addColorStop(.5,'rgba(20,6,2,.5)');g.addColorStop(1,'rgba(20,6,2,0)');x.fillStyle=g;x.fillRect(0,0,64,64)}
 const halo=document.createElement('canvas');halo.width=halo.height=96;
 {const x=halo.getContext('2d'),g=x.createRadialGradient(48,48,0,48,48,48);g.addColorStop(0,'rgba(255,226,140,1)');g.addColorStop(.74,'rgba(255,222,130,.9)');g.addColorStop(.86,'rgba(255,214,110,.32)');g.addColorStop(1,'rgba(255,210,100,0)');x.fillStyle=g;x.fillRect(0,0,96,96)}
+// clarão difuso, para a cruz e a medalha
+const aura=document.createElement('canvas');aura.width=aura.height=128;
+{const x=aura.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,228,150,.85)');g.addColorStop(.35,'rgba(255,220,130,.42)');g.addColorStop(1,'rgba(255,212,110,0)');x.fillStyle=g;x.fillRect(0,0,128,128)}
 // Desenha uma peça (ou só a sombra dela). R = raio de uma conta de Ave-Maria
-const CF=11.2,CW=.725,MW=420/510;
-const piece=(x,it,k,px,py,a,R,shadow,lift=0,cs=1)=>{
+const CF=9,CW=.725,MW=420/510;
+const piece=(x,it,k,px,py,a,R,shadow,lift=0)=>{
   if(it.t==='x'||it.t==='m'){const cr=it.t==='x',n=cr?'cruz':'medalha',im=ready(shadow?n+'-sombra':n);if(!im)return;
-    const h=R*(cr?CF*cs:5.4),w=h*(cr?CW:MW),oy=cr?-h*.02:-h*.206;
+    const h=R*(cr?CF:6.75),w=h*(cr?CW:MW),oy=cr?-h*.02:-h*.206;
     x.save();x.translate(px+(shadow?R*.34:0),py+(shadow?R*.46:0));x.rotate(a);
     if(shadow){const q=w/(im.naturalWidth-24)*12;x.globalAlpha*=.55;x.drawImage(im,-w/2-q,oy-q,w+2*q,h+2*q)}else x.drawImage(im,-w/2,oy,w,h);
     x.restore();return}
-  const r=R*(it.t==='p'?1.42:1)*(1+lift*(it.t==='p'?.12:.24));
+  const r=R*(it.t==='p'?1.42:1)*(1+lift*(it.t==='p'?.3:.55));
   if(shadow){const s=r*(2.7+lift*.2);x.drawImage(shade,px+r*(.38+lift*.1)-s/2,py+r*(.48+lift*.06)-s/2,s,s);return}
   // conta do Pai-Nosso: as argolas giram com a corrente e a imagem de Maria fica sempre em pé
   if(it.t==='p'){const g=ready('pai'),m=ready('maria');if(!g||!m)return;sprite(x,g,210,0,px,py,r*3,a);x.drawImage(m,px-r*1.1,py-r*1.1,r*2.2,r*2.2);return}
   const b=beadSet();if(b)sprite(x,IMG[b+'-a'],216,k%3,px,py,r*3,a)};
-const half=(t,R)=>t==='x'?R*.1:t==='m'?R*1.62:t==='p'?R*2:R*1.34;
+const half=(t,R)=>t==='x'?R*.1:t==='m'?0:t==='p'?R*2:R*1.34;
 const links=(x,R,at,from,to)=>{const im=ready('elo'),d=R*.66,n=Math.round((to-from)/d);if(!im||n<1)return;
   for(let i=0;i<n;i++){const q=at(from+(to-from)*(i+.5)/n);if(q)sprite(x,im,72,0,q[0],q[1],d*1.62,q[2])}};
 
-// O terço pende em U na cena, em volta da pintura; a conta atual fica embaixo, no centro
-const cv=$('cv'),cx=cv.getContext('2d');let W=0,H=0,D=1,pos=0,vel=0,raf=0,last=0,goal=0,held=false,spx=59;
-// quanto o U sobe (em raios) conforme a distância até o crucifixo, para ele caber inteiro
-const LIFT=[[0,9.3],[1,7],[2.1,3.9],[3.5,1.8],[4.5,.5],[5.5,0]];
-const lift=d=>{for(let i=1;i<LIFT.length;i++){const[a,u]=LIFT[i-1],[b,v]=LIFT[i];if(d<b)return u+(v-u)*(d-a)/(b-a)}return 0};
-const paint=()=>{
-  if(!W)return;
-  const m=Math.max(.72,Math.min(1.5,W/390,H/400)),R=21*m,sp=59*m,o=pos;spx=sp;
-  // perto do crucifixo o U sobe, para ele caber inteiro
-  const dx=Math.min(Math.abs(o),Math.abs(o-END)),med=Math.max(0,1-Math.abs(o-8.9)/1.4);
-  const yb=H-R*2.85-R*Math.max(lift(dx),med*1.9),A=Math.min(W/2-R*1.35,300*m,H*.95),B=Math.max(R*3,yb+R);
-  // comprimento de arco da meia elipse
-  const Q=60,L=[0];let px=0,py=B;
-  for(let i=1;i<=Q;i++){const t=i/Q*Math.PI/2,x=A*Math.sin(t),y=B*Math.cos(t);L.push(L[i-1]+Math.hypot(x-px,y-py));px=x;py=y}
-  const at=s=>{const g=Math.sign(s)||1,u=Math.abs(s);
-    if(u>=L[Q])return[W/2+g*A,-R-(u-L[Q]),-g*Math.PI/2];
-    let i=1;while(L[i]<u)i++;
-    const t=(i-1+(u-L[i-1])/(L[i]-L[i-1]))/Q*Math.PI/2;
-    return[W/2+g*A*Math.sin(t),yb-B+B*Math.cos(t),Math.atan2(-B*Math.sin(t)*g,A*Math.cos(t))]};
-  // a conta do centro é um pouco maior e afasta as vizinhas, para as argolas não se cruzarem
-  const S0=s=>at((s-o)*sp+R*.34*Math.tanh((s-o)*2.4)),lim=(L[Q]+R*9)/sp;
-  cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,H);
-  const vis=IT.map((it,k)=>({it,k,d:it.c-o})).filter(v=>Math.abs(v.d)<lim+3);
-  const place=v=>{const q=S0(v.it.c),l=Math.exp(-((v.d/.55)**2));return[v.it,v.k,q[0],q[1],v.it.t==='x'?0:v.it.t==='m'?q[2]*.4:q[2],R]};
-  const P=vis.map(v=>[place(v),v.it.t==='a'||v.it.t==='p'?Math.exp(-((v.d/.55)**2)):0,v.it.t==='x'?.6+.4*Math.exp(-((v.d/1.3)**2)):1]);
-  // luz suave atrás da conta em que se está
-  P.forEach(([p,l])=>{if(l<.05)return;const s=R*(p[0].t==='p'?4.75:3.7);cx.globalAlpha=l*.85;cx.drawImage(halo,p[2]-s/2,p[3]-s/2,s,s);cx.globalAlpha=1});
-  P.forEach(([p,l,z])=>piece(cx,...p,true,l,z));
-  // os elos saem exatamente das argolas de cada peça
-  const ring=(v,g)=>{const[it,,x,y,a]=place(v),l=Math.exp(-((v.d/.55)**2)),e=half(it.t,R)*(it.t==='a'?1+l*.24:it.t==='p'?1+l*.12:1);return it.t==='x'?[x,y]:[x+g*e*Math.cos(a),y+g*e*Math.sin(a)]};
-  for(let i=1;i<vis.length;i++){const a=vis[i-1],b=vis[i],s0=a.it.c*sp+half(a.it.t,R),s1=b.it.c*sp-half(b.it.t,R),p0=S0(s0/sp),p1=S0(s1/sp),r0=ring(a,1),r1=ring(b,-1);if(s1<=s0)continue;
-    links(cx,R,s=>{const q=S0(s/sp),k=(s-s0)/(s1-s0);return[q[0]+(r0[0]-p0[0])*(1-k)+(r1[0]-p1[0])*k,q[1]+(r0[1]-p0[1])*(1-k)+(r1[1]-p1[1])*k,Math.atan2(r1[1]-r0[1],r1[0]-r0[0])]},s0,s1)}
-  // a conta do centro por último, por cima das outras
-  P.sort((a,b)=>a[1]-b[1]).forEach(([p,l,z])=>piece(cx,...p,false,l,z))};
-// Mola: a corrente chega na conta com um leve balanço, e o crucifixo oscila
-const tick=t=>{raf=0;let dt=Math.min(.034,(t-last)/1000||.016);last=t;
-  for(let n=0;n<2;n++){const h=dt/2,was=pos;
-    if(!held){vel+=((goal-pos)*150-vel*24.5)*h;pos+=vel*h;if(pos<0||pos>END){pos=Math.max(0,Math.min(END,pos));vel=0}}
-  }
-  paint();
-  if(held||Math.abs(goal-pos)>.002||Math.abs(vel)>.01)run();else{pos=goal;vel=0;paint()}};
-const run=()=>{if(!raf){raf=requestAnimationFrame(tick)}};
-const glide=i=>{const to=goal=ST[i].c;
-  if(calm.matches){pos=to;vel=0;paint();return}
-  if(Math.abs(to-pos)>4)pos=to-Math.sign(to-pos)*1.6;
-  last=performance.now();run()};
-const sceneRo=new ResizeObserver(()=>{W=cv.clientWidth;H=cv.clientHeight;if(!W)return;D=Math.min(3,devicePixelRatio||1);cv.width=W*D;cv.height=H*D;paint()});
+// O terço inteiro. A volta é um retângulo de cantos redondos em torno da pintura.
+// Celular: a medalha fica embaixo, à direita, e o pendente desce ao lado do texto.
+// Tela larga: a medalha fica em cima, à direita, e o pendente desce entre a pintura e o texto.
+const app=$('app'),cv=$('cv'),cx=cv.getContext('2d'),base=document.createElement('canvas'),wide=matchMedia('(min-width:760px) and (min-aspect-ratio:1/1)');
+const TAIL=30.8;// comprimento do pendente, da argola da medalha ao pé da cruz, em raios de conta
+let G=null,D=1;
+const geometry=()=>{const W=app.clientWidth,H=app.clientHeight,big=wide.matches;if(!W)return;
+  const safe=parseFloat(getComputedStyle($('sheet')).getPropertyValue('--st'))||0;let R=10,g;
+  for(let n=0;n<14;n++){
+    const m=1.42*R+(big?16:5),r=4.8*R,x0=m,y0=m+safe;let x1,y1,xm,ym;const P=[];
+    const arc=(x,y,rx,ry,a,b)=>{for(let i=0;i<=14;i++){const q=(a+(b-a)*i/14)*Math.PI/180;P.push([x+rx*Math.cos(q),y+ry*Math.sin(q)])}},bez=(a,b,c,d)=>{for(let i=0;i<=16;i++){const u=i/16,v=1-u;P.push([0,1].map(k=>v*v*v*a[k]+3*v*v*u*b[k]+3*v*u*u*c[k]+u*u*u*d[k]))}};
+    if(big){y1=H-m;x1=x0+Math.min((y1-y0)*.86,W*.58-10*R);xm=x1+5.2*R;ym=y0+3.4*R;
+      bez([xm-1.7*R,ym],[x1+1.6*R,ym-.9*R],[x1,ym+.6*R],[x1,ym+5*R]);arc(x1-r,y1-r,r,r,0,90);arc(x0+r,y1-r,r,r,90,180);arc(x0+r,y0+r,r,r,180,270);bez([x1-r,y0],[xm-2*R,y0],[xm+1.5*R,y0-.3*R],[xm+1.7*R,ym])}
+    else{xm=W-8-3.4*R;x1=W-m;ym=H-8-TAIL*R;y1=ym-1.6*R;
+      bez([xm-1.7*R,ym],[xm-2.9*R,ym-1.2*R],[xm-4*R,y1],[xm-6.5*R,y1]);arc(x0+r,y1-r,r,r,90,180);arc(x0+r,y0+r,r,r,180,270);arc(x1-r,y0+r,r,r,270,360);bez([x1,y1-7*R],[x1,y1-3*R],[xm+2.1*R,ym-2.4*R],[xm+1.7*R,ym])}
+    const L=[[...P[0],0]];for(const p of P){const q=L.at(-1),d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(d>.01)L.push([...p,q[2]+d])}
+    const len=L.at(-1)[2];g={W,H,R,x0,x1,y0,y1,xm,ym,L,len,U:len/63.8};R+=(g.U*.465-R)*.7}
+  const{L,len,U,x0,x1,y0,y1,xm,ym}=g;R=g.R;
+  const at=g.at=s=>{let a=1,b=L.length-1;while(a<b){const c=a+b>>1;L[c][2]<s?a=c+1:b=c}const p=L[a-1],q=L[a],u=(s-p[2])/(q[2]-p[2]||1);return[p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u,Math.atan2(q[1]-p[1],q[0]-p[0])]};
+  // [conta, tipo, x, y, ângulo, posição na volta]
+  g.loop=[];let u=1.6;for(let d=0;d<5;d++){if(d){u+=1.95;g.loop.push(['p'+(d+1),'p',...at(u*U),u*U]);u+=1.95}for(let n=1;n<11;n++){if(n>1)u++;g.loop.push(['a'+d+'_'+n,'a',...at(u*U),u*U])}}
+  g.tail=[['p1','p',7.45],['i3','a',10.85],['i2','a',13.45],['i1','a',16.05],['p0','p',19.45],['cruz','x',21.8]].map(([b,t,y])=>[b,t,xm,ym+y*R,t==='x'?0:Math.PI/2]);
+  const e=2.35*R,st=app.style,px=(k,v)=>st.setProperty(k,Math.round(v)+'px');g.box=[x0+e,y0+e,x1-x0-2*e,y1-y0-2*e];
+  px('--sw',W);px('--il',g.box[0]);px('--it',g.box[1]);px('--iw',g.box[2]);px('--ih',g.box[3]);px('--cx',(x0+x1)/2);px('--cy',(y0+y1)/2);
+  if(big){const l=xm+6*R;px('--tl',l);px('--tw',Math.min(W-l-40,760));px('--tt',0)}else{px('--tl',14);px('--tw',xm-3.5*R-22);px('--tt',y1+1.42*R+9)}
+  G=g;D=Math.min(3,devicePixelRatio||1);for(const c of[cv,base]){c.width=W*D;c.height=H*D}bake()};
+const spot=b=>b==='med'?['med','m',G.xm,G.ym,0]:[...G.loop,...G.tail].find(q=>q[0]===b);
+// camada parada: todo o terço, com o que falta rezar mais apagado
+const bake=()=>{if(!G)return;const x=base.getContext('2d'),i=S.at[S.set],{R,xm,ym,at,len,loop,tail}=G;
+  x.setTransform(D,0,0,D,0,0);x.clearRect(0,0,G.W,G.H);x.imageSmoothingQuality='high';
+  const fade=b=>x.globalAlpha=b==='cruz'||i>=first[b]?1:.55,draw=sh=>{[...loop,...tail].forEach(([b,t,px,py,a],k)=>{fade(b);piece(x,{t},k,px,py,a,R,sh)});x.globalAlpha=1;piece(x,{t:'m'},0,xm,ym,0,R,sh)};
+  draw(true);
+  let s=R*.2;loop.forEach(q=>{links(x,R,at,s,q[5]-half(q[1],R));s=q[5]+half(q[1],R)});links(x,R,at,s,len-R*.2);
+  let y=ym+R*5.2;tail.forEach(([,t,,py])=>{links(x,R,v=>[xm,v,Math.PI/2],y,py-half(t,R));y=py+half(t,R)});
+  draw(false)};
+// por cima, a conta atual: acesa e maior. Ao avançar, a luz passa de uma conta para a outra
+const EM={};let raf=0,last=0;
+const paint=()=>{if(!G)return;cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(base,0,0);cx.setTransform(D,0,0,D,0,0);cx.imageSmoothingQuality='high';
+  for(const b in EM){const l=EM[b],q=spot(b),R=G.R;if(l<.01||!q)continue;const[,t,x,y,a]=q,k=[...G.loop,...G.tail].indexOf(q),c=t==='x'?y+R*3.4:t==='m'?y+R*2:y,soft=t==='x'||t==='m',s=R*({x:17,m:13,p:5.5,a:5.1}[t]);
+    cx.globalAlpha=l*.9;cx.drawImage(soft?aura:halo,x-s/2,c-s/2,s,s);cx.globalAlpha=1;
+    piece(cx,{t},k,x,y,a,R,true,l);piece(cx,{t},k,x,y,a,R,false,l)}};
+const light=()=>{const b=ST[S.at[S.set]].b;if(!(b in EM))EM[b]=0;
+  const tick=t=>{raf=0;const k=1-Math.exp(-Math.min(50,t-last)/90);last=t;let go=false;for(const q in EM){const to=q===b?1:0;EM[q]+=(to-EM[q])*k;if(Math.abs(to-EM[q])>.01)go=true;else if(to)EM[q]=1;else delete EM[q]}paint();if(go)raf=requestAnimationFrame(tick)};
+  cancelAnimationFrame(raf);if(calm.matches){for(const q in EM)delete EM[q];EM[b]=1;paint();return}last=performance.now();raf=requestAnimationFrame(tick)};
 
 // Som: estalo de madeira na conta, sino ao fim da dezena
 let ac;
@@ -388,26 +381,6 @@ const sound=k=>{if(!S.snd)return;
 // Tela acesa durante a oração, onde o navegador deixa
 let lock;const awake=async()=>{try{if(!lock||lock.released)lock=await navigator.wakeLock.request('screen')}catch{}};
 
-// O terço inteiro, na janela que abre pelo canto
-const TAU=2*Math.PI;
-// Contorno da volta, da argola esquerda da medalha até a direita, suavizado (Catmull-Rom) e medido por comprimento
-const RING=(()=>{const P=[[283,567],[248,522],[172,424],[112,334],[90,240],[112,148],[168,74],[236,34],[300,23],[361,34],[427,74],[480,150],[506,246],[492,342],[434,430],[354,524],[317,567]],L=[[...P[0],0]];
-  for(let i=0;i<P.length-1;i++){const a=P[i-1]||P[i],b=P[i],c=P[i+1],d=P[i+2]||c;for(let k=1;k<=24;k++){const u=k/24,f=n=>.5*(2*b[n]+(c[n]-a[n])*u+(2*a[n]-5*b[n]+4*c[n]-d[n])*u*u+(3*b[n]-a[n]-3*c[n]+d[n])*u*u*u),x=f(0),y=f(1),q=L.at(-1);L.push([x,y,q[2]+Math.hypot(x-q[0],y-q[1])])}}
-  const at=s=>{let i=1;while(i<L.length-1&&L[i][2]<s)i++;const p=L[i-1],q=L[i],u=(s-p[2])/(q[2]-p[2]||1);return[p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u,Math.atan2(q[1]-p[1],q[0]-p[0])]};at.len=L.at(-1)[2];return at})();
-// [conta, tipo, x, y, ângulo, posição na volta]; U = distância entre duas Ave-Marias
-const LAY=(()=>{const U=RING.len/63.8,loop=[];let u=1.6;
-  for(let d=0;d<5;d++){if(d){u+=1.95;loop.push(['p'+(d+1),'p',...RING(u*U),u*U]);u+=1.95}for(let n=1;n<11;n++){if(n>1)u++;loop.push(['a'+d+'_'+n,'a',...RING(u*U),u*U])}}
-  const tail=[['p1','p',646],['i3','a',692],['i2','a',692+U],['i1','a',692+2*U],['p0','p',738+2*U],['cruz','x',771+2*U]].map(([b,t,y])=>[b,t,300,y,t==='x'?0:Math.PI/2]);return{U,loop,tail}})();
-const drawFull=()=>{const x=$('full').getContext('2d'),i=S.at[S.set],{U,loop,tail}=LAY,R=U*.475,RM=R*1.15;
-  x.setTransform(2,0,0,2,0,0);x.clearRect(0,0,600,960);
-  const fade=b=>x.globalAlpha=b==='cruz'||i>=first[b]?1:.45,draw=sh=>{[...loop,...tail].forEach(([b,t,px,py,a],k)=>{fade(b);piece(x,{t},k,px,py,a,t==='x'?R*1.1:R,sh)});x.globalAlpha=1;piece(x,{t:'m'},0,300,567,0,RM,sh)};
-  draw(true);
-  let s=R*.3;loop.forEach(q=>{links(x,R,RING,s,q[5]-half(q[1],R));s=q[5]+half(q[1],R)});links(x,R,RING,s,RING.len-R*.3);
-  let y=567+RM*4.1;tail.forEach(([,t,,py])=>{links(x,R,v=>[300,v,Math.PI/2],y,py-half(t,R));y=py+half(t,R)});
-  draw(false);
-  // conta atual: aro claro
-  const cur={fm:'med',fx:'cruz'}[ST[i].b]||ST[i].b,o=[...loop,...tail].find(q=>q[0]===cur)||['med','m',300,567+RM*1.6];
-  x.strokeStyle=getComputedStyle(document.body).color;x.lineWidth=3;x.beginPath();x.arc(o[2],o[1]==='x'?o[3]+R*6:o[3],{x:R*7,m:RM*3.3,p:R*2.1,a:R*1.75}[o[1]],0,TAU);x.stroke()};
 const red=t=>t.replace(/^([VR])\.(?= )/,'<i>$1.</i>');
 const pair=(a,b)=>S.lang==='la'?`<p lang="la">${a}</p>`:S.lang==='pt'?`<p>${b}</p>`:`<p lang="la">${a}</p><p class="pt">${b}</p>`;
 const name=s=>{const pt=S.lang==='pt';return s.k==='mist'?(pt?ORD[s.d]+' mistério':SETS[S.set].m[s.d][0]):P[s.k][pt?1:0]};
@@ -420,66 +393,58 @@ const UI={
   line:()=>`<div class="line" role="group" aria-label="Mistérios">${KEYS.map(k=>`<button data-pick="set:${k}" aria-pressed="${k===S.set}">${cap1(SETS[k].pt.split(' ')[1])}</button>`).join('')}</div><div class="line" role="group" aria-label="Idioma">${Object.keys(LANG).map(k=>`<button data-pick="lang:${k}" aria-pressed="${k===S.lang}">${LANG[k]}</button>`).join('')}</div>`,
   langs:()=>`<div class="pick" role="group" aria-label="Idioma">${Object.keys(LANG).map(k=>`<button data-pick="lang:${k}" aria-pressed="${k===S.lang}">${LANG[k]}</button>`).join('')}</div>`};
 
-// O texto aparece sempre inteiro: diminui sozinho até caber, e a pessoa pode aumentar (S.fs)
-const app=$('app'),panel=$('panel'),wide=matchMedia('(min-width:760px) and (min-aspect-ratio:1/1)');
-const SIZES=[1,.96,.92,.88,.84,.8];
-const measure=(html,mid,z)=>{const e=document.createElement('div');e.id='probe';e.className='pray'+(mid?' mid':'');e.style.setProperty('--fs',z);e.style.width=$('text').clientWidth+'px';e.innerHTML=html;panel.append(e);const n=e.offsetHeight;e.remove();return n};
-// maior letra com que o texto cabe na altura dada
-const fit=(html,mid,max,from=1)=>{let z=from,n=0;for(const q of SIZES){if(q>from+.001)continue;z=q;n=measure(html,mid,q);if(n<=max)return[z,n]}z=Math.min(from,.92);return[z,measure(html,mid,z)]};// não coube: letra confortável, e o texto rola
-let aveK='',ave=[1,0];
-const layout=()=>{const st=app.style,B=app.clientHeight,rd=$('read'),top=$('top').offsetHeight,pad=parseFloat(getComputedStyle(panel).paddingBottom)+58,txt=$('text'),mid=txt.classList.contains('mid'),html=txt.innerHTML,big=S.fs>1.001;
-  if(wide.matches){for(const k of['--sh','--ph','--up'])st.removeProperty(k);
-    const room=B-top-pad-parseFloat(getComputedStyle(panel).paddingTop)-8,z=big?S.fs:fit(html,mid,room)[0]*Math.min(1,S.fs);txt.style.setProperty('--fs',z);panel.classList.toggle('more',rd.scrollHeight>rd.clientHeight+4);return}
-  // a altura da Ave-Maria define a cena, que assim não muda de tamanho durante a dezena
-  const k=[S.lang,S.fs,app.clientWidth,B,document.fonts?.status].join();
-  if(k!==aveK){const a=P.ave[2].map(p=>pair(...p)).join('');ave=fit(a,true,B*(S.lang==='both'?.62:.53)-90-pad);ave=[ave[0],ave[0]*S.fs];ave.push(measure(a,true,ave[1]));aveK=k}
-  const base=Math.round(Math.min(88+ave[2]+pad,B*.66)),cap=Math.round(B*.74);
-  let z=ave[1],n=measure(html,mid,z);if(!big&&top+n+pad>cap){const q=fit(html,mid,cap-top-pad,ave[0]);z=q[0]*Math.min(1,S.fs);n=measure(html,mid,z)}
-  txt.style.setProperty('--fs',z);
-  const want=Math.ceil(top+n+pad),ph=Math.min(Math.max(want,base),Math.max(cap,base));
-  st.setProperty('--sh',B-base+'px');st.setProperty('--ph',ph+'px');st.setProperty('--up',ph-base+'px');panel.classList.toggle('more',want>ph+2)};
-// Pintura do momento: muda na 4ª e na 8ª Ave-Maria
-const frame=s=>{const k=artKey(s),a=ART[k];return a[k==='ini'?+(s.of===3||s.k==='salve'||s.k==='lit'||s.k==='oremus'):!s.n?(s.k==='gloria'||s.k==='iesu'?2:0):s.n<4?0:s.n<8?1:2]};
+// O texto fica ao lado do pendente. O que não cabe ali vai para dentro da volta, sobre a pintura apagada.
+// Diminui até 84% para caber; se a pessoa aumentou a letra (S.fs), não diminui: rola.
+const SIZES=[1,.96,.92,.88,.84];
+const measure=(html,mid,z,w)=>{const e=document.createElement('div');e.id='probe';e.className='pray'+(mid?' mid':'');e.style.setProperty('--fs',z);e.style.width=w+'px';e.innerHTML=html;$('panel').append(e);const n=e.offsetHeight;e.remove();return n};
+const fit=(html,mid,w,max)=>{for(const q of S.fs>1.001?[1]:SIZES){const z=q*S.fs;if(measure(html,mid,z,w)<=max)return z}return 0};
+let parts={text:'',extra:'',inside:'',mid:true};
+const layout=()=>{if(!G)return;const{text,extra,inside,mid}=parts,T=$('text'),I=$('inner'),rd=$('read'),w=rd.clientWidth,max=rd.clientHeight,put=(e,html,z)=>{e.innerHTML=html;e.style.setProperty('--fs',z||S.fs)};
+  const all=inside&&wide.matches?inside+text:text+extra,zi=(html,m)=>fit(html,m,G.box[2],G.box[3]);
+  let z=fit(all,mid,w,max),inn='';
+  if(inside&&!wide.matches)inn=inside;else if(!z&&!wide.matches){inn=text;z=extra?fit(extra,mid,w,max):1}
+  put(T,inn&&!inside?extra:all,z);T.classList.toggle('mid',mid);
+  if(inn){const m=inside?false:mid;put(I,`<div class="${m?'mid':''}">${inn}</div>`,zi(inn,m))}else I.innerHTML='';
+  app.classList.toggle('in',!!inn);rd.classList.toggle('more',rd.scrollHeight>rd.clientHeight+3);I.classList.toggle('more',I.scrollHeight>I.clientHeight+3)};
+// Pintura do momento: as de cada mistério se revezam ao longo da dezena
+const frame=s=>{const k=artKey(s),a=ART[k],n=a.length;return a[k==='ini'?+(s.of===3||s.k==='salve'||s.k==='lit'||s.k==='oremus'):!s.n?(s.k==='gloria'||s.k==='iesu'?n-1:0):Math.min(n-1,Math.floor((s.n-1)*n/10))]};
+// A pintura entra inteira no espaço da volta, sem cortar
+const seat=im=>{if(!G||!im.naturalWidth)return;const[, ,w,h]=G.box,k=Math.min(w/im.naturalWidth,h/im.naturalHeight),a=im.naturalWidth*k,b=im.naturalHeight*k;Object.assign(im.style,{width:a+'px',height:b+'px',left:(w-a)/2+'px',top:(h-b)/2+'px'})};
 let shown='';
-const show=s=>{const a=frame(s),k=a.join(),im=$('art');if(k===shown)return;const first=!shown;shown=k;
-  const n=new Image();n.onload=()=>{if(shown!==k)return;const o=im.cloneNode();o.removeAttribute('id');
-    im.src=n.src;im.style.objectPosition=a[3];im.style.transformOrigin=a[5]||'50% 50%';im.style.transform=a[4]?`scale(${a[4]})`:'none';
-    // a pintura anterior se desfaz por cima da nova
-    if(!first&&!calm.matches){im.after(o);o.animate([{opacity:1},{opacity:0}],{duration:700,easing:'ease-in-out'}).onfinish=()=>o.remove()}};
-  n.src=`arte/${a[0]}.webp`};
+const show=s=>{const a=frame(s),k=a[0],im=$('art');if(k===shown)return;const was=shown;shown=k;
+  const n=new Image();n.onload=()=>{if(shown!==k)return;const o=im.cloneNode();o.removeAttribute('id');o.className='old';document.querySelectorAll('#pic .old').forEach(e=>e.remove());
+    im.onload=()=>seat(im);im.src=n.src;im.alt=a[1];seat(im);
+    if(was&&!calm.matches){im.after(o);im.animate([{opacity:0},{opacity:1}],{duration:600,easing:'ease-in-out'});o.animate([{opacity:1},{opacity:0}],{duration:600,easing:'ease-in-out'}).onfinish=()=>o.remove()}};
+  n.src=`arte/${k}.webp`};
 let lastK='',lastI=0;
 const draw=()=>{
   const q=SETS[S.set],i=S.at[S.set],s=ST[i],m=s.d!=null&&q.m[s.d],adj=q.pt.split(' ')[1].slice(0,-1);
   document.body.dataset.set=S.set;
   document.querySelector('[name=theme-color]').content=getComputedStyle(document.body).backgroundColor;
   $('ctx').textContent=s.k==='mist'?`${ORD[s.d]} mistério ${adj}`:m?`${s.d+1}º mistério ${adj}: ${m[0]}`:s.k==='end'?q.pt:s.of===3?`Pelo aumento da ${['fé','esperança','caridade'][s.n-1]}`:i<8?'Orações iniciais':'Orações finais';
-  $('ttl').textContent=name(s);$('ttl').lang=S.lang==='pt'?'pt-BR':'la';
+  const rep=(s.k==='ave'||s.k==='pater')&&!s.one,cut=rep&&!S.open;// oração repetida: só o começo
+  $('ttl').textContent=name(s)+(cut?'…':'');$('ttl').lang=S.lang==='pt'?'pt-BR':'la';
   // tracinhos: as Ave-Marias da dezena, ou as orações rezadas na mesma conta
-  const grp=ST.map((x,j)=>j).filter(j=>ST[j].b===s.b&&ST[j].k!=='end'),k=s.n||grp.indexOf(i)+1,of=s.of||grp.length;
+  let a0=i;while(a0&&ST[a0-1].b===s.b)a0--;let a1=a0;while(ST[a1]?.b===s.b&&ST[a1].k!=='end')a1++;const grp=Array.from({length:a1-a0},(_,j)=>a0+j),k=s.n||grp.indexOf(i)+1,of=s.of||grp.length;
   $('seg').innerHTML=of>1&&s.k!=='end'?Array.from({length:of},(_,j)=>`<i class="${j<k?'on':''}"></i>`).join('')+(s.n?`<span>${s.n} de ${s.of}</span>`:''):'';
   const nx=KEYS[(KEYS.indexOf(S.set)+1)%3],ps=P[s.k]?.[2]||[],r=m&&REFL[S.set][s.d],g=m&&GOSP[S.set][s.d];
-  $('text').innerHTML=s.k==='mist'?`<p class="lead">${m[1]}</p><h3>${g[0]}<small>${g[1]}</small></h3><p>${g[2]}</p><h3>Reflexão</h3><p>${r}</p>`
-   :s.k==='lit'?litany()
-   :s.k==='end'?`<div class="ends"><p>Você rezou os cinco ${q.pt.toLowerCase()}.</p><button class="solid" data-cont="${nx}">Seguir com os ${SETS[nx].pt.toLowerCase()}</button><button data-go="0"><u>Rezar de novo</u></button></div>`
-   :ps.map(p=>pair(...p)).join('')+(i?'':UI.line());
-  $('text').classList.toggle('mid',s.k!=='mist');
-  $('back').disabled=!i;$('next').disabled=i===N;drawMap(s,i);
+  parts={extra:'',inside:'',mid:s.k!=='mist'};
+  if(s.k==='mist'){parts.inside=`<p class="lead">${m[1]}</p><h3>${g[0]}<small>${g[1]}</small></h3><p>${g[2]}</p>`;parts.text=`<h3>Reflexão</h3><p>${r}</p>`}
+  else parts.text=s.k==='lit'?litany()
+   :s.k==='end'?`<div class="ends"><p>Você rezou os cinco ${q.pt.toLowerCase()}.</p><button class="solid" data-cont="${nx}">Seguir com os ${SETS[nx].pt.split(' ')[1]}</button><button data-go="0"><u>Rezar de novo</u></button></div>`
+   :cut?(m?`<p class="lead">${m[1]}</p>`:''):ps.map(p=>pair(...p)).join('');
+  if(!i)parts.extra=UI.line();
+  $('more').hidden=!rep;$('more').setAttribute('aria-expanded',S.open);$('more').innerHTML=`${S.open?'Reduzir':'Ver completa'}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${S.open?'M5 15l7-7 7 7':'M5 9l7 7 7-7'}"/></svg>`;
+  $('back').disabled=!i;$('next').disabled=i===N;
   // o texto entra do lado para onde se foi; entre Ave-Marias iguais ele fica parado
-  const key=S.set+s.k+(s.k==='mist'?s.d:'')+S.lang;
-  if(key!==lastK&&lastK&&!calm.matches){const dx=i===lastI?0:i>lastI?26:-26;for(const e of[$('ttl'),$('text')])e.animate([{opacity:0,transform:`translateX(${dx}px)`},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'})}
+  const key=S.set+s.k+cut+(s.k==='mist'?s.d:'')+S.lang;
+  if(key!==lastK&&lastK&&!calm.matches){const dx=i===lastI?0:i>lastI?26:-26;for(const e of[$('ttl'),$('text'),$('inner')])e.animate([{opacity:0,transform:`translateX(${dx}px)`},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'})}
   lastK=key;lastI=i;
   show(s);for(const k of[1,4])if(ST[i+k])new Image().src=`arte/${frame(ST[i+k])[0]}.webp`;
-  layout();paint();
+  layout();bake();light();
   if($('sheet').open)drawSheet();
 };
-// Onde se está, em texto: no canto da tela e na folha de opções
 const place=s=>name(s)+(s.n?`, ${s.n} de ${s.of}`:'');
-// Miniatura do terço: o que já foi rezado fica nítido e a conta atual, dourada
-const MINI=[...LAY.loop,...LAY.tail.filter(q=>q[1]!=='x'),['med','m',300,592]].map(([b,t,x,y])=>[b,22+(x-300)*.068,y*.0575+.4,t==='a'?.66:t==='p'?1.25:1.6]);
-const drawMap=(s,i)=>{const cur={fm:'med',fx:'cruz'}[s.b]||s.b;
-  $('map').innerHTML=`<svg viewBox="0 0 44 56" aria-hidden="true">${MINI.map(([b,x,y,r])=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${b===cur?2.2:r}" class="${b===cur?'now':i>=first[b]?'on':''}"/>`).join('')}<path d="M22 47.800V55.500M19.300 50.300H24.700"/></svg>`;
-  if($('whole').open)drawWhole()};
-const drawWhole=()=>{const q=SETS[S.set],i=S.at[S.set],s=ST[i];$('wT').innerHTML=(s.d!=null?`${s.d+1}º mistério ${q.pt.split(' ')[1].slice(0,-1)}<b>${q.m[s.d][0]}</b>`:`<b>${i<8?'Orações iniciais':'Orações finais'}</b>`)+place(s);drawFull()};
 const drawSheet=()=>{const q=SETS[S.set],s=ST[S.at[S.set]];
   document.querySelectorAll('[data-ui]').forEach(e=>e.innerHTML=UI[e.dataset.ui]());
   const i=S.at[S.set],now=s.d!=null?`${s.d+1}º mistério ${q.pt.split(' ')[1].slice(0,-1)}: ${q.m[s.d][0]}`:i<8?'Orações iniciais':'Orações finais';
@@ -490,58 +455,51 @@ const drawSheet=()=>{const q=SETS[S.set],s=ST[S.at[S.set]];
   $('list').innerHTML=q.m.map((a,d)=>`<button data-go="${8+d*14}" aria-current="${s.d===d}"><span class="th"><img src="arte/${S.set+d}.webp" alt="" style="object-position:${T}"></span><span><h3 lang="la">${a[0]}</h3><span>${a[1]}</span><span class="st">${s.d===d?`agora: ${place(s)}`:i>=22+d*14?'rezado':''}</span></span></button>`).join('');
   };
 const go=(i,set=S.set)=>{const was=S.at[S.set],same=set===S.set;
-  S.set=set;S.at[set]=Math.max(0,Math.min(N,i));S.t=Date.now();save();$('read').scrollTop=0;if(!same){lastI=S.at[set]}draw();glide(S.at[set]);awake();
+  S.set=set;S.at[set]=Math.max(0,Math.min(N,i));S.t=Date.now();save();$('read').scrollTop=0;if(!same){lastI=S.at[set]}$('inner').scrollTop=0;draw();awake();
   if(!same||S.at[set]!==was)sound(ST[S.at[set]].k);};
 const nod=b=>{if(!calm.matches)b.animate([{opacity:1},{}],{duration:420,easing:'ease-out'})};
 const fwd=()=>{const i=S.at[S.set];if(i<N){go(i+1);nod($('next'))}},rew=()=>{const i=S.at[S.set];if(i){go(i-1);nod($('back'))}};
 
 const start=d=>{
   try{load(JSON.parse(localStorage.getItem(KEY)))}catch{}
-  load(d);pos=goal=ST[S.at[S.set]].c;['elo','cruz','cruz-sombra','medalha','medalha-sombra','pai','maria'].forEach(pic);draw();sceneRo.observe(cv);
-  const relayout=()=>layout();new ResizeObserver(relayout).observe(app);document.fonts?.ready.then(relayout);wide.addEventListener('change',relayout);
+  load(d);geometry();['elo','cruz','cruz-sombra','medalha','medalha-sombra','pai','maria'].forEach(pic);draw();
+  const relayout=()=>{geometry();document.querySelectorAll('#pic img').forEach(seat);layout();paint()};new ResizeObserver(relayout).observe(app);document.fonts?.ready.then(relayout);wide.addEventListener('change',relayout);
   requestAnimationFrame(()=>requestAnimationFrame(()=>app.classList.add('live')));
   const sheet=$('sheet'),view=$('view');let g=null,tap=-1e9;
-  // Toque: direita avança, esquerda volta. Arrastar: o terço acompanha o dedo e passa no máximo uma conta.
-  app.onpointerdown=e=>{if(e.button||g||pin||e.target.closest('button'))return;g={id:e.pointerId,x:e.clientX,y:e.clientY,i:S.at[S.set],m:0,dx:0}};
-  app.onpointermove=e=>{if(!g||e.pointerId!==g.id)return;const dx=g.dx=g.x-e.clientX;g.m=Math.max(g.m,Math.abs(dx),Math.abs(e.clientY-g.y));
-    if(Math.abs(dx)<8&&!held)return;
-    if(!held){held=true;vel=0;last=performance.now();try{app.setPointerCapture(e.pointerId)}catch{}}
-    const to=ST[Math.max(0,Math.min(N,g.i+Math.sign(dx)))].c,c0=ST[g.i].c,room=Math.abs(to-c0),q=Math.abs(dx)/spx;
-    // sem conta nova para onde ir, a corrente só cede um pouco
-    pos=Math.max(0,Math.min(END,c0+Math.sign(dx)*(q<room?q:room+.16*(1-1/(1+q-room)))));
-    if(calm.matches)paint();else run()};
-  const drop=()=>{held=false;vel=0};
-  app.onpointerup=e=>{if(!g||e.pointerId!==g.id)return;const{m,dx,i}=g;g=null;const was=held;drop();
+  // Toque: direita avança, esquerda volta. Deslizar para os lados faz o mesmo.
+  app.onpointerdown=e=>{if(e.button||g||pin||e.target.closest('button'))return;g={id:e.pointerId,x:e.clientX,y:e.clientY,m:0}};
+  app.onpointermove=e=>{if(g&&e.pointerId===g.id)g.m=Math.max(g.m,Math.abs(e.clientX-g.x),Math.abs(e.clientY-g.y))};
+  app.onpointerup=e=>{if(!g||e.pointerId!==g.id)return;const dx=g.x-e.clientX,dy=Math.abs(e.clientY-g.y),m=g.m;g=null;
     if(m<9){if(pin||e.timeStamp-tap<220)return;tap=e.timeStamp;// dois toques muito juntos contam como um
       e.clientX<app.clientWidth*.36?rew():fwd()}
-    else if(was&&dx>34&&i<N)fwd();else if(was&&dx<-34&&i)rew();else if(was)glide(i)};
-  app.onpointercancel=()=>{if(g){const i=g.i;g=null;if(held){drop();glide(i)}}};
+    else if(Math.abs(dx)>34&&Math.abs(dx)>dy*1.3)dx>0?fwd():rew()};
+  app.onpointercancel=()=>{g=null};
   // Zoom do texto: pinça com dois dedos, Ctrl + roda do mouse ou o botão AA
-  const scale=z=>{S.fs=Math.min(2.2,Math.max(.8,z));layout();paint()};
+  const scale=z=>{S.fs=Math.min(2.2,Math.max(.8,z));layout()};
   let pin=null;const gap=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
-  app.addEventListener('touchstart',e=>{if(e.touches.length===2){pin={d:gap(e),z:S.fs};if(g){const i=g.i;g=null;drop();glide(i)}}},{passive:true});
+  app.addEventListener('touchstart',e=>{if(e.touches.length===2){pin={d:gap(e),z:S.fs};g=null}},{passive:true});
   app.addEventListener('touchmove',e=>{if(!pin||e.touches.length<2)return;if(e.cancelable)e.preventDefault();scale(pin.z*gap(e)/pin.d)},{passive:false});
   app.addEventListener('touchend',e=>{if(pin&&e.touches.length<2){pin=null;tap=e.timeStamp+250;S.fs=Math.round(S.fs*20)/20;if(Math.abs(S.fs-1)<.08)S.fs=1;save();scale(S.fs)}},{passive:true});
   app.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();scale(S.fs*(1-e.deltaY*.004));save()},{passive:false});
   $('next').onclick=fwd;$('back').onclick=rew;$('zoom').onclick=()=>{scale(S.fs<1.2?1.3:S.fs<1.5?1.6:1);save()};
   $('menu').onclick=()=>{sheet.showModal();drawSheet();sheet.scrollTop=0};
-  const whole=$('whole');$('map').onclick=()=>{whole.showModal();drawWhole()};$('wX').onclick=()=>whole.close();whole.onclick=e=>{if(!e.target.closest('div'))whole.close()};
+  $('more').onclick=()=>{S.open=!S.open;save();draw()};
   $('sX').onclick=()=>sheet.close();
   document.addEventListener('click',e=>{const b=e.target.closest('[data-pick],[data-go],[data-cont]');if(!b)return;
     if(b.dataset.go){if(sheet.open)sheet.close();go(+b.dataset.go)}
     else if(b.dataset.cont)go(8,b.dataset.cont);
-    else{const[w,v]=b.dataset.pick.split(':'),box=b.closest('dialog')||$('text');
+    else{const[w,v]=b.dataset.pick.split(':'),box=b.closest('dialog')||$('read');
       if(w==='set')go(S.at[v],v);else{S.lang=v;save();draw()}
       box.querySelector(`[data-pick="${w}:${v}"]`)?.focus({preventScroll:true})}});
   $('snd').onclick=()=>{S.snd=!S.snd;save();draw();sound('ave')};
   const size=x=>{S.fs=Math.min(2.2,Math.max(.8,Math.round((S.fs+x)*10)/10));save();draw()};
   $('small').onclick=()=>size(-.1);$('large').onclick=()=>size(.1);
-  $('see').onclick=()=>{const a=frame(ST[S.at[S.set]]);$('vI').src=`arte/${a[0]}.webp`;$('vI').alt=a[1];$('vT').textContent=`${a[1].replace(' (detalhe)','')}. ${a[2]}.`;view.showModal()};
+  $('see').onclick=()=>{const a=frame(ST[S.at[S.set]]);$('vI').src=`arte/${a[0]}.webp`;$('vI').alt=a[1];$('vT').textContent=`${a[1]}. ${a[2]}.`;view.showModal()};
   $('dX').onclick=()=>view.close();
   let arm=0;const again=$('again');
   again.onclick=()=>{clearTimeout(arm);if(arm){arm=0;again.textContent='Recomeçar do início';sheet.close();go(0)}
     else{again.textContent='Toque de novo para recomeçar';arm=setTimeout(()=>{arm=0;again.textContent='Recomeçar do início'},3500)}};
-  addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||sheet.open||view.open||whole.open)return;
+  addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||sheet.open||view.open)return;
     if(e.key==='ArrowRight'){e.preventDefault();fwd()}
     else if(e.key==='ArrowLeft'){e.preventDefault();rew()}
     else if(e.key===' '&&!e.target.closest('button')){e.preventDefault();fwd()}});
